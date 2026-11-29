@@ -427,46 +427,63 @@ async function lookupTag(raw) {
 }
 
 // In-app scanner: the phone camera inside the signed-in dashboard (jsQR reads the frames).
-let scanStream = null, scanTimer = null;
+// Each opening of the scanner is one session. Closing it (Cancel, a read tag, or opening it again)
+// ends the session, stops the camera and detaches it from the video box, so the next opening starts
+// clean. A camera that only finishes starting after its session has ended is stopped at once.
+let scanStream = null, scanTimer = null, scanSession = 0;
+const SCAN_MAX = 800;     // frames are read at most 800 px on the long side, so a phone keeps up
+const SCAN_EVERY = 120;   // ms between reads
 function closeScanner() {
+  scanSession++;
   if (scanTimer) cancelAnimationFrame(scanTimer);
   scanTimer = null;
   if (scanStream) scanStream.getTracks().forEach(t => t.stop());
   scanStream = null;
+  const v = $("scanvideo");
+  v.pause(); v.srcObject = null;
   $("scanner").hidden = true;
 }
 async function openScanner() {
+  closeScanner();
+  const session = scanSession;
   $("scanner").hidden = false;
   $("scaninput").value = "";
   $("scanhint").textContent = "Point the camera at the QR code on the triage tag.";
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.jsQR) {
     $("scanhint").textContent = "Live camera is not available in this browser. Use Take photo of tag, or type the tag number."; return;
   }
+  let stream = null, err = null;
   try {
-    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } });
   } catch (e) {
+    err = e;
     // Some phones refuse the back-camera request but allow any camera: try once more without it.
-    if (e && e.name === "OverconstrainedError") { try { scanStream = await navigator.mediaDevices.getUserMedia({ video: true }); } catch (e2) { e = e2; } }
-    if (!scanStream) {
-      $("scanhint").textContent = (e && e.name === "NotAllowedError")
-        ? "The live camera is blocked for this site. Use Take photo of tag, or allow the camera (iPhone Safari: aA, then Website Settings, then Camera, then Allow) and try again."
-        : "The live camera could not start (" + ((e && e.name) || "unknown error") + "). Use Take photo of tag, or type the tag number.";
-      return;
-    }
+    if (e && e.name === "OverconstrainedError") { try { stream = await navigator.mediaDevices.getUserMedia({ video: true }); } catch (e2) { err = e2; } }
   }
+  if (session !== scanSession) { if (stream) stream.getTracks().forEach(t => t.stop()); return; }  // closed meanwhile
+  if (!stream) {
+    $("scanhint").textContent = (err && err.name === "NotAllowedError")
+      ? "The live camera is blocked for this site. Use Take photo of tag, or allow the camera (iPhone Safari: aA, then Website Settings, then Camera, then Allow) and try again."
+      : "The live camera could not start (" + ((err && err.name) || "unknown error") + "). Use Take photo of tag, or type the tag number.";
+    return;
+  }
+  scanStream = stream;
   const v = $("scanvideo"), c = $("scancanvas"), ctx = c.getContext("2d", { willReadFrequently: true });
-  v.srcObject = scanStream; await v.play().catch(() => {});
-  const tick = () => {
-    if (!scanStream) return;
-    if (v.readyState >= 2 && v.videoWidth) {
-      c.width = v.videoWidth; c.height = v.videoHeight;
-      ctx.drawImage(v, 0, 0);
+  v.srcObject = stream; await v.play().catch(() => {});
+  let last = 0;
+  const tick = now => {
+    if (session !== scanSession) return;
+    if (now - last >= SCAN_EVERY && v.readyState >= 2 && v.videoWidth) {
+      last = now;
+      const s = Math.min(1, SCAN_MAX / Math.max(v.videoWidth, v.videoHeight));
+      c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
+      ctx.drawImage(v, 0, 0, c.width, c.height);
       const r = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
       if (r && r.data) { closeScanner(); lookupTag(r.data); return; }
     }
     scanTimer = requestAnimationFrame(tick);
   };
-  tick();
+  scanTimer = requestAnimationFrame(tick);
 }
 // Photo fallback: the phone's own camera takes a picture, and the QR is read from the photo.
 // This needs no live-camera permission, so it works where the live camera is blocked.

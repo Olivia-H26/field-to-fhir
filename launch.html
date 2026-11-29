@@ -10,10 +10,11 @@
   <style>
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
-    .hero { background: #0f3d63; color: #fff; padding: 2.5rem 1.25rem 2rem; }
+    .hero { background: #0f3d63; color: #fff; padding: clamp(1rem, 5vh, 2.5rem) 1.25rem clamp(.9rem, 4vh, 2rem); }
     .hero .in { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; }
-    .hero img { width: 360px; height: 360px; max-width: 80vw; max-height: 80vw; border-radius: 74px; box-shadow: 0 8px 28px rgba(0,0,0,.28); flex: none; }
-    .wrap { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem; display: flex; flex-direction: column; justify-content: center; }
+    /* The badge scales with the screen's width and height, so it fits a phone held upright or sideways. */
+    .hero img { width: min(360px, 70vw, 40vh); height: min(360px, 70vw, 40vh); border-radius: 21.6%; box-shadow: 0 8px 28px rgba(0,0,0,.28); flex: none; }
+    .wrap { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: clamp(1rem, 4vh, 2rem) 1.25rem; display: flex; flex-direction: column; justify-content: center; }
     .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.6rem 1.8rem; text-align: center; }
     .purpose { font-size: 1.2rem; line-height: 1.6; margin: 0; }
     .cta { text-align: center; margin-top: 1.6rem; }
@@ -22,7 +23,21 @@
     #signin:hover { background: #1d4ed8; }
     #signin:disabled { opacity: .6; cursor: wait; }
     #error { color: #b91c1c; }
-    @media (max-width: 700px) { .hero img { width: 65vw; height: 65vw; border-radius: 13vw; } }
+    @media (max-width: 560px) {
+      .card { padding: 1.2rem 1.1rem; }
+      .purpose { font-size: 1.05rem; line-height: 1.55; }
+      #signin { width: 100%; max-width: 320px; }
+    }
+    /* Phone held sideways: badge on the left, text and Sign in on the right, all on one screen. */
+    @media (orientation: landscape) and (max-height: 540px) {
+      body { flex-direction: row; }
+      .hero { display: flex; align-items: center; padding: 1rem 1.25rem; }
+      .hero img { width: min(70vh, 40vw); height: min(70vh, 40vw); }
+      .wrap { padding: .75rem 1.25rem; }
+      .card { padding: 1rem 1.2rem; }
+      .purpose { font-size: 1.05rem; line-height: 1.5; }
+      .cta { margin-top: 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -34,7 +49,7 @@
 
   <div class="wrap">
     <div class="card">
-      <p class="purpose">Field to FHIR helps EMS professionals see what happened to their patients by bringing together the EMS crew's field impression and vital signs with the hospital discharge diagnosis or disposition.</p>
+      <p class="purpose">Field to FHIR helps EMS professionals see what happened to their patients by bringing together the EMS field impression and hospital discharge diagnosis.</p>
     </div>
 
     <div class="cta">
