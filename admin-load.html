@@ -60,7 +60,7 @@ Synthetic data only: never send real patient data to the public validator.</p>
 const CLIENT_ID = "my_web_app";
 const REDIRECT_URI = new URL("admin-load.html", window.location.href).href.split("?")[0];
 const ID_SYS = "https://olivia-h26.github.io/field-to-fhir/identifiers/case";
-const TYPES = ["Organization", "Practitioner", "PractitionerRole", "Patient", "Encounter", "Condition", "Observation", "Procedure"];
+const TYPES = ["Organization", "Practitioner", "PractitionerRole", "Patient", "Encounter", "Condition", "Observation", "Procedure", "Provenance"];
 // Create, read, update and search (no delete): update lets a reload bring records already in the sandbox
 // up to date with the data file the same day, instead of waiting for the nightly reset.
 const SCOPES = ["openid", "fhirUser"].concat(TYPES.map(t => "user/" + t + ".crus")).join(" ");
@@ -152,6 +152,21 @@ $("tocrew").addEventListener("click", () => {
 async function findByIdentifier(type, value) {
   const b = await client.request({
     url: type + "?identifier=" + encodeURIComponent(ID_SYS + "|" + value) + "&_count=5",
+    headers: { "Cache-Control": "no-cache" }
+  });
+  return (b.entry || []).map(e => e.resource);
+}
+
+// FHIR R4 Provenance has no identifier element, so a Provenance is found by its first target instead.
+// In the data file every clinical record is the target of exactly one Provenance, so that search is unique.
+// Provenance records come last in the file, so their targets are already on the server by then.
+async function findExisting(entry, map) {
+  const r = entry.resource;
+  if (r.resourceType !== "Provenance") return findByIdentifier(r.resourceType, r.identifier[0].value);
+  const first = map[r.target[0].reference];
+  if (!first) throw new Error("Provenance target not loaded yet: " + r.target[0].reference);
+  const b = await client.request({
+    url: "Provenance?target=" + encodeURIComponent(first) + "&_count=5",
     headers: { "Cache-Control": "no-cache" }
   });
   return (b.entry || []).map(e => e.resource);
@@ -264,6 +279,11 @@ $("load").addEventListener("click", async () => {
     const map = {};               // urn:uuid -> Type/id
     const byIdent = {};           // identifier value -> saved resource
     let created = 0, existed = 0, updated = 0, duplicates = 0;
+    // A name for each record in the log: its identifier, or for a Provenance, the identifier of its first target.
+    const idOf = {};
+    for (const e of bundle.entry) if (e.resource.identifier) idOf[e.fullUrl] = e.resource.identifier[0].value;
+    const keyOf = e => e.resource.resourceType === "Provenance"
+      ? "Provenance of " + idOf[e.resource.target[0].reference] : e.resource.identifier[0].value;
 
     // Pass 1, in file order: find each record, or create it if missing. A record can point to one that
     // comes later in the file (a hospital visit to its discharge diagnosis), so links to records not yet
@@ -272,8 +292,8 @@ $("load").addEventListener("click", async () => {
     const createdNow = new Set();
     for (const entry of bundle.entry) {
       const type = entry.resource.resourceType;
-      const idv = entry.resource.identifier[0].value;
-      const found = await findByIdentifier(type, idv);
+      const idv = keyOf(entry);
+      const found = await findExisting(entry, map);
       let saved;
       if (found.length > 1) { duplicates++; logLine("DUPLICATE " + type + " " + idv); saved = found[0]; }
       else if (found.length === 1) { saved = found[0]; }
@@ -293,7 +313,7 @@ $("load").addEventListener("click", async () => {
     for (const entry of bundle.entry) {
       const res = swapRefs(entry.resource, map);
       const type = res.resourceType;
-      const idv = res.identifier[0].value;
+      const idv = keyOf(entry);
       const current = savedNow[idv];
       if (sameContent(res, current)) { if (!createdNow.has(idv)) existed++; byIdent[idv] = current; continue; }
       const saved = await client.request({
@@ -346,11 +366,15 @@ async function verify(byIdent) {
         const idd = await one("Patient", cid + "-IDENTIFIED");
         if (!(p.link || []).some(l => l.type === "replaced-by" && refIs(l.other, "Patient", idd.id))) problems.push("alias record not linked to the identified record");
       }
+      for (const [enc, what] of [[emsEnc, "EMS call"], [hospEnc, "hospital visit"]]) {
+        const pv = await client.request({ url: "Provenance?target=Encounter/" + enc.id + "&_count=5", headers: { "Cache-Control": "no-cache" } });
+        if ((pv.entry || []).length !== 1) problems.push(what + " has " + (pv.entry || []).length + " Provenance records (expected 1)");
+      }
       const obs = await client.request("Observation?patient=" + p.id + "&_count=50");
       const nObs = (obs.entry || []).length;
       const name = [(p.name[0].given || []).join(" "), p.name[0].family].join(" ");
       if (problems.length) result(false, `${name} (${cid}): ` + problems.join("; "));
-      else result(true, `${name} (${cid}): all links OK, ${nObs} observations`);
+      else result(true, `${name} (${cid}): all links OK, ${nObs} observations, Provenance OK`);
     } catch (e) {
       result(false, cid + ": " + e.message);
     }

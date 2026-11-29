@@ -1346,7 +1346,7 @@
           "display": "Jordan Taylor"
         },
         "period": {
-          "start": "2026-11-14T08:25:00-05:00",
+          "start": "2026-11-14T08:15:00-05:00",
           "end": "2026-11-17T08:25:00-05:00"
         },
         "reasonReference": [
@@ -1924,7 +1924,10 @@
         "encounter": {
           "reference": "urn:uuid:34d1ab05-0dc0-5a36-8404-460e803ba037"
         },
-        "performedDateTime": "2026-11-14T09:25:00-05:00",
+        "performedPeriod": {
+          "start": "2026-11-14T09:25:00-05:00",
+          "end": "2026-11-14T09:45:00-05:00"
+        },
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Procedure - Fluoroscopy of Multiple Coronary Arteries using Low Osmolar Contrast - [F2F-01-HOSP-PX1] (synthetic)</div>"
@@ -1976,7 +1979,10 @@
         "encounter": {
           "reference": "urn:uuid:34d1ab05-0dc0-5a36-8404-460e803ba037"
         },
-        "performedDateTime": "2026-11-14T09:25:00-05:00",
+        "performedPeriod": {
+          "start": "2026-11-14T09:45:00-05:00",
+          "end": "2026-11-14T10:15:00-05:00"
+        },
         "text": {
           "status": "generated",
           "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Procedure - Dilation of Coronary Artery, One Artery with Drug-eluting Intraluminal Device, Percutaneous Approach - [F2F-01-HOSP-PX2] (synthetic)</div>"
@@ -3295,7 +3301,7 @@
           "display": "Morgan Lee"
         },
         "period": {
-          "start": "2026-11-14T09:15:00-05:00",
+          "start": "2026-11-14T09:05:00-05:00",
           "end": "2026-11-16T21:15:00-05:00"
         },
         "reasonReference": [
@@ -4990,7 +4996,7 @@
           "display": "Casey Rivera"
         },
         "period": {
-          "start": "2026-11-14T09:55:00-05:00",
+          "start": "2026-11-14T09:45:00-05:00",
           "end": "2026-11-19T09:55:00-05:00"
         },
         "reasonReference": [
@@ -7122,7 +7128,7 @@
           "display": "Avery Brooks"
         },
         "period": {
-          "start": "2026-11-14T12:05:00-05:00",
+          "start": "2026-11-14T11:55:00-05:00",
           "end": "2026-11-18T12:05:00-05:00"
         },
         "reasonReference": [
@@ -9189,7 +9195,7 @@
           "display": "Riley Parker"
         },
         "period": {
-          "start": "2026-11-14T12:50:00-05:00",
+          "start": "2026-11-14T12:40:00-05:00",
           "end": "2026-11-15T08:50:00-05:00"
         },
         "reasonReference": [
@@ -10874,7 +10880,7 @@
           "display": "Cameron Davis"
         },
         "period": {
-          "start": "2026-11-14T15:25:00-05:00",
+          "start": "2026-11-14T15:15:00-05:00",
           "end": "2026-11-16T15:25:00-05:00"
         },
         "reasonReference": [
@@ -12381,7 +12387,7 @@
           "display": "Taylor Morgan"
         },
         "period": {
-          "start": "2026-11-14T16:15:00-05:00",
+          "start": "2026-11-14T16:05:00-05:00",
           "end": "2026-11-14T22:15:00-05:00"
         },
         "reasonReference": [
@@ -13756,7 +13762,7 @@
           "display": "Alex Johnson"
         },
         "period": {
-          "start": "2026-11-14T18:55:00-05:00",
+          "start": "2026-11-14T18:45:00-05:00",
           "end": "2026-11-15T12:55:00-05:00"
         },
         "reasonReference": [
@@ -16042,7 +16048,7 @@
           "display": "Jamie Wilson"
         },
         "period": {
-          "start": "2026-11-14T22:30:00-05:00",
+          "start": "2026-11-14T22:20:00-05:00",
           "end": "2026-11-20T22:30:00-05:00"
         },
         "reasonReference": [
@@ -18127,7 +18133,7 @@
           "display": "Quinn Harris"
         },
         "period": {
-          "start": "2026-11-15T03:05:00-05:00",
+          "start": "2026-11-15T02:55:00-05:00",
           "end": "2026-11-16T01:05:00-05:00"
         },
         "reasonReference": [
@@ -19899,7 +19905,7 @@
           "display": "Copper Heron (temporary alias)"
         },
         "period": {
-          "start": "2026-11-14T17:35:00-05:00",
+          "start": "2026-11-14T17:25:00-05:00",
           "end": "2026-11-21T17:35:00-05:00"
         },
         "reasonReference": [
@@ -21766,6 +21772,2971 @@
         "method": "POST",
         "url": "Observation",
         "ifNoneExist": "identifier=https://olivia-h26.github.io/field-to-fhir/identifiers/case|F2F-11-HOSP-GLU"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7dbfa609-5355-5458-a25b-4e5d67e389fa",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T08:15:00-05:00 - [F2F-01-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:49d823ea-bdf5-5e92-90b1-26c5abf53b1a"
+          },
+          {
+            "reference": "urn:uuid:6b8078b9-7946-5bf0-a527-15534f3d83c8"
+          },
+          {
+            "reference": "urn:uuid:97174b38-0f4c-5df8-9f80-ad24590abba8"
+          },
+          {
+            "reference": "urn:uuid:dabd6114-9585-5b20-8d8c-7744b6d29236"
+          },
+          {
+            "reference": "urn:uuid:7f1a84bb-743d-55bc-8139-987be7819644"
+          },
+          {
+            "reference": "urn:uuid:79220ef2-fda0-5410-bac8-3b90c4209792"
+          },
+          {
+            "reference": "urn:uuid:3ecbd960-0900-56e3-8575-421fa00ae7cc"
+          },
+          {
+            "reference": "urn:uuid:5fab963e-eafd-5b68-bbc2-af4066c1e927"
+          },
+          {
+            "reference": "urn:uuid:3d28ca9a-5cfb-58df-aa43-6e60ce225fc2"
+          },
+          {
+            "reference": "urn:uuid:efcc6226-d39b-5199-8ab4-2e8ca0ca208b"
+          },
+          {
+            "reference": "urn:uuid:7530de1f-2968-51ab-bbf8-b8f05e6cfd4d"
+          },
+          {
+            "reference": "urn:uuid:3693b8e4-75ac-5b78-9726-f04a2f68600c"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T07:40:00-05:00",
+          "end": "2026-11-14T08:15:00-05:00"
+        },
+        "recorded": "2026-11-14T08:15:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:045e47e9-b4be-51c2-b75f-b7f745ca1d02"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:63585e2b-86da-54ed-ac83-41b117b7834d",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T08:30:00-05:00 - [F2F-01-HOSP-OBS-08:30] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:813dd85c-6d7f-5acd-9d15-9a84bda5e0b9"
+          },
+          {
+            "reference": "urn:uuid:4580ea6b-91b0-55d2-8a5d-e93e81dd5d6d"
+          },
+          {
+            "reference": "urn:uuid:4914ee3b-35b6-53ef-852b-13e5280570bd"
+          },
+          {
+            "reference": "urn:uuid:a566ac22-2f9d-5eea-84b1-86a339ba3f0a"
+          },
+          {
+            "reference": "urn:uuid:ed771fe2-c483-5fa2-af40-7afee98a3c76"
+          },
+          {
+            "reference": "urn:uuid:eb06ce8e-592f-59e0-9c26-fb775bf2b653"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T08:30:00-05:00",
+        "recorded": "2026-11-14T08:30:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8baa70f2-d3eb-595c-8849-d664883bffd6",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T10:25:00-05:00 - [F2F-01-HOSP-DX-10:25] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:0cf76cf4-c24c-53ba-b1fd-37c94148965b"
+          },
+          {
+            "reference": "urn:uuid:bc287ac5-4221-5618-8017-be872f0fa094"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T10:25:00-05:00",
+        "recorded": "2026-11-14T10:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:87193b16-568d-5f60-8a0b-e5e6e61cf400",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital procedures - recorded 2026-11-14T10:15:00-05:00 - [F2F-01-HOSP-PROC] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:728ba48c-cec9-5e94-a580-c725a4d6cf9b"
+          },
+          {
+            "reference": "urn:uuid:c7bb8143-c6ed-59d9-8224-141144d7d701"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T09:25:00-05:00",
+          "end": "2026-11-14T10:15:00-05:00"
+        },
+        "recorded": "2026-11-14T10:15:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:29fcf594-11ff-59da-989c-c26e7da6a6a8",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-17T08:25:00-05:00 - [F2F-01-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:34d1ab05-0dc0-5a36-8404-460e803ba037"
+          }
+        ],
+        "occurredDateTime": "2026-11-17T08:25:00-05:00",
+        "recorded": "2026-11-17T08:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:652d3386-3008-5eab-ae1b-576190117647",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T09:05:00-05:00 - [F2F-02-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:3739abc8-078c-537f-a111-7ae1a2fd0a03"
+          },
+          {
+            "reference": "urn:uuid:bc2e8dd1-546f-5930-bb5d-2cccce8ecd52"
+          },
+          {
+            "reference": "urn:uuid:07d56eb3-c39c-5929-90ab-9ce1aaaae4ef"
+          },
+          {
+            "reference": "urn:uuid:8d980f5a-7e3a-5674-9d52-559b8cd15faf"
+          },
+          {
+            "reference": "urn:uuid:52c90c8c-e30c-5524-8562-94deb0b0b175"
+          },
+          {
+            "reference": "urn:uuid:60df60d7-3e8d-5fbb-b5c7-1491192e0f89"
+          },
+          {
+            "reference": "urn:uuid:91bbff18-c18c-5a54-9d4d-0e97d5dbf3e9"
+          },
+          {
+            "reference": "urn:uuid:734866b3-eee5-5f86-a732-eb0d918a8fca"
+          },
+          {
+            "reference": "urn:uuid:dceb6bca-b295-5406-8523-f2ef8120741d"
+          },
+          {
+            "reference": "urn:uuid:2851adf1-d22c-5dd6-9e6a-f3622b8a0521"
+          },
+          {
+            "reference": "urn:uuid:4a9643fa-91c5-5a0c-8867-1d9bde75a0dc"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T08:30:00-05:00",
+          "end": "2026-11-14T09:05:00-05:00"
+        },
+        "recorded": "2026-11-14T09:05:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:451ed7af-943d-5e59-a8ec-0d46f42e9ef3"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:61b7241a-26e5-5648-b0bf-d364a907fb6e",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T09:20:00-05:00 - [F2F-02-HOSP-OBS-09:20] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:a72da478-d7fa-56fb-91f1-ec044eaa200b"
+          },
+          {
+            "reference": "urn:uuid:c3fe91d8-f6a8-5571-8a05-8d44a3410a9f"
+          },
+          {
+            "reference": "urn:uuid:0ffd8faf-a202-5d0a-af18-ed910b7fe688"
+          },
+          {
+            "reference": "urn:uuid:2f80970c-5c37-56b2-a03c-f7913bc47bb0"
+          },
+          {
+            "reference": "urn:uuid:40872521-b2b8-5263-821b-e0e71d1ca0b8"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T09:20:00-05:00",
+        "recorded": "2026-11-14T09:20:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:39dfee3b-4846-5587-a6e6-2ffa0066a1c1",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T11:15:00-05:00 - [F2F-02-HOSP-DX-11:15] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:a37863d6-1178-5080-9093-5115cf13f491"
+          },
+          {
+            "reference": "urn:uuid:495efd85-8766-597e-a6ad-22bc213f39f6"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T11:15:00-05:00",
+        "recorded": "2026-11-14T11:15:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a8d6ceab-3bfe-5e58-8b65-04468ca7f7ac",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-16T21:15:00-05:00 - [F2F-02-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:93010011-da32-5655-abbf-6842b3ddd11d"
+          }
+        ],
+        "occurredDateTime": "2026-11-16T21:15:00-05:00",
+        "recorded": "2026-11-16T21:15:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c6efe1ff-90cf-5fd3-bb8b-2979e93be96b",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T09:45:00-05:00 - [F2F-03-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:76fa1ef5-2173-5c8d-b51c-52b9f15c2c6d"
+          },
+          {
+            "reference": "urn:uuid:8bd7cf9d-165d-51a3-8652-6cef4ab6ab30"
+          },
+          {
+            "reference": "urn:uuid:446416c6-0fa2-5b82-8b4c-e5c7c22313fc"
+          },
+          {
+            "reference": "urn:uuid:fdbfe17a-00c4-5ef7-995a-40aaff4c1610"
+          },
+          {
+            "reference": "urn:uuid:67e548c0-51d9-5455-86c0-7f9038c54602"
+          },
+          {
+            "reference": "urn:uuid:771f488d-01f2-539b-84ac-b705f5deeccb"
+          },
+          {
+            "reference": "urn:uuid:a722701c-22bd-5531-8330-86f678ca91c8"
+          },
+          {
+            "reference": "urn:uuid:fff1fbb5-c92e-5ae8-9c50-3846c998cb75"
+          },
+          {
+            "reference": "urn:uuid:f1e63f0f-f2a4-508a-8de3-bfb82a7c5f9b"
+          },
+          {
+            "reference": "urn:uuid:a27a774f-f8a4-5b8b-8991-2089253798d9"
+          },
+          {
+            "reference": "urn:uuid:22fc7c10-ad22-59b9-9650-53d5cf27bb7e"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T09:10:00-05:00",
+          "end": "2026-11-14T09:45:00-05:00"
+        },
+        "recorded": "2026-11-14T09:45:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:e0508e3e-f44d-5824-820f-24f3a33d4c49"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f635ad27-6652-58e6-8bb1-4124daca0256",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T10:00:00-05:00 - [F2F-03-HOSP-OBS-10:00] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:65acfd48-9622-540b-991d-90ff950237f8"
+          },
+          {
+            "reference": "urn:uuid:bcf285b4-e224-5c77-b247-1ce53cd49ad7"
+          },
+          {
+            "reference": "urn:uuid:556e8d4f-3371-5206-86f2-32118aad4dbd"
+          },
+          {
+            "reference": "urn:uuid:48ffe255-de95-511c-a556-7c9ac8899f0c"
+          },
+          {
+            "reference": "urn:uuid:55dc4326-8273-570d-87e3-755365984e40"
+          },
+          {
+            "reference": "urn:uuid:07879f06-12f0-5492-8369-dcb438e99645"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T10:00:00-05:00",
+        "recorded": "2026-11-14T10:00:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:271e305f-daa9-56c4-8c30-ddfe4c1f6777",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T10:25:00-05:00 - [F2F-03-HOSP-OBS-10:25] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:e59853d9-99f9-5afd-a04b-0d69473ccadd"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T10:25:00-05:00",
+        "recorded": "2026-11-14T10:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cef8958d-6402-5313-ace6-9dfbdb400cdf",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T11:55:00-05:00 - [F2F-03-HOSP-DX-11:55] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:40447d72-3a6c-5c7c-8761-52a0a525f49b"
+          },
+          {
+            "reference": "urn:uuid:fcf55773-9c21-5dda-a506-b2fc4d58cfd4"
+          },
+          {
+            "reference": "urn:uuid:dee485e2-5295-50a5-af12-640390583db4"
+          },
+          {
+            "reference": "urn:uuid:4a19bac6-caa6-51aa-853e-ac31c6dffb2b"
+          },
+          {
+            "reference": "urn:uuid:7526b3f2-af50-54da-8a94-1a72d4a09c6b"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T11:55:00-05:00",
+        "recorded": "2026-11-14T11:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0cee35bd-43cb-5f5d-b633-37a3cb3e3003",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital procedures - recorded 2026-11-14T10:55:00-05:00 - [F2F-03-HOSP-PROC] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:09039c9f-1094-577c-822d-32b33ffaa16c"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T10:55:00-05:00",
+        "recorded": "2026-11-14T10:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:40e2ee04-cf85-5286-91d9-c5da0a925bd2",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-19T09:55:00-05:00 - [F2F-03-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:862e074e-7994-535d-b4f3-34a2db084e73"
+          }
+        ],
+        "occurredDateTime": "2026-11-19T09:55:00-05:00",
+        "recorded": "2026-11-19T09:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8746559f-a7ff-55c6-b52e-b6f51b580df2",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T11:55:00-05:00 - [F2F-04-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:aa7c288f-56d2-538e-a596-78420f5f51e5"
+          },
+          {
+            "reference": "urn:uuid:96d6718a-5e03-52dd-8b18-a8e6d6fc6fc3"
+          },
+          {
+            "reference": "urn:uuid:8dd37b21-5c20-5ce1-93f4-859e71ba40c0"
+          },
+          {
+            "reference": "urn:uuid:cf8d0741-bae3-54a0-82bc-a8cd6a242405"
+          },
+          {
+            "reference": "urn:uuid:2a89ffb9-2d62-57dc-bfd1-876998b0f8c6"
+          },
+          {
+            "reference": "urn:uuid:f13f848d-9376-55bc-ad88-4de1b0fe888f"
+          },
+          {
+            "reference": "urn:uuid:0474d765-4803-551b-9c1c-83d2fd66c751"
+          },
+          {
+            "reference": "urn:uuid:67f4bef9-eefe-510b-9097-42cbd802356c"
+          },
+          {
+            "reference": "urn:uuid:8a99cbe4-a7fd-53dd-a280-1f82e06f972e"
+          },
+          {
+            "reference": "urn:uuid:992883eb-13a7-5bca-8f67-ea9e8334709c"
+          },
+          {
+            "reference": "urn:uuid:914bbe65-1a4b-539a-bfc3-3a24511c7a47"
+          },
+          {
+            "reference": "urn:uuid:9dd9daf5-7625-51ef-a6ad-3bbccecab28f"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T11:20:00-05:00",
+          "end": "2026-11-14T11:55:00-05:00"
+        },
+        "recorded": "2026-11-14T11:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:3fdfd008-24bc-5c90-81d7-c828002c07a4"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d5d8627e-e3ed-5c0d-a18a-e94b977b51d6",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T12:10:00-05:00 - [F2F-04-HOSP-OBS-12:10] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:a6e13b22-bc16-5964-95fc-a05d3c6facd3"
+          },
+          {
+            "reference": "urn:uuid:07a3aa6f-81c4-5691-b50e-37ba8ec532cb"
+          },
+          {
+            "reference": "urn:uuid:aac23ad8-3597-5f0c-89a2-989132a0645e"
+          },
+          {
+            "reference": "urn:uuid:20c860ae-a672-5ae2-be08-36eaeafed18c"
+          },
+          {
+            "reference": "urn:uuid:fd90aad4-723d-531d-95bd-0df3b381ba40"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T12:10:00-05:00",
+        "recorded": "2026-11-14T12:10:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e9ae233b-b2ef-5551-afa6-875cbe74c202",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T14:05:00-05:00 - [F2F-04-HOSP-DX-14:05] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:1c230bc0-76be-53b2-8f7e-f9a096988e78"
+          },
+          {
+            "reference": "urn:uuid:fbeee84f-4bc6-5f2b-9195-0c6e7a02fce1"
+          },
+          {
+            "reference": "urn:uuid:71b86843-713d-584a-a546-d21219fd0227"
+          },
+          {
+            "reference": "urn:uuid:3976e4a5-3fe2-5341-91f6-4f2175f4dabd"
+          },
+          {
+            "reference": "urn:uuid:a7178bca-38ed-5751-af4a-0fa27ad39f6a"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T14:05:00-05:00",
+        "recorded": "2026-11-14T14:05:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ed4574bf-b6f6-5f39-9c08-858d59ea15a0",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital procedures - recorded 2026-11-15T08:05:00-05:00 - [F2F-04-HOSP-PROC] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:034c9f0a-d269-537b-8f2c-648683354bf0"
+          }
+        ],
+        "occurredDateTime": "2026-11-15T08:05:00-05:00",
+        "recorded": "2026-11-15T08:05:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8c39cdb2-dca8-55e1-b0e7-5cdd556b26b2",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-18T12:05:00-05:00 - [F2F-04-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:dfedd09b-b0e0-5b3c-8a9b-d1f6d988245a"
+          }
+        ],
+        "occurredDateTime": "2026-11-18T12:05:00-05:00",
+        "recorded": "2026-11-18T12:05:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:28276d77-9206-5b79-8387-501bbbe95f7b",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T12:40:00-05:00 - [F2F-05-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:079b504d-c6eb-586f-ba46-d5380dc8f573"
+          },
+          {
+            "reference": "urn:uuid:4893ceab-1b62-59c5-b479-baad8d340c89"
+          },
+          {
+            "reference": "urn:uuid:29e52347-6578-5689-bb96-e31c693013df"
+          },
+          {
+            "reference": "urn:uuid:917a1c0b-5f74-5795-b389-a0d1eeb95d11"
+          },
+          {
+            "reference": "urn:uuid:6c2dc8e7-53d7-5892-b405-06e3ad8a0cd2"
+          },
+          {
+            "reference": "urn:uuid:6ef53728-b332-5a53-91df-e3a6ca20fb5c"
+          },
+          {
+            "reference": "urn:uuid:21174d24-9a23-537a-b8bb-6fac1259b0a4"
+          },
+          {
+            "reference": "urn:uuid:0dc179d3-3571-56aa-818a-624a804acce6"
+          },
+          {
+            "reference": "urn:uuid:10cb1d8d-42b4-54d6-b546-4955fe5a0b2d"
+          },
+          {
+            "reference": "urn:uuid:352b9f43-6710-5f60-af54-8d8261896020"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T12:05:00-05:00",
+          "end": "2026-11-14T12:40:00-05:00"
+        },
+        "recorded": "2026-11-14T12:40:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:451ed7af-943d-5e59-a8ec-0d46f42e9ef3"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0221762b-6099-59b2-810e-133af6a8f0a0",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T12:55:00-05:00 - [F2F-05-HOSP-OBS-12:55] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:3e20f8b0-94a5-553c-9f14-66a18cea6a45"
+          },
+          {
+            "reference": "urn:uuid:004882eb-f825-5f1c-8ee9-7737bfe156a1"
+          },
+          {
+            "reference": "urn:uuid:e5c412af-6bc1-57a2-a941-069aa07bcd9d"
+          },
+          {
+            "reference": "urn:uuid:336302d9-de74-5693-a105-6ab248ed23a9"
+          },
+          {
+            "reference": "urn:uuid:110993e3-2e16-5780-a9a1-6f27e93cbc16"
+          },
+          {
+            "reference": "urn:uuid:7c738295-fc73-5acc-92bd-b0ccdfb5bb1e"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T12:55:00-05:00",
+        "recorded": "2026-11-14T12:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8f449c9d-09e6-5ffd-ae31-7928277a304c",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T14:50:00-05:00 - [F2F-05-HOSP-DX-14:50] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:cba8bacc-cb36-5ac4-bdd0-f937a2f85292"
+          },
+          {
+            "reference": "urn:uuid:c8a4c0cc-19f2-553b-8933-863b8530c7d9"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T14:50:00-05:00",
+        "recorded": "2026-11-14T14:50:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9a078fcc-1c7c-5f9c-ace2-6b7ebf5e60f6",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-15T08:50:00-05:00 - [F2F-05-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:1001a3c1-254c-5f8c-ac9b-ae4b5d91678b"
+          }
+        ],
+        "occurredDateTime": "2026-11-15T08:50:00-05:00",
+        "recorded": "2026-11-15T08:50:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3f56a701-4792-530e-951d-0842e901e1f9",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T15:15:00-05:00 - [F2F-06-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:06e96ba4-59fe-5b89-8256-c7f0e33fad49"
+          },
+          {
+            "reference": "urn:uuid:6bf4a0b6-343e-5e7e-8c03-8b7c21233212"
+          },
+          {
+            "reference": "urn:uuid:2d01af99-62d5-5d85-b7e3-ec7f8aec14f9"
+          },
+          {
+            "reference": "urn:uuid:ebe1065d-fd1d-58c7-81f7-acbe68d70fbe"
+          },
+          {
+            "reference": "urn:uuid:b28550ff-1363-5868-8ab1-3eb1dfb44446"
+          },
+          {
+            "reference": "urn:uuid:5cdc6d18-9215-55ec-96c0-99bd9e99bb88"
+          },
+          {
+            "reference": "urn:uuid:31624e4c-611f-5944-9f1c-eb53808c44b1"
+          },
+          {
+            "reference": "urn:uuid:d3514987-49e9-558b-b5d0-4b696f9d5bba"
+          },
+          {
+            "reference": "urn:uuid:fcc5d094-8b8a-5ed1-9a53-d1f65ca1741e"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T14:40:00-05:00",
+          "end": "2026-11-14T15:15:00-05:00"
+        },
+        "recorded": "2026-11-14T15:15:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:a2c1112c-fe13-5be6-8f26-f79243c7361b"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:da98b9a9-049b-5966-9499-2e22f5061836",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T15:30:00-05:00 - [F2F-06-HOSP-OBS-15:30] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:0a78bb0a-aac4-5c15-9e3d-d1c555b6f0fa"
+          },
+          {
+            "reference": "urn:uuid:16f8ea7b-3882-5bf5-aa7f-67d5988f7fb7"
+          },
+          {
+            "reference": "urn:uuid:423fbe3a-98e8-5332-9615-2baaee3009a5"
+          },
+          {
+            "reference": "urn:uuid:74b76192-b96b-56e7-bc8b-70bbba65632c"
+          },
+          {
+            "reference": "urn:uuid:52580390-ecb1-5e37-bea0-1ea6ef08454d"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T15:30:00-05:00",
+        "recorded": "2026-11-14T15:30:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e266ecc0-9137-5f7f-b85a-eff299983d3e",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T17:25:00-05:00 - [F2F-06-HOSP-DX-17:25] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:f4bdd750-2fc2-5dbb-affb-750283490bb5"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T17:25:00-05:00",
+        "recorded": "2026-11-14T17:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cee7f8c9-86cb-5986-85f8-d4656e46551c",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital procedures - recorded 2026-11-14T21:25:00-05:00 - [F2F-06-HOSP-PROC] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:d7724bc3-e250-56b3-816f-7df601c030e1"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T21:25:00-05:00",
+        "recorded": "2026-11-14T21:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c41a10a0-ef23-5298-ac08-c9465c087131",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-16T15:25:00-05:00 - [F2F-06-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:9d5bd3c5-6191-5d57-908a-95fead7337d2"
+          }
+        ],
+        "occurredDateTime": "2026-11-16T15:25:00-05:00",
+        "recorded": "2026-11-16T15:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0d9cede9-9feb-5d9c-a4ac-ad9e5ba13dec",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T16:05:00-05:00 - [F2F-07-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:8701e05a-4834-50aa-92a4-e427f0efbcff"
+          },
+          {
+            "reference": "urn:uuid:470675da-8662-5277-93b4-81d9da7ff715"
+          },
+          {
+            "reference": "urn:uuid:c5873ee0-91ed-56c7-854a-9fafdbef328a"
+          },
+          {
+            "reference": "urn:uuid:6993365d-b6b1-541c-a7b5-c5ac769cf5a0"
+          },
+          {
+            "reference": "urn:uuid:5e889ef1-fb51-5b00-bdba-af0a7572c85f"
+          },
+          {
+            "reference": "urn:uuid:3e31f9b5-51b0-5e0a-b9d4-935073dc6fb6"
+          },
+          {
+            "reference": "urn:uuid:e3204ffb-9fdf-52a8-9009-2ab4979d665b"
+          },
+          {
+            "reference": "urn:uuid:def6e657-6c2d-505a-ac81-aab798fdc9b1"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T15:30:00-05:00",
+          "end": "2026-11-14T16:05:00-05:00"
+        },
+        "recorded": "2026-11-14T16:05:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:a6d28594-7c07-57e0-a2bf-d575ce47b16b"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:497d67db-9609-5fb3-81cf-9b628e291118",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T16:20:00-05:00 - [F2F-07-HOSP-OBS-16:20] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:33ae9543-2df4-597b-b881-f180739b2c44"
+          },
+          {
+            "reference": "urn:uuid:38ca2905-59f0-52c9-ba5e-b5fc8f6cb390"
+          },
+          {
+            "reference": "urn:uuid:fb91ca6d-5b7b-5c90-a51f-fccd86205e57"
+          },
+          {
+            "reference": "urn:uuid:a2a03055-754a-5575-bd02-ca898884b2b3"
+          },
+          {
+            "reference": "urn:uuid:a8a2b4ed-f202-533b-8128-cb098c676891"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T16:20:00-05:00",
+        "recorded": "2026-11-14T16:20:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6a45fbe4-1eb3-5956-839c-238af3feaae6",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T18:15:00-05:00 - [F2F-07-HOSP-DX-18:15] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:43cf8fc2-5f65-5a06-af73-8595b6755b80"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T18:15:00-05:00",
+        "recorded": "2026-11-14T18:15:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:685fa8b2-6db2-535c-8997-3a49dd58e477",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-14T22:15:00-05:00 - [F2F-07-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:09384c31-92a2-57e1-bba2-fe0039a59ce8"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T22:15:00-05:00",
+        "recorded": "2026-11-14T22:15:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:289d0f19-8d8e-5786-aae0-0a16218f441b",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T18:45:00-05:00 - [F2F-08-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:07e81482-1900-5e3f-807f-3b2920c38c55"
+          },
+          {
+            "reference": "urn:uuid:52129499-f831-5e6f-a7bd-7174a39453ce"
+          },
+          {
+            "reference": "urn:uuid:7e71837a-c054-539f-a3b6-8871e114a855"
+          },
+          {
+            "reference": "urn:uuid:5bd82c04-9e50-5ba3-910a-f9e1a5e42635"
+          },
+          {
+            "reference": "urn:uuid:4c604e24-7d22-5091-9c1c-f67e3f4826f9"
+          },
+          {
+            "reference": "urn:uuid:d909b6b9-4260-51c0-bec4-0aa4287c7c5f"
+          },
+          {
+            "reference": "urn:uuid:d2bb3664-76f3-5b99-9611-8b704b3d7902"
+          },
+          {
+            "reference": "urn:uuid:7c1d2eaf-237e-5792-a5e0-2fab23de295f"
+          },
+          {
+            "reference": "urn:uuid:d5898dea-6670-5ea6-8b13-f3ff3f472c06"
+          },
+          {
+            "reference": "urn:uuid:696353a2-c936-529f-8219-9798ff28182e"
+          },
+          {
+            "reference": "urn:uuid:27f543d9-66a6-51f0-9f54-fe6a8afdf9e5"
+          },
+          {
+            "reference": "urn:uuid:37f49777-0af4-59c6-9d2a-666e0252f6d5"
+          },
+          {
+            "reference": "urn:uuid:7da65fc0-5847-582c-98aa-14d8e9da41f0"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T18:10:00-05:00",
+          "end": "2026-11-14T18:45:00-05:00"
+        },
+        "recorded": "2026-11-14T18:45:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:3fdfd008-24bc-5c90-81d7-c828002c07a4"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:68eddb52-3ead-568f-ab5c-671226240060",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T19:00:00-05:00 - [F2F-08-HOSP-OBS-19:00] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:74e86100-6d69-55c2-8067-af0ff37269c5"
+          },
+          {
+            "reference": "urn:uuid:1a458db5-3242-57c5-989c-191fbad6613e"
+          },
+          {
+            "reference": "urn:uuid:84878b6c-f359-579a-98ad-153e66361a8e"
+          },
+          {
+            "reference": "urn:uuid:678f2bd3-2c90-5003-b331-a52a9f6a058c"
+          },
+          {
+            "reference": "urn:uuid:e6ccd7a2-15c5-5edc-8b44-e9e4761e3dfd"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T19:00:00-05:00",
+        "recorded": "2026-11-14T19:00:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a653a20e-0004-5a5f-ab8c-a59084696c4a",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T19:25:00-05:00 - [F2F-08-HOSP-OBS-19:25] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:4f6ca27b-6add-5c51-adfb-edeed863c21e"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T19:25:00-05:00",
+        "recorded": "2026-11-14T19:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4f005d68-d5ff-54ef-ad51-b39039534ee8",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T20:55:00-05:00 - [F2F-08-HOSP-DX-20:55] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:30ee5918-0a35-5438-ae3e-e47b8d176d3d"
+          },
+          {
+            "reference": "urn:uuid:99363dc3-aff4-5d84-b040-d2a8091b7da4"
+          },
+          {
+            "reference": "urn:uuid:94510781-b777-5c10-af5a-86fb1948d523"
+          },
+          {
+            "reference": "urn:uuid:ba916270-f48c-5e5d-b516-fe11eca7f5cf"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T20:55:00-05:00",
+        "recorded": "2026-11-14T20:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a0ec4c07-5f70-5d43-a273-e4f1ab687fe5",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T21:55:00-05:00 - [F2F-08-HOSP-DX-21:55] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:9c7bab53-3394-503e-9693-ef2c03ed66c4"
+          },
+          {
+            "reference": "urn:uuid:08d9a9d2-b7bd-5070-87eb-298352c93d7e"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T21:55:00-05:00",
+        "recorded": "2026-11-14T21:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b4343661-5bff-51e2-aa59-129ee014a3b5",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-15T12:55:00-05:00 - [F2F-08-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:aec2ab17-6aca-5570-bbe4-060fdd0a68fb"
+          }
+        ],
+        "occurredDateTime": "2026-11-15T12:55:00-05:00",
+        "recorded": "2026-11-15T12:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9d187256-3950-5ab0-b56c-d624c7538f06",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T22:20:00-05:00 - [F2F-09-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:f22220be-651c-5e76-bfa8-075d6e7f320e"
+          },
+          {
+            "reference": "urn:uuid:3dd11a81-8f83-5a33-859c-a54bf504ae98"
+          },
+          {
+            "reference": "urn:uuid:04c463fb-6350-59e0-8749-5eae91b20191"
+          },
+          {
+            "reference": "urn:uuid:a0dd050d-2b8a-54da-b26b-3abeb9f87265"
+          },
+          {
+            "reference": "urn:uuid:0fce995f-181b-5fac-8520-c9dd7bc27ba4"
+          },
+          {
+            "reference": "urn:uuid:adc15dc7-87ac-55a4-aee8-c567f59b4118"
+          },
+          {
+            "reference": "urn:uuid:30ac07f5-345e-5cf6-840f-eab40583250f"
+          },
+          {
+            "reference": "urn:uuid:6f52330b-58e8-5048-8107-55bec3d1c129"
+          },
+          {
+            "reference": "urn:uuid:0ea9c023-3595-53fe-94c2-da0dee826bb1"
+          },
+          {
+            "reference": "urn:uuid:2fbf622b-ae77-5db2-ac4c-9c8fc7d6e005"
+          },
+          {
+            "reference": "urn:uuid:060193cc-b082-52f5-a49f-334901b6e54a"
+          },
+          {
+            "reference": "urn:uuid:1358d4b4-aa11-5d6a-8578-2e435480d1a4"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T21:45:00-05:00",
+          "end": "2026-11-14T22:20:00-05:00"
+        },
+        "recorded": "2026-11-14T22:20:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:045e47e9-b4be-51c2-b75f-b7f745ca1d02"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:251ded1b-891f-5146-8de8-80f9f1f1a06b",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T22:35:00-05:00 - [F2F-09-HOSP-OBS-22:35] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:6299d514-3660-5503-8e4b-19aa49613776"
+          },
+          {
+            "reference": "urn:uuid:a860053e-22f4-554c-abe1-ebc5df2820e1"
+          },
+          {
+            "reference": "urn:uuid:0ef46844-6ab2-5bbc-8c0e-8f324ca0c410"
+          },
+          {
+            "reference": "urn:uuid:02478595-3127-5ff8-a492-69fe42d9b725"
+          },
+          {
+            "reference": "urn:uuid:58d4396a-ed69-5a65-b2a4-4b1ae2269ebf"
+          },
+          {
+            "reference": "urn:uuid:fffbbff4-8fe6-5e72-b75b-cc80d650b410"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T22:35:00-05:00",
+        "recorded": "2026-11-14T22:35:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7cd434af-de88-5c4a-ad14-4960e1ea2892",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-15T00:30:00-05:00 - [F2F-09-HOSP-DX-00:30] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:a1141f97-b43f-5c91-8bac-348884387c85"
+          },
+          {
+            "reference": "urn:uuid:d0d16d35-a10e-544f-899e-ecf8730c0a76"
+          },
+          {
+            "reference": "urn:uuid:96a5f733-d9eb-5c79-b1d3-ed6355d3fb3b"
+          },
+          {
+            "reference": "urn:uuid:9e79c21c-6a73-5615-95ef-495a89a7d7c0"
+          },
+          {
+            "reference": "urn:uuid:016432d4-68a0-53a3-ad73-7f69f3580a9a"
+          }
+        ],
+        "occurredDateTime": "2026-11-15T00:30:00-05:00",
+        "recorded": "2026-11-15T00:30:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7be68d00-3f4d-5bbe-88fb-44b39facb773",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-20T22:30:00-05:00 - [F2F-09-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:6c9cc770-2422-5e81-832f-ff2d8abe5618"
+          }
+        ],
+        "occurredDateTime": "2026-11-20T22:30:00-05:00",
+        "recorded": "2026-11-20T22:30:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:bee871b8-76fe-58cd-a7b9-d491c28b58c3"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:792d0789-b339-522f-ada9-0a7f6446e57a",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-15T02:55:00-05:00 - [F2F-10-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:98e5cadd-8a11-50b6-9b17-8f3c48da01ea"
+          },
+          {
+            "reference": "urn:uuid:bae834be-c5f9-53b7-aec8-7ea3f5efa500"
+          },
+          {
+            "reference": "urn:uuid:6f3aa9aa-fec9-54d7-bf3a-9a07b3f501a2"
+          },
+          {
+            "reference": "urn:uuid:5d857f27-40d3-5a9a-9a5b-e332330ec456"
+          },
+          {
+            "reference": "urn:uuid:9d746094-247b-5e06-8d0d-7603836ff7cd"
+          },
+          {
+            "reference": "urn:uuid:254406b9-84b3-51ce-b4c9-694c3f244c65"
+          },
+          {
+            "reference": "urn:uuid:ae00ea3a-4c92-55aa-aa15-ccc7da1f52cb"
+          },
+          {
+            "reference": "urn:uuid:706c8363-ac7a-567f-b8df-b174208a5826"
+          },
+          {
+            "reference": "urn:uuid:8137dafd-839f-5893-9891-73a499823041"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-15T02:20:00-05:00",
+          "end": "2026-11-15T02:55:00-05:00"
+        },
+        "recorded": "2026-11-15T02:55:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:e0508e3e-f44d-5824-820f-24f3a33d4c49"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d7ea7637-f5c9-5fc0-8488-a5d423ec365b",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-15T03:10:00-05:00 - [F2F-10-HOSP-OBS-03:10] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:c9197ad5-c200-5a08-ae99-1c12fae97381"
+          },
+          {
+            "reference": "urn:uuid:548af709-359f-55d1-b1d0-24e23e6bb3b3"
+          },
+          {
+            "reference": "urn:uuid:1ae80cad-4086-5428-9940-3cd24193cc37"
+          },
+          {
+            "reference": "urn:uuid:b7f8130b-b4e8-53bc-8933-e63bed196a7d"
+          },
+          {
+            "reference": "urn:uuid:2337287b-12bc-59e7-829e-edaed02ab0b5"
+          },
+          {
+            "reference": "urn:uuid:e71bc3e3-ae3f-5ec5-8858-4860f9643d59"
+          }
+        ],
+        "occurredDateTime": "2026-11-15T03:10:00-05:00",
+        "recorded": "2026-11-15T03:10:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6f35b4dd-ca38-5675-a4af-343a6e498f22",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-15T05:05:00-05:00 - [F2F-10-HOSP-DX-05:05] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:732b72b9-da17-57d3-95a5-1b6232e04e86"
+          },
+          {
+            "reference": "urn:uuid:8eac1be2-dd74-5c4b-bfb0-37e64c10d3cf"
+          },
+          {
+            "reference": "urn:uuid:c0f05063-0562-5d17-b095-9b0cf47cfeb6"
+          },
+          {
+            "reference": "urn:uuid:450604fd-89c9-50d1-99b7-b00bfd174f6c"
+          }
+        ],
+        "occurredDateTime": "2026-11-15T05:05:00-05:00",
+        "recorded": "2026-11-15T05:05:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:263a2ba4-c8ce-5dab-a3c8-4a8ecbfbead4",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-16T01:05:00-05:00 - [F2F-10-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:0649a6f5-a933-52b2-bd96-5841725eef2a"
+          }
+        ],
+        "occurredDateTime": "2026-11-16T01:05:00-05:00",
+        "recorded": "2026-11-16T01:05:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:08e37b8b-a6a2-5f70-8294-63de8ad682fb"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b137b9a2-7e6b-559b-af44-117a43a9db5d",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - EMS ePCR - recorded 2026-11-14T17:25:00-05:00 - [F2F-11-EMS-EPCR] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:96a929d7-5931-56f8-a9aa-7a7f2dad14ea"
+          },
+          {
+            "reference": "urn:uuid:9cd191b6-9141-5db5-8188-7efcdd1e0e3c"
+          },
+          {
+            "reference": "urn:uuid:e63578a3-ab90-5d9e-a634-06410c63a4ba"
+          },
+          {
+            "reference": "urn:uuid:98712b8d-fbdc-50cc-aa5d-62f6be430170"
+          },
+          {
+            "reference": "urn:uuid:11ce215f-b8bc-5e8e-9478-e1513cb6b740"
+          },
+          {
+            "reference": "urn:uuid:d2f14809-c9ef-5dfd-a605-498d0958619c"
+          },
+          {
+            "reference": "urn:uuid:109a20db-674c-54b6-98b6-a5b70711a0cf"
+          },
+          {
+            "reference": "urn:uuid:828f4810-8b33-5a6b-bb39-f79eb06ffda9"
+          },
+          {
+            "reference": "urn:uuid:4c03d0c5-d6d8-5fdc-a46e-6c393edff11a"
+          },
+          {
+            "reference": "urn:uuid:3ee20177-3fff-55d9-89c1-b9faaa5a8e2f"
+          },
+          {
+            "reference": "urn:uuid:3e2bd56c-bdc3-5f2b-887c-eccd2949e5e9"
+          },
+          {
+            "reference": "urn:uuid:0dcb69ff-7d12-5464-ab61-e3848f7d3fae"
+          },
+          {
+            "reference": "urn:uuid:47cd4e68-576d-5942-a327-e35b657f3a76"
+          },
+          {
+            "reference": "urn:uuid:d10b84f9-5421-5054-a8c8-0dcf53433d77"
+          }
+        ],
+        "occurredPeriod": {
+          "start": "2026-11-14T16:50:00-05:00",
+          "end": "2026-11-14T17:25:00-05:00"
+        },
+        "recorded": "2026-11-14T17:25:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:045e47e9-b4be-51c2-b75f-b7f745ca1d02"
+            },
+            "onBehalfOf": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          },
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/core/CodeSystem/us-core-provenance-participant-type",
+                  "code": "transmitter",
+                  "display": "Transmitter"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:58e6a79f-0f9c-5768-a02b-ba61bdd6626b"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cc61997e-1718-56ba-a79c-d523d4dbfdfb",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital observations - recorded 2026-11-14T17:40:00-05:00 - [F2F-11-HOSP-OBS-17:40] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:809a0335-4488-5ca9-ba51-b24910881470"
+          },
+          {
+            "reference": "urn:uuid:a9b7949c-1449-52ac-8a9f-abe9fa7185e3"
+          },
+          {
+            "reference": "urn:uuid:9f25b4ee-1cde-5694-89bf-7d946cb79616"
+          },
+          {
+            "reference": "urn:uuid:3a83ab0a-4e09-55b0-a29c-0b39b56ebc12"
+          },
+          {
+            "reference": "urn:uuid:8f960eef-d35a-5ee0-90db-cb1de7f384b2"
+          },
+          {
+            "reference": "urn:uuid:aadf2a25-286b-5a86-b971-ce751669679b"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T17:40:00-05:00",
+        "recorded": "2026-11-14T17:40:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2b1e7f91-d355-5efd-8783-bcfd7b1cc45b",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital diagnoses - recorded 2026-11-14T19:35:00-05:00 - [F2F-11-HOSP-DX-19:35] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:74054494-33f9-5803-8fda-12e0162ae410"
+          },
+          {
+            "reference": "urn:uuid:4ee52cb6-751b-5b98-9884-b1b93aaff097"
+          },
+          {
+            "reference": "urn:uuid:26ed3c91-d163-5a2d-aea4-6474fd8e83ec"
+          },
+          {
+            "reference": "urn:uuid:a1bdba17-0c11-550b-a276-642775c216aa"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T19:35:00-05:00",
+        "recorded": "2026-11-14T19:35:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cafb59d2-88b8-5e3b-af93-695300278602",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital procedures - recorded 2026-11-14T20:35:00-05:00 - [F2F-11-HOSP-PROC] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:ab48b810-1706-558d-a8c3-359f15536f20"
+          }
+        ],
+        "occurredDateTime": "2026-11-14T20:35:00-05:00",
+        "recorded": "2026-11-14T20:35:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a8f70393-5ad5-5030-b246-49318fe11558",
+      "resource": {
+        "resourceType": "Provenance",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Provenance - hospital discharge - recorded 2026-11-21T17:35:00-05:00 - [F2F-11-HOSP-DISCHARGE] (synthetic)</div>"
+        },
+        "target": [
+          {
+            "reference": "urn:uuid:a91cfa3e-9815-5bbe-b0d0-ee51e96ed514"
+          }
+        ],
+        "occurredDateTime": "2026-11-21T17:35:00-05:00",
+        "recorded": "2026-11-21T17:35:00-05:00",
+        "agent": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/provenance-participant-type",
+                  "code": "author",
+                  "display": "Author"
+                }
+              ]
+            },
+            "who": {
+              "reference": "urn:uuid:d98a5102-16d4-53a2-b2e8-6b21b577e262"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Provenance"
       }
     }
   ]

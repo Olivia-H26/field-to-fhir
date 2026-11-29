@@ -45,7 +45,17 @@ Data loader (`admin-load.html`), create, read, update and search, with no delete
 openid fhirUser
 user/Organization.crus user/Practitioner.crus user/PractitionerRole.crus user/Patient.crus
 user/Encounter.crus user/Condition.crus user/Observation.crus user/Procedure.crus
+user/Provenance.crus
 ```
+
+## Provenance
+
+The data includes US Core 6.1.0 Provenance for the clinical records: one Provenance per documentation activity, 52 in all.
+
+- **EMS (one per call):** the call, field impressions and symptoms, and field measurements. Author: the EMT completing the ePCR, on behalf of the EMS agency. Transmitter: the EMS agency. Recorded at transfer of care.
+- **Hospital (one per activity):** arrival measurements, procedures, diagnoses, and the visit at discharge. Author: the hospital. Recorded when each was documented.
+
+Patients, practitioners, roles and organizations have no Provenance. FHIR R4 Provenance has no identifier, so the loader finds an existing Provenance by its first target (`Provenance?target=`).
 
 ## Privacy, confidentiality and security
 
