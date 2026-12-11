@@ -357,7 +357,6 @@
             "coding": [
               {
                 "system": "http://nucc.org/provider-taxonomy",
-                "version": "26.1",
                 "code": "146N00000X",
                 "display": "Basic Emergency Medical Technician"
               }
@@ -481,7 +480,6 @@
             "coding": [
               {
                 "system": "http://nucc.org/provider-taxonomy",
-                "version": "26.1",
                 "code": "146N00000X",
                 "display": "Basic Emergency Medical Technician"
               }
@@ -605,7 +603,6 @@
             "coding": [
               {
                 "system": "http://nucc.org/provider-taxonomy",
-                "version": "26.1",
                 "code": "146M00000X",
                 "display": "Intermediate Emergency Medical Technician"
               }
@@ -729,7 +726,6 @@
             "coding": [
               {
                 "system": "http://nucc.org/provider-taxonomy",
-                "version": "26.1",
                 "code": "146M00000X",
                 "display": "Intermediate Emergency Medical Technician"
               }
@@ -853,7 +849,6 @@
             "coding": [
               {
                 "system": "http://nucc.org/provider-taxonomy",
-                "version": "26.1",
                 "code": "146L00000X",
                 "display": "Paramedic"
               }
@@ -977,7 +972,6 @@
             "coding": [
               {
                 "system": "http://nucc.org/provider-taxonomy",
-                "version": "26.1",
                 "code": "146L00000X",
                 "display": "Paramedic"
               }
