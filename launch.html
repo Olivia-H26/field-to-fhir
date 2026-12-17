@@ -12,7 +12,6 @@
     body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
     .hero { background: #0f3d63; color: #fff; padding: clamp(1rem, 5vh, 2.5rem) 1.25rem clamp(.9rem, 4vh, 2rem); }
     .hero .in { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; }
-    /* The badge scales with the screen's width and height, so it fits a phone held upright or sideways. */
     .hero img { width: min(360px, 70vw, 40vh); height: min(360px, 70vw, 40vh); border-radius: 21.6%; box-shadow: 0 8px 28px rgba(0,0,0,.28); flex: none; }
     .wrap { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: clamp(1rem, 4vh, 2rem) 1.25rem; display: flex; flex-direction: column; justify-content: center; }
     .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.6rem 1.8rem; text-align: center; }
@@ -28,7 +27,6 @@
       .purpose { font-size: 1.05rem; line-height: 1.55; }
       #signin { width: 100%; max-width: 320px; }
     }
-    /* Phone held sideways: badge on the left, text and Sign in on the right, all on one screen. */
     @media (orientation: landscape) and (max-height: 540px) {
       body { flex-direction: row; }
       .hero { display: flex; align-items: center; padding: 1rem 1.25rem; }
@@ -60,7 +58,6 @@
 
   <script>
     "use strict";
-    // Dashboard sign-in: SMART App Launch 2.2.0, standalone provider launch, read and search only.
     const CLIENT_ID = "my_web_app";
     const REDIRECT_URI = new URL("index.html", window.location.href).href;
     const SCOPES = [
@@ -75,11 +72,6 @@
       "user/Observation.rs"
     ].join(" ");
 
-    // Only these sign-in servers are trusted. The fhirclient library would otherwise accept any
-    // server named in the address bar (?iss=...), so the app checks the address first.
-    //  1. The SMART Health IT sandbox (normal use).
-    //  2. Inferno's simulated SMART server, used only to test this app with the
-    //     SMART App Launch STU2.2 Client test suite (launch.html?iss=<that address>).
     const TRUSTED_ISSUERS = [
       window.EMS_SMART_ISSUER,
       "https://inferno.healthit.gov/suites/custom/smart_client_stu2_2/fhir"
@@ -119,8 +111,6 @@
     }
     document.getElementById("signin").addEventListener("click", start);
 
-    // A scanned triage tag (launch.html?tag=MI-0107) is kept through sign-in, then the dashboard
-    // opens that patient if the EMT was on the call. Only a tag number is accepted; nothing else is read.
     (function keepScannedTag() {
       const tag = (new URLSearchParams(window.location.search).get("tag") || "").trim().toUpperCase();
       sessionStorage.removeItem("F2F_SCAN_TAG");

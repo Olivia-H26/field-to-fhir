@@ -61,25 +61,14 @@ const CLIENT_ID = "my_web_app";
 const REDIRECT_URI = new URL("admin-load.html", window.location.href).href.split("?")[0];
 const ID_SYS = "https://olivia-h26.github.io/field-to-fhir/identifiers/case";
 const TYPES = ["Organization", "Practitioner", "PractitionerRole", "Patient", "Encounter", "Condition", "Observation", "Procedure", "Provenance"];
-// Create, read, update and search (no delete): update lets a reload bring records already in the sandbox
-// up to date with the data file the same day, instead of waiting for the nightly reset.
 const SCOPES = ["openid", "fhirUser"].concat(TYPES.map(t => "user/" + t + ".crus")).join(" ");
 
-// Only the EMS Organization Medical Director may load data. She is a built-in sandbox practitioner,
-// so she is there even after the nightly reset. EMTs who sign in here are turned away.
-// Note: this check runs in the browser. In a real system the authorization server would enforce it.
 const ADMIN_NPI = "93370";
 const ADMIN_LABEL = "Dr. Albertine Orn, EMS Organization Medical Director";
 const isAdmin = u => !!u && u.resourceType === "Practitioner" &&
   (u.identifier || []).some(i => i.system === "http://hl7.org/fhir/sid/us-npi" && i.value === ADMIN_NPI);
 let adminOK = false;
 
-// The admin door has its own sandbox settings:
-// - a provider list, so the Practitioner list on the sandbox's login page shows Dr. Albertine Orn and no one
-//   else. The sandbox skips the list when it has one ID, so a second ID that matches no practitioner keeps
-//   the list on screen with her alone in it.
-// - a scope cap, so the sandbox refuses any permission beyond the ones listed in SCOPES.
-// Same settings as js/smart-config.js otherwise: provider standalone launch, public client, PKCE required.
 const ADMIN_PRACTITIONER_ID = "52919099-6a7a-442c-b0d5-2b02c0dd4b74";
 const ADMIN_PROVIDERS = ADMIN_PRACTITIONER_ID + ",no-such-practitioner";
 const ADMIN_LAUNCH = btoa(JSON.stringify([2, "", ADMIN_PROVIDERS, "MANUAL", 0, 0, 0, SCOPES, "", "", "", "", "", "", 0, 2, ""]))
@@ -101,8 +90,6 @@ function result(ok, text) {
 let client = null;
 
 $("signin").addEventListener("click", () => {
-  // The admin page signs in only to the sandbox. The fhirclient library would otherwise accept
-  // a different server or client named in the address bar, so refuse any such setting.
   const q = new URLSearchParams(window.location.search);
   const bad = ["iss", "launch", "fhirServiceUrl", "clientId", "patientId"].filter(n => q.has(n));
   if (bad.length) { $("who").textContent = "Sign-in stopped: this page does not accept " + bad.join(", ") + " in its address."; return; }
@@ -121,7 +108,7 @@ if (params.has("code") || params.has("state")) {
       u = await c.user.read();
       const n = (u.name && u.name[0]) || {};
       name = [(n.given || []).join(" "), n.family].filter(Boolean).join(" ") || u.id;
-    } catch (e) { /* identity is required: without it the admin check fails closed */ }
+    } catch (e) {  }
     adminOK = isAdmin(u);
     if (!adminOK) {
       $("who").innerHTML = "";
@@ -141,14 +128,11 @@ if (params.has("code") || params.has("state")) {
   }).catch(e => { $("who").textContent = "Sign-in failed: " + e.message; });
 }
 
-// After loading, go on to the crew sign-in. The admin's sign-in is cleared first, so the crew page
-// never reuses the admin's permissions.
 $("tocrew").addEventListener("click", () => {
   sessionStorage.clear();
   location.replace(new URL("launch.html", location.href).href);
 });
 
-// The sandbox briefly caches search results, so every search asks for a fresh answer.
 async function findByIdentifier(type, value) {
   const b = await client.request({
     url: type + "?identifier=" + encodeURIComponent(ID_SYS + "|" + value) + "&_count=5",
@@ -157,9 +141,6 @@ async function findByIdentifier(type, value) {
   return (b.entry || []).map(e => e.resource);
 }
 
-// FHIR R4 Provenance has no identifier element, so a Provenance is found by its first target instead.
-// In the data file every clinical record is the target of exactly one Provenance, so that search is unique.
-// Provenance records come last in the file, so their targets are already on the server by then.
 async function findExisting(entry, map) {
   const r = entry.resource;
   if (r.resourceType !== "Provenance") return findByIdentifier(r.resourceType, r.identifier[0].value);
@@ -172,7 +153,6 @@ async function findExisting(entry, map) {
   return (b.entry || []).map(e => e.resource);
 }
 
-// Remove links that still point inside the data file (urn:uuid:), i.e. to records not created yet.
 function dropUnresolved(obj) {
   const bad = v => v && typeof v === "object" && typeof v.reference === "string" && v.reference.startsWith("urn:uuid:");
   const holdsBad = v => bad(v) || (v && typeof v === "object" && !Array.isArray(v) && Object.values(v).some(bad));
@@ -190,7 +170,6 @@ function dropUnresolved(obj) {
   return obj;
 }
 
-// Compare a record in the sandbox with the data file, ignoring what the server adds itself.
 function canon(o) {
   if (Array.isArray(o)) return o.map(canon);
   if (o && typeof o === "object") { const out = {}; Object.keys(o).sort().forEach(k => { out[k] = canon(o[k]); }); return out; }
@@ -213,7 +192,6 @@ function swapRefs(obj, map) {
   return obj;
 }
 
-// Validation gate: send the whole data file to the official HL7 FHIR Validator first. Fail closed.
 const VALIDATOR = "https://validator.fhir.org/validate";
 async function validateBundle(text) {
   const v = $("validation");
@@ -276,19 +254,15 @@ $("load").addEventListener("click", async () => {
     }
     $("results").innerHTML = "<li class='muted'>Loading...</li>";
     const bundle = JSON.parse(text);
-    const map = {};               // urn:uuid -> Type/id
-    const byIdent = {};           // identifier value -> saved resource
+    const map = {};
+    const byIdent = {};
     let created = 0, existed = 0, updated = 0, duplicates = 0;
-    // A name for each record in the log: its identifier, or for a Provenance, the identifier of its first target.
     const idOf = {};
     for (const e of bundle.entry) if (e.resource.identifier) idOf[e.fullUrl] = e.resource.identifier[0].value;
     const keyOf = e => e.resource.resourceType === "Provenance"
       ? "Provenance of " + idOf[e.resource.target[0].reference] : e.resource.identifier[0].value;
 
-    // Pass 1, in file order: find each record, or create it if missing. A record can point to one that
-    // comes later in the file (a hospital visit to its discharge diagnosis), so links to records not yet
-    // on the server are held back here and filled in by pass 2.
-    const savedNow = {};          // identifier value -> record as it is on the server now
+    const savedNow = {};
     const createdNow = new Set();
     for (const entry of bundle.entry) {
       const type = entry.resource.resourceType;
@@ -308,8 +282,6 @@ $("load").addEventListener("click", async () => {
       map[entry.fullUrl] = type + "/" + saved.id;
       savedNow[idv] = saved;
     }
-    // Pass 2: every record now has a server ID, so each one can be compared in full with the data file.
-    // Out of date (including links held back in pass 1): replace it in place, same server ID.
     for (const entry of bundle.entry) {
       const res = swapRefs(entry.resource, map);
       const type = res.resourceType;
@@ -335,7 +307,6 @@ $("load").addEventListener("click", async () => {
 });
 
 let saved = {};
-// Read each record back by the ID the server gave it. If that ID isn't known, search by identifier.
 async function one(type, idv) {
   if (saved[idv]) return client.request(type + "/" + saved[idv].id);
   const r = await findByIdentifier(type, idv);
@@ -362,7 +333,6 @@ async function verify(byIdent) {
       if (!(hospEnc.reasonReference || []).some(r => refIs(r, "Condition", emsDx.id))) problems.push("hospital visit has no link back to the EMS impression");
       if (((emsDx.verificationStatus || {}).coding || [])[0]?.code !== "provisional") problems.push("EMS impression is not provisional");
       if (i === 11) {
-        // Unidentified patient: the alias record must point to the identified record (Patient.link "replaced-by").
         const idd = await one("Patient", cid + "-IDENTIFIED");
         if (!(p.link || []).some(l => l.type === "replaced-by" && refIs(l.other, "Patient", idd.id))) problems.push("alias record not linked to the identified record");
       }

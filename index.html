@@ -171,19 +171,16 @@ let client = null;
 const cache = new Map();
 let patientCount = null;
 let hospitalList = [];
-let hospitalFilter = null;   // Organization id of the hospital being viewed, or null for all
-let patientRows = [];        // { p, tag, hospId, button }
-let me = null;               // the signed-in user's Practitioner record
-let isAgencyEmt = false;     // only this agency's EMS providers see any patients
+let hospitalFilter = null;
+let patientRows = [];
+let me = null;
+let isAgencyEmt = false;
 
-// Not coming back from sign-in: go to the sign-in page.
 const qs = new URLSearchParams(location.search);
 if (!qs.has("code") && !qs.has("state") && !sessionStorage.getItem("SMART_KEY")) {
   location.replace(new URL("launch.html", location.href).href);
 }
 
-// A triage tag scanned with the phone camera arrives through launch.html?tag=..., which keeps it
-// through sign-in. It is looked up once the signed-in EMT's own calls have loaded.
 let pendingTag = sessionStorage.getItem("F2F_SCAN_TAG");
 sessionStorage.removeItem("F2F_SCAN_TAG");
 
@@ -206,7 +203,6 @@ const refIs = (ref, type, id) => !!ref && typeof ref.reference === "string" &&
 const refId = (ref, type) => { const m = ref && typeof ref.reference === "string" && ref.reference.match(new RegExp("(?:^|/)" + type + "/([^/]+)$")); return m ? m[1] : null; };
 const address = o => { const a = (o.address || [])[0]; return a ? [(a.line || []).join(", "), a.city, [a.state, a.postalCode].filter(Boolean).join(" ")].filter(Boolean).join(", ") : ""; };
 const clean = s => String(s == null ? "" : s).replace(/\s*\(Synthetic\)\s*/gi, " ").trim();
-// Show which US Core 6.1.0 profile a record claims (read from the record itself).
 const PROFILE_NAMES = {
   "us-core-organization": "US Core Organization", "us-core-patient": "US Core Patient",
   "us-core-practitioner": "US Core Practitioner", "us-core-practitionerrole": "US Core PractitionerRole",
@@ -224,7 +220,6 @@ const profileTag = r => {
 };
 const readTag = type => `<span class="std smart" title="SMART App Launch 2.2.0 resource-level scope">SMART 2.2.0 · user/${esc(type)}.rs</span>`;
 const fhirTag = '<span class="std fhir">FHIR 4.0.1</span>';
-// Easter-egg headings, matched by each organization's project tag.
 const HEADINGS = {
   "F2F-AGENCY-001": "EMS Organization FHIR 4.0.1",
   "F2F-HOSP-001": "SMART 2.2.0 Hospital",
@@ -234,17 +229,14 @@ const HEADINGS = {
 const tagOf = r => ((r && r.identifier) || []).find(i => i.system === ID_SYS) || {};
 const heading = o => HEADINGS[tagOf(o).value] || clean(o && o.name);
 const eggTag = o => HEADINGS[tagOf(o).value] ? `<span class="std">${esc(HEADINGS[tagOf(o).value])}</span>` : "";
-// Loop-logo bullet: the app's loop ring with initials inside.
 const loopAvatar = (letters, color) => `<svg class="avatar" viewBox="0 0 40 40" aria-hidden="true">
   <path d="M33 26a14 14 0 1 1-1-14" fill="none" stroke="${color || "#2563eb"}" stroke-width="3.2" stroke-linecap="round"/>
   <path d="M27 11l5 1.5 1.5-5" fill="none" stroke="${color || "#2563eb"}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="19.5" y="24.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#ea580c">${esc(letters)}</text></svg>`;
-// A crew member's title, from their NUCC licensure level.
 const TITLES = { "146L00000X": "Paramedic", "146M00000X": "AEMT", "146N00000X": "EMT" };
 const titleOf = role => TITLES[code0(((role && role.specialty) || [])[0]).code] || "";
 const phone = o => ((o.telecom || []).find(t => t.system === "phone") || {}).value || "";
 
-// Find one record by its project tag (business identifier), never by a hard-coded server ID.
 async function byTag(type, value) {
   const b = await client.request({
     url: type + "?identifier=" + encodeURIComponent(ID_SYS + "|" + value) + "&_count=5",
@@ -254,7 +246,6 @@ async function byTag(type, value) {
   if (found.length > 1) throw new Error(type + " " + value + " has duplicates");
   return found[0] || null;
 }
-// Read a record a reference points to (saved, so each one is fetched once).
 async function readRef(type, ref) {
   const id = refId(ref, type);
   if (!id) return null;
@@ -262,7 +253,6 @@ async function readRef(type, ref) {
   if (!cache.has(key)) cache.set(key, client.request(key).catch(() => null));
   return cache.get(key);
 }
-// A crew member's licensure level: their PractitionerRole (NUCC specialty) at the agency.
 async function roleFor(practitionerId, agencyId) {
   const key = "role:" + practitionerId;
   if (!cache.has(key)) cache.set(key, client.request({
@@ -280,7 +270,6 @@ FHIR.oauth2.ready().then(async c => {
     const u = await c.user.read();
     me = u;
     if (tagValue(u, ID_SYS)) {
-      // One of this agency's EMS providers: show their title from their licensure level.
       const role = await roleFor(u.id, null);
       $("who").textContent = "Signed in as " + ((titleOf(role) ? titleOf(role) + " " : "") + nameOf(u));
       isAgencyEmt = true;
@@ -327,8 +316,6 @@ async function loadAgency() {
   }
 }
 
-// Minimum necessary: ask the server ONLY for EMS calls this signed-in provider worked
-// (Encounter search by participant), then read just those patients. Nobody else's records are requested.
 async function loadList() {
   if (!isAgencyEmt) {
     patientCount = 0;
@@ -381,19 +368,14 @@ async function loadList() {
   applyHospitalScope();
   setHospital(hospitalFilter);
   if (pendingTag) { const t = pendingTag; pendingTag = null; lookupTag(t); }
-  else openRow(patientRows[0]);   // most recent call opens automatically
+  else openRow(patientRows[0]);
 }
 
-// ---- Triage tag scan ----
-// The tag number is matched the way patient tracking systems do it: by the triage tag identifier on the
-// encounter (US Core Encounter.identifier, Encounter?identifier=system|value), read-only under the
-// dashboard's user/Encounter.rs scope. Minimum necessary: the search also names the signed-in EMT as a
-// participant, so the server returns only that EMT's own calls with this tag, never anyone else's.
 const TAG_RE = /^[A-Z0-9][A-Z0-9-]{0,31}$/;
 const scanLink = tag => new URL("launch.html?tag=" + encodeURIComponent(tag), location.href).href;
 function tagFromScan(text) {
   let t = String(text || "").trim();
-  try { const u = new URL(t); if (u.searchParams.get("tag")) t = u.searchParams.get("tag"); } catch (e) { /* plain text */ }
+  try { const u = new URL(t); if (u.searchParams.get("tag")) t = u.searchParams.get("tag"); } catch (e) {  }
   t = t.toUpperCase();
   return TAG_RE.test(t) ? t : null;
 }
@@ -426,13 +408,9 @@ async function lookupTag(raw) {
   $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// In-app scanner: the phone camera inside the signed-in dashboard (jsQR reads the frames).
-// Each opening of the scanner is one session. Closing it (Cancel, a read tag, or opening it again)
-// ends the session, stops the camera and detaches it from the video box, so the next opening starts
-// clean. A camera that only finishes starting after its session has ended is stopped at once.
 let scanStream = null, scanTimer = null, scanSession = 0;
-const SCAN_MAX = 800;     // frames are read at most 800 px on the long side, so a phone keeps up
-const SCAN_EVERY = 120;   // ms between reads
+const SCAN_MAX = 800;
+const SCAN_EVERY = 120;
 function closeScanner() {
   scanSession++;
   if (scanTimer) cancelAnimationFrame(scanTimer);
@@ -457,10 +435,9 @@ async function openScanner() {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } });
   } catch (e) {
     err = e;
-    // Some phones refuse the back-camera request but allow any camera: try once more without it.
     if (e && e.name === "OverconstrainedError") { try { stream = await navigator.mediaDevices.getUserMedia({ video: true }); } catch (e2) { err = e2; } }
   }
-  if (session !== scanSession) { if (stream) stream.getTracks().forEach(t => t.stop()); return; }  // closed meanwhile
+  if (session !== scanSession) { if (stream) stream.getTracks().forEach(t => t.stop()); return; }
   if (!stream) {
     $("scanhint").textContent = (err && err.name === "NotAllowedError")
       ? "The live camera is blocked for this site. Use Take photo of tag, or allow the camera (iPhone Safari: aA, then Website Settings, then Camera, then Allow) and try again."
@@ -485,8 +462,6 @@ async function openScanner() {
   };
   scanTimer = requestAnimationFrame(tick);
 }
-// Photo fallback: the phone's own camera takes a picture, and the QR is read from the photo.
-// This needs no live-camera permission, so it works where the live camera is blocked.
 $("scanphoto").addEventListener("change", async () => {
   const file = $("scanphoto").files && $("scanphoto").files[0];
   $("scanphoto").value = "";
@@ -516,13 +491,11 @@ function openRow(row) {
   showCase(row.p, row.tag);
 }
 
-// Hospital cards: only hospitals this provider's own patients were brought to.
 function applyHospitalScope() {
   const mine = new Set(patientRows.map(r => r.hospId).filter(Boolean));
   document.querySelectorAll("#hospitals button").forEach(b => { b.hidden = !mine.has(b.dataset.hosp); });
 }
 
-// Narrow the list to one receiving hospital (or all of this provider's calls when id is null).
 function setHospital(id) {
   hospitalFilter = id;
   document.querySelectorAll("#hospitals button").forEach(b => b.classList.toggle("active", b.dataset.hosp === id));
@@ -550,7 +523,6 @@ const VITALS = [
   { label: "Temperature", codes: ["8310-5"], unit: "°F" },
   { label: "Glucose", codes: ["41653-7", "2345-7"], unit: "mg/dL" }
 ];
-// Only the measurement codes this page shows are requested; no other results are fetched.
 const VITAL_CODES = [...new Set(VITALS.flatMap(d => d.codes))].map(c => "http://loinc.org|" + c).join(",");
 const findVital = (obs, def) => obs.find(x => (x.code.coding || []).some(c => def.codes.includes(c.code)));
 function vitalFor(obs, def) {
@@ -560,7 +532,6 @@ function vitalFor(obs, def) {
   return o.valueQuantity ? o.valueQuantity.value + " " + def.unit : "—";
 }
 
-// Compare the two diagnosis codes with the SNOMED CT hierarchy on the HL7 terminology server ($subsumes).
 async function compareCodes(emsCode, hospCode) {
   if (!emsCode || !hospCode) return "unknown";
   if (emsCode === hospCode) return "equivalent";
@@ -577,7 +548,7 @@ const COMPARE = {
   "not-subsumed": ["bad", "Different: the hospital found a different condition than the EMS field impression."],
   "unknown": ["warn", "Could not check the codes with the terminology server. Compare the two diagnoses above."]
 };
-const CONF_SYS = "http://terminology.hl7.org/CodeSystem/v3-Confidentiality";  // security label system for "restricted"
+const CONF_SYS = "http://terminology.hl7.org/CodeSystem/v3-Confidentiality";
 
 function crewHtml(members) {
   if (!members.length) return '<p class="muted">No crew recorded.</p>';
@@ -621,7 +592,6 @@ async function showCase(p, tag) {
     const emsObs = emsEnc ? obs.filter(o => refIs(o.encounter, "Encounter", emsEnc.id)) : [];
     const hospObs = hospEnc ? obs.filter(o => refIs(o.encounter, "Encounter", hospEnc.id)) : [];
 
-    // Who and where: agency, hospital, crew with licensure levels (all read from the server).
     const [agency, hospital] = await Promise.all([
       emsEnc ? readRef("Organization", emsEnc.serviceProvider) : null,
       hospEnc ? readRef("Organization", hospEnc.serviceProvider) : null
@@ -632,20 +602,15 @@ async function showCase(p, tag) {
       return { part, prac, role };
     }));
 
-    // Restricted diagnoses: ask the server only HOW MANY restricted diagnoses the hospital visit has
-    // (_summary=count). The diagnoses themselves are never requested or shown.
     const restrictedCount = hospEnc ? await client.request({
       url: "Condition?encounter=" + hospEnc.id + "&_security=" + encodeURIComponent(CONF_SYS + "|R") + "&_summary=count",
       headers: { "Cache-Control": "no-cache" } }).then(b => b.total || 0).catch(() => 0) : 0;
-    // Unidentified patient: the triage tag links the EMS and hospital records. Once identified, the alias
-    // record's Patient.link (type "replaced-by") points to the identified record.
     const tagId = tagValue(p, TRIAGE_SYS);
     const repl = (p.link || []).find(l => l.type === "replaced-by");
     const identified = tagId && repl ? await readRef("Patient", repl.other) : null;
     const tagOk = tagId && emsEnc && hospEnc && tagValue(emsEnc, TRIAGE_SYS) === tagId && tagValue(hospEnc, TRIAGE_SYS) === tagId;
     const outcome = await compareCodes(emsDx && code0(emsDx.code).code, hospDx && code0(hospDx.code).code);
 
-    // The hospital visit points back to the EMS impression.
     const linked = hospEnc && emsDx && (hospEnc.reasonReference || []).some(r => refIs(r, "Condition", emsDx.id));
     const ver = c => code0(c && c.verificationStatus).code || "";
 
