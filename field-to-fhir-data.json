@@ -346,7 +346,8 @@
               {
                 "system": "http://snomed.info/sct",
                 "code": "1343658005",
-                "display": "Emergency medical technician"
+                "display": "Emergency medical technician",
+                "version": "http://snomed.info/sct/731000124108"
               }
             ],
             "text": "EMT (Basic)"
@@ -358,7 +359,8 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "146N00000X",
-                "display": "Basic Emergency Medical Technician"
+                "display": "Basic Emergency Medical Technician",
+                "version": "22.1"
               }
             ],
             "text": "EMT (Basic)"
@@ -469,7 +471,8 @@
               {
                 "system": "http://snomed.info/sct",
                 "code": "1343658005",
-                "display": "Emergency medical technician"
+                "display": "Emergency medical technician",
+                "version": "http://snomed.info/sct/731000124108"
               }
             ],
             "text": "EMT (Basic)"
@@ -481,7 +484,8 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "146N00000X",
-                "display": "Basic Emergency Medical Technician"
+                "display": "Basic Emergency Medical Technician",
+                "version": "22.1"
               }
             ],
             "text": "EMT (Basic)"
@@ -592,7 +596,8 @@
               {
                 "system": "http://snomed.info/sct",
                 "code": "1343658005",
-                "display": "Emergency medical technician"
+                "display": "Emergency medical technician",
+                "version": "http://snomed.info/sct/731000124108"
               }
             ],
             "text": "Advanced EMT (AEMT)"
@@ -604,7 +609,8 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "146M00000X",
-                "display": "Intermediate Emergency Medical Technician"
+                "display": "Intermediate Emergency Medical Technician",
+                "version": "22.1"
               }
             ],
             "text": "Advanced EMT (AEMT)"
@@ -715,7 +721,8 @@
               {
                 "system": "http://snomed.info/sct",
                 "code": "1343658005",
-                "display": "Emergency medical technician"
+                "display": "Emergency medical technician",
+                "version": "http://snomed.info/sct/731000124108"
               }
             ],
             "text": "Advanced EMT (AEMT)"
@@ -727,7 +734,8 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "146M00000X",
-                "display": "Intermediate Emergency Medical Technician"
+                "display": "Intermediate Emergency Medical Technician",
+                "version": "22.1"
               }
             ],
             "text": "Advanced EMT (AEMT)"
@@ -850,7 +858,8 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "146L00000X",
-                "display": "Paramedic"
+                "display": "Paramedic",
+                "version": "22.1"
               }
             ],
             "text": "Paramedic"
@@ -973,7 +982,8 @@
               {
                 "system": "http://nucc.org/provider-taxonomy",
                 "code": "146L00000X",
-                "display": "Paramedic"
+                "display": "Paramedic",
+                "version": "22.1"
               }
             ],
             "text": "Paramedic"
@@ -21774,7 +21784,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -21869,7 +21879,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -21926,7 +21936,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -21971,7 +21981,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22019,7 +22029,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22061,7 +22071,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22153,7 +22163,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22207,7 +22217,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22252,7 +22262,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22294,7 +22304,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22386,7 +22396,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22443,7 +22453,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22485,7 +22495,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22539,7 +22549,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22581,7 +22591,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22623,7 +22633,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22718,7 +22728,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22772,7 +22782,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22826,7 +22836,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22868,7 +22878,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22910,7 +22920,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -22999,7 +23009,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23056,7 +23066,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23101,7 +23111,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23143,7 +23153,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23229,7 +23239,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23283,7 +23293,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23325,7 +23335,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23367,7 +23377,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23409,7 +23419,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23492,7 +23502,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23546,7 +23556,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23588,7 +23598,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23630,7 +23640,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23728,7 +23738,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23782,7 +23792,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23824,7 +23834,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23875,7 +23885,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23920,7 +23930,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -23962,7 +23972,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24057,7 +24067,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24114,7 +24124,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24168,7 +24178,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24210,7 +24220,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24296,7 +24306,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24353,7 +24363,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24404,7 +24414,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24446,7 +24456,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24547,7 +24557,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24604,7 +24614,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24655,7 +24665,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
@@ -24697,7 +24707,7 @@
         "resourceType": "Provenance",
         "meta": {
           "profile": [
-            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance"
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance|6.1.0"
           ]
         },
         "text": {
