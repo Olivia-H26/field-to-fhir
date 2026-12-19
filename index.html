@@ -130,7 +130,7 @@
     <section class="panel">
       <h3>My EMS patients</h3>
       <div class="scanbar"><button id="scanbtn" type="button">Scan triage tag</button>
-        <span class="muted">Opens the patient from one of your calls.</span></div>
+        <span class="muted">Opens the patient from one of your transports.</span></div>
       <p id="scanmsg" role="status" hidden></p>
       <div class="filter" id="filter" hidden></div>
       <div class="list" id="list"><p class="muted">Loading…</p></div>
@@ -333,7 +333,7 @@ async function loadList() {
     patientCount = 0;
     const stat = document.getElementById("stat-pts");
     if (stat) stat.textContent = "0";
-    $("list").innerHTML = '<p class="muted">This dashboard shows hospital outcomes only to EMS providers of this agency, and only for patients from their own calls.</p>';
+    $("list").innerHTML = '<p class="muted">This dashboard shows hospital outcomes only to EMS providers of this agency, and only for patients from their own transports.</p>';
     applyHospitalScope();
     return;
   }
@@ -347,7 +347,7 @@ async function loadList() {
       .filter(enc => /^F2F-\d{2}-EMS$/.test(tagOf(enc).value || ""))
       .filter(enc => (enc.participant || []).some(pt => refIs(pt.individual, "Practitioner", me.id)));
   } catch (e) {
-    $("list").innerHTML = '<p class="muted">Could not load your calls: ' + esc(e.message) + '</p>';
+    $("list").innerHTML = '<p class="muted">Could not load your transports: ' + esc(e.message) + '</p>';
     return;
   }
   calls.sort((a, b) => String((b.period || {}).start || "").localeCompare(String((a.period || {}).start || "")));
@@ -362,7 +362,7 @@ async function loadList() {
   const stat = document.getElementById("stat-pts");
   if (stat) stat.textContent = found.length;
   if (!found.length) {
-    $("list").innerHTML = '<p class="muted">No calls found for you.</p>';
+    $("list").innerHTML = '<p class="muted">No transports found for you.</p>';
     applyHospitalScope();
     if (pendingTag) { const t = pendingTag; pendingTag = null; lookupTag(t); }
     return;
@@ -411,7 +411,7 @@ async function lookupTag(raw) {
   } catch (e) { scanMessage("Could not look up triage tag " + tag + ": " + e.message); return; }
   const mine = encs.find(enc => /^F2F-\d{2}-EMS$/.test(tagOf(enc).value || "") &&
     (enc.participant || []).some(pt => refIs(pt.individual, "Practitioner", me.id)));
-  if (!mine) { scanMessage("Triage tag " + tag + " is not on any of your calls."); return; }
+  if (!mine) { scanMessage("Triage tag " + tag + " is not on any of your transports."); return; }
   const caseTag = tagOf(mine).value.replace(/-EMS$/, "");
   const row = patientRows.find(r => r.tag === caseTag);
   scanMessage("Triage tag " + tag + ": opened.", true);
@@ -520,7 +520,7 @@ function setHospital(id) {
   const h = hospitalList.find(x => x.id === id);
   $("filter").hidden = !id;
   if (id) {
-    $("filter").innerHTML = "Showing " + shown + " of your calls brought to <b>" + esc(clean(h.name)) + '</b><a id="showall">All my calls</a>';
+    $("filter").innerHTML = "Showing " + shown + " of your transports brought to <b>" + esc(clean(h.name)) + '</b><a id="showall">All my transports</a>';
     document.getElementById("showall").addEventListener("click", () => setHospital(null));
   }
   const active = patientRows.find(r => r.button.classList.contains("active"));
@@ -580,8 +580,8 @@ function crewHtml(members) {
       <div>
         <div class="nm">${esc(label(m))}</div>
         ${lvl ? `<span class="pill lvl">${esc(ccText(lvl))}</span>` : `<span class="pill">Licensure level not found</span>`}
-        <span class="pill">${lead ? "Lead on this call" : "Partner on this call"}</span>
-        ${partners.length ? `<div class="partner">Partner for this call: <b>${esc(partners.join(", "))}</b></div>` : ""}
+        <span class="pill">${lead ? "Lead on this transport" : "Partner on this transport"}</span>
+        ${partners.length ? `<div class="partner">Partner for this transport: <b>${esc(partners.join(", "))}</b></div>` : ""}
         <div>${profileTag(m.prac)}${profileTag(m.role)}</div>
         <div class="sub codeinfo">${nucc.code ? "NUCC " + esc(nucc.code) : ""}${fn.code ? " · SNOMED " + esc(fn.code) : ""}</div>
       </div></div>`;
@@ -633,7 +633,7 @@ async function showCase(p, tag) {
         <div>${fhirTag}${profileTag(p)}${readTag("Patient")}</div>
         ${tagId ? `<div class="tagbox"><div class="qr" id="qr"></div><div>
           <b>Arrived unidentified.</b> Triage tag <b>${esc(tagId)}</b> was placed at the scene.<br>
-          ${tagOk ? "The EMS call and the hospital visit both carry this tag, so they match without a name." : "The tag is missing from the EMS call or the hospital visit."}<br>
+          ${tagOk ? "The EMS transport and the hospital visit both carry this tag, so they match without a name." : "The tag is missing from the EMS transport or the hospital visit."}<br>
           ${identified ? "Identified at the hospital as <b>" + esc(nameOf(identified)) + "</b> (linked record " + profileTag(identified) + ")." : "Not yet identified."}
           <div class="muted">The QR holds only this app's sign-in address and the triage tag number: no name and no health information.</div></div></div>` : ""}
       </div>
@@ -646,8 +646,8 @@ async function showCase(p, tag) {
           <div class="dx">${esc(emsDx ? ccText(emsDx.code) : "Not found")}</div>
           ${emsDx ? `<span class="pill prov">${esc(ver(emsDx))}</span><span class="pill codeinfo">SNOMED ${esc(code0(emsDx.code).code)}</span><div>${profileTag(emsDx)}${profileTag(emsEnc)}</div>` : ""}
           <dl>
-            <dt>Call time</dt><dd>${esc(emsEnc ? when(emsEnc.period && emsEnc.period.start) : "—")}</dd>
-            <dt>Handed off</dt><dd>${esc(emsEnc ? when(emsEnc.period && emsEnc.period.end) : "—")}</dd>
+            <dt>Arrived on scene</dt><dd>${esc(emsEnc ? when(emsEnc.period && emsEnc.period.start) : "—")}</dd>
+            <dt>Transfer of care</dt><dd>${esc(emsEnc ? when(emsEnc.period && emsEnc.period.end) : "—")}</dd>
           </dl>
           <h4>Crew</h4>
           ${crewHtml(members)}

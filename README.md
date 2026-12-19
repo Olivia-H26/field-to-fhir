@@ -64,7 +64,7 @@ Case 11 is a patient who arrived unidentified. The transport shows triage tag MI
 1. Sign in as Abby Kowalski or Aaron Hale and open case 11.
 2. Scan the QR code with a phone camera, or select **Scan triage tag** in the dashboard and point the camera at it. In that same window you can also type MI-0107 and select **Look up**.
 
-**Success Looks Like:** The case 11 patient opens. Signed in as any other EMS provider, the dashboard says "Triage tag MI-0107 is not on any of your calls."
+**Success Looks Like:** The case 11 patient opens. Signed in as any other EMS provider, the dashboard says "Triage tag MI-0107 is not on any of your transports."
 
 ## Purpose
 
