@@ -177,6 +177,18 @@ let me = null;
 let isAgencyEmt = false;
 
 const qs = new URLSearchParams(location.search);
+const staleSignIn = (() => {
+  if (!qs.has("code")) return false;
+  try {
+    const key = qs.get("state") || JSON.parse(sessionStorage.getItem("SMART_KEY") || "null");
+    const st = key && JSON.parse(sessionStorage.getItem(key) || "null");
+    return !!(st && st.tokenResponse && st.tokenResponse.access_token);
+  } catch (e) { return true; }
+})();
+if (staleSignIn) {
+  sessionStorage.clear();
+  location.replace(new URL("launch.html", location.href).href);
+}
 if (!qs.has("code") && !qs.has("state") && !sessionStorage.getItem("SMART_KEY")) {
   location.replace(new URL("launch.html", location.href).href);
 }
@@ -264,7 +276,7 @@ async function roleFor(practitionerId, agencyId) {
   return cache.get(key);
 }
 
-FHIR.oauth2.ready().then(async c => {
+(staleSignIn ? new Promise(() => {}) : FHIR.oauth2.ready()).then(async c => {
   client = c;
   try {
     const u = await c.user.read();
@@ -666,9 +678,6 @@ async function showCase(p, tag) {
         </table>
       </div>`;
     if (tagId && window.qrcode) {
-      // The QR holds this app's sign-in address with only the triage tag number: no name, no health
-      // information. Scanned, it opens the sign-in; after sign-in the tag opens the case (crew only).
-      // The library's margin is in pixels: 4 cells of white all round is the quiet zone scanners need.
       const q = qrcode(0, "M"); q.addData(scanLink(tagId)); q.make();
       document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
     }

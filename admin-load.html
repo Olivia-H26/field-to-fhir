@@ -100,7 +100,18 @@ $("signin").addEventListener("click", () => {
 });
 
 const params = new URLSearchParams(window.location.search);
-if (params.has("code") || params.has("state")) {
+const staleSignIn = (() => {
+  if (!params.has("code")) return false;
+  try {
+    const key = params.get("state") || JSON.parse(sessionStorage.getItem("SMART_KEY") || "null");
+    const st = key && JSON.parse(sessionStorage.getItem(key) || "null");
+    return !!(st && st.tokenResponse && st.tokenResponse.access_token);
+  } catch (e) { return true; }
+})();
+if (staleSignIn) {
+  sessionStorage.clear();
+  location.replace(new URL("admin-load.html", location.href).href);
+} else if (params.has("code") || params.has("state")) {
   FHIR.oauth2.ready().then(async c => {
     client = c;
     let name = "an unknown user", u = null;
