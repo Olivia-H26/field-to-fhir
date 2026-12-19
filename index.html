@@ -452,7 +452,7 @@ async function openScanner() {
   if (session !== scanSession) { if (stream) stream.getTracks().forEach(t => t.stop()); return; }
   if (!stream) {
     $("scanhint").textContent = (err && err.name === "NotAllowedError")
-      ? "The live camera is blocked for this site. Use Take photo of tag, or allow the camera (iPhone Safari: aA, then Website Settings, then Camera, then Allow) and try again."
+      ? "The live camera is blocked for this site. Use Take photo of tag, or allow the camera (iPhone Safari: Page Menu button, then Website Settings, then Camera, then Allow) and try again."
       : "The live camera could not start (" + ((err && err.name) || "unknown error") + "). Use Take photo of tag, or type the tag number.";
     return;
   }
