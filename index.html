@@ -327,6 +327,7 @@ const CASES = ["F2F-01", "F2F-05", "F2F-07", "F2F-08", "F2F-10", "F2F-11"];
 const AGENCY_TAG = "F2F-AGENCY-001";
 const HOSPITAL_TAGS = ["F2F-HOSP-001", "F2F-HOSP-002", "F2F-HOSP-003"];
 const TRIAGE_SYS = "https://olivia-h26.github.io/field-to-fewer/identifiers/triage-tag";
+const DX_CATEGORY = "http://terminology.hl7.org/CodeSystem/condition-category|encounter-diagnosis";
 const TX = "https://tx.fhir.org/r4";
 const $ = id => document.getElementById(id);
 let client = null;
@@ -1001,11 +1002,20 @@ async function showCase(p, tag) {
   document.querySelectorAll("#hospitals button").forEach(b => b.classList.remove("current"));
   $("detail").innerHTML = '<div class="panel"><p class="muted">Loading ' + esc(nameOf(p)) + '…</p></div>';
   try {
-    const [emsEnc, hospEnc, emsDx, hospDx, obsB] = await Promise.all([
+    const [emsEnc, hospEnc, obsB] = await Promise.all([
       byTag("Encounter", tag + "-EMS"), byTag("Encounter", tag + "-HOSP"),
-      byTag("Condition", tag + "-EMS-DX"), byTag("Condition", tag + "-HOSP-DX"),
       client.request({ url: "Observation?patient=" + p.id + "&code=" + encodeURIComponent(VITAL_CODES) + "&_count=50", headers: { "Cache-Control": "no-cache" } })
     ]);
+    const mainDx = hospEnc ? (hospEnc.diagnosis || []).filter(x => refId(x.condition, "Condition")).sort((a, b) => (a.rank || 99) - (b.rank || 99))[0] : null;
+    const [condB, hospMain] = await Promise.all([
+      emsEnc ? client.request({ url: "Condition?patient=" + p.id + "&category=" + encodeURIComponent(DX_CATEGORY) + "&encounter=" + encodeURIComponent("Encounter/" + emsEnc.id) + "&_count=50", headers: { "Cache-Control": "no-cache" } }) : {},
+      mainDx ? client.request({ url: "Condition/" + encodeURIComponent(refId(mainDx.condition, "Condition")), headers: { "Cache-Control": "no-cache" } }).catch(() => null) : null
+    ]);
+    const emsConds = emsEnc ? (condB.entry || []).map(e => e.resource).filter(r => live(r) && r.resourceType === "Condition" && refIs(r.encounter, "Encounter", emsEnc.id)) : [];
+    const emsMain = emsConds.filter(x => (x.identifier || []).some(i => i.system === ID_SYS && i.value === tag + "-EMS-DX"));
+    if (emsMain.length > 1) throw new Error("Condition " + tag + "-EMS-DX has duplicates");
+    const emsDx = emsMain[0] || null;
+    const hospDx = live(hospMain) && hospMain.resourceType === "Condition" ? hospMain : null;
     const obs = (obsB.entry || []).map(e => e.resource).filter(live);
     const emsObs = emsEnc ? obs.filter(o => refIs(o.encounter, "Encounter", emsEnc.id)) : [];
     const emsTimes = [...new Set(emsObs.map(o => o.effectiveDateTime))].sort((a, b) => new Date(a) - new Date(b));
@@ -1035,14 +1045,13 @@ async function showCase(p, tag) {
       : emsVer === "refuted" ? "emsrefuted"
       : await compareCodes(emsCode, hospCode);
 
-    const [algB, medB, pxB, adminB, condB, docB] = emsEnc ? await Promise.all([
+    const [algB, medB, pxB, adminB, docB] = emsEnc ? await Promise.all([
       client.request({ url: "AllergyIntolerance?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }),
-      client.request({ url: "MedicationRequest?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }),
+      client.request({ url: "MedicationRequest?patient=" + p.id + "&intent=order,plan&_count=50", headers: { "Cache-Control": "no-cache" } }),
       client.request({ url: "Procedure?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }).catch(() => ({})),
       client.request({ url: "MedicationAdministration?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }).catch(() => ({})),
-      client.request({ url: "Condition?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }).catch(() => ({})),
       client.request({ url: "DocumentReference?patient=" + p.id + "&_count=50", headers: { "Cache-Control": "no-cache" } }).catch(() => ({}))
-    ]) : [{}, {}, {}, {}, {}, {}];
+    ]) : [{}, {}, {}, {}, {}];
     const onTransport = (b, type) => (b.entry || []).map(e => e.resource).filter(r => live(r) && r.resourceType === type && refIs(r.encounter, "Encounter", emsEnc.id));
     const emsAlg = emsEnc ? onTransport(algB, "AllergyIntolerance") : [];
     const emsMedAll = emsEnc ? onTransport(medB, "MedicationRequest") : [];
@@ -1054,7 +1063,7 @@ async function showCase(p, tag) {
     const givenTime = r => r.resourceType === "MedicationAdministration" ? r.effectiveDateTime : r.authoredOn;
     const emsGiven = emsAdmin.concat(emsOrders.filter(m => !emsGivenOrders.includes(m))).sort((a, b) => new Date(givenTime(a)) - new Date(givenTime(b)));
     const emsPx = emsEnc ? onTransport(pxB, "Procedure").sort((a, b) => new Date(a.performedDateTime) - new Date(b.performedDateTime)) : [];
-    const emsSx = emsEnc ? onTransport(condB, "Condition").filter(x => !emsDx || x.id !== emsDx.id) : [];
+    const emsSx = emsConds.filter(x => !emsDx || x.id !== emsDx.id);
     const emsDocs = emsEnc ? (docB.entry || []).map(e => e.resource).filter(r => live(r) && r.resourceType === "DocumentReference" && ((r.context || {}).encounter || []).some(x => refIs(x, "Encounter", emsEnc.id))) : [];
     const dest = emsEnc && emsEnc.hospitalization && emsEnc.hospitalization.destination ? await readRef("Location", emsEnc.hospitalization.destination).catch(() => null) : null;
     const responses = emsObs.filter(o => (o.code.coding || []).some(c => c.code === RESPONSE_CODE));
@@ -1234,6 +1243,7 @@ async function openPatientQr(text) {
   if (!isAgencyEmt) { ptMessage("Patient QR codes open only for EMS providers of this agency.", true); return; }
   let payload;
   try { payload = parseShl(text); } catch (e) { ptMessage("Could not read this QR code: " + e.message + ".", true); return; }
+  if (/handoff-viewer\.html/.test(String(text || "")) || payload.label === "EMS handoff") { ptMessage("This is an EMS handoff link for the receiving hospital. It was not opened here.", true); return; }
   if (payload.exp && payload.exp * 1000 < Date.now()) { ptMessage("This QR code expired " + when(payload.exp * 1000) + ". Ask the patient to make a new one.", true); return; }
   if ((payload.flag || "").includes("P")) { askPasscode(payload); return; }
   fetchShl(payload, null);
@@ -1297,21 +1307,21 @@ async function fetchShl(payload, passcode) {
       ((d.entry || [])[0] || {}).resource && d.entry[0].resource.resourceType === "Composition" &&
       ((d.entry[0].resource.type || {}).coding || []).some(c => c.system === "http://loinc.org" && c.code === "60591-5"));
     if (!ips) throw new Error("the file is not an International Patient Summary");
+    if (ips.entry[0].resource.title === "EMS Handoff Patient Summary") { ptMessage("This is an EMS handoff for the receiving hospital. It was not opened here.", true); return; }
     const byUrl = new Map((ips.entry || []).map(e => [e.fullUrl, e.resource]));
     const subj = byUrl.get((ips.entry[0].resource.subject || {}).reference) || {};
     const sname = nameOf(subj).trim().toLowerCase();
     const matches = sname && subj.birthDate
       ? patientRows.filter(r => !isAlias(r.p) && nameOf(r.p).trim().toLowerCase() === sname && r.p.birthDate === subj.birthDate)
       : [];
-    if (matches.length !== 1) { showStandalone(ips, matches.length); return; }
+    if (matches.length !== 1) {
+      ptMessage(matches.length ? "This patient summary matches more than one of your transports by name and birth date, so it was not opened."
+        : "This patient summary does not match any of your transports by name and birth date, so it was not opened.", true);
+      return;
+    }
     const row = matches[0];
     if (currentCase && currentCase.p && currentCase.p.id !== row.p.id) {
-      const openName = nameOf(currentCase.p);
-      ptMessage("");
-      $("qrpass").innerHTML = `<div class="ptform"><span>This QR code is for <b>${esc(nameOf(row.p))}</b>, not <b>${esc(openName)}</b>, whose transport is open. Confirm who the patient is.</span>
-        <button id="ptswitch" type="button">Open ${esc(nameOf(row.p))}'s transport</button><button id="ptcancel" type="button">Cancel</button></div>`;
-      $("ptswitch").addEventListener("click", () => { $("qrpass").innerHTML = ""; showMatched(row, ips); });
-      $("ptcancel").addEventListener("click", () => { $("qrpass").innerHTML = ""; ptMessage("Cancelled. " + openName + "'s transport is still open, and the QR code summary was not shown.", true); });
+      ptMessage("This QR code is for " + nameOf(row.p) + ", not " + nameOf(currentCase.p) + ", whose transport is open. It was not opened. Open " + nameOf(row.p) + "'s transport and scan again.", true);
       return;
     }
     await showMatched(row, ips);
@@ -1735,8 +1745,8 @@ function buildHandoff(input) {
     const team = alert ? valCC(alert) : "";
     const teamName = team.replace(/^Yes[,-]\s*/, "");
     const teamWord = /^[A-Z]{2,}/.test(teamName) ? teamName : teamName.toLowerCase();
-    const act = !alert ? "" : /^no$/i.test(team) ? ", and did not activate a " + (destName ? destName + " " : "") + "team (No) at " + hm(alert.effectiveDateTime)
-      : ", and activated the " + (destName ? destName + " " : "") + teamWord + " team (" + team + ") at " + hm(alert.effectiveDateTime);
+    const act = !alert ? "" : /^no$/i.test(team) ? ", and did not activate a " + (destName ? destName + " " : "") + "team at " + hm(alert.effectiveDateTime)
+      : ", and activated the " + (destName ? destName + " " : "") + teamWord + " team at " + hm(alert.effectiveDateTime);
     const desc = one(["77153-5"])[0];
     leaveSentence.push(sentence("EMS left the scene at " + hm(transMode.effectiveDateTime) + ", transporting " + valCC(transMode).toLowerCase() + (desc ? " with " + valCC(desc).toLowerCase() : "") + act));
   }
@@ -1885,18 +1895,6 @@ document.addEventListener("click", e => {
     a.click();
   }
 });
-
-function showStandalone(ips, count) {
-  currentCase = null;
-  document.querySelectorAll("#hospitals button").forEach(b => b.classList.remove("current"));
-  document.querySelectorAll("#list button.active").forEach(b => b.classList.remove("active"));
-  $("detail").innerHTML = `<div class="panel ptqr"><h3>Patient's own SMART Health Link</h3>
-    <p class="muted">${count ? "This name and birth date match more than one of your transports." : "None of your transports has this patient yet."} Confirm the patient's name and birth date with the patient.</p>
-    <div id="ptsummary"></div></div>`;
-  showIps(ips);
-  $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
-  ptMessage("Patient's summary opened on its own. Confirm who the patient is.");
-}
 
 function showIps(bundle) {
   const byUrl = new Map((bundle.entry || []).map(e => [e.fullUrl, e.resource]));
