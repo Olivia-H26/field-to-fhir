@@ -1,0 +1,306 @@
+# Field to FHIR
+
+**Field Impression → Hospital Discharge Disposition**
+
+Field to FHIR is a SMART standalone provider launch app that shows EMS providers what happened to the patients they transported. It compares their field impressions with the hospital discharge diagnoses. EMS providers can also scan a patient's SMART Health Link, open an unidentified patient's transport by triage tag, and share the handoff with the receiving hospital as a SMART Health Link.
+
+- **App:** https://olivia-h26.github.io/field-to-fewer/launch.html
+- **Data Loader:** https://olivia-h26.github.io/field-to-fewer/admin-load.html
+- **Patient Page:** https://olivia-h26.github.io/field-to-fewer/patient-qr.html
+
+**Standards Used:** HL7 FHIR R4 (4.0.1), HL7 US Core 6.1.0, HL7 SMART App Launch 2.2.0, HL7 International Patient Summary (IPS) 2.0.1, HL7 SMART Health Cards and Links IG 1.0.0 (SMART Health Links only)
+
+**Why IPS 2.0.1 for the Handoff:** There is no published HL7 FHIR R4 implementation guide for an EMS transport handoff to the emergency department. The FHIR IG Registry lists two IHE EMS guides, Paramedicine Care Summary (PCS) and Quality Outcome Reporting for EMS (QORE), and both are FHIR STU3 (3.0.1) trial implementations. The newer IHE Paramedicine Summary of Care (PSC), Revision 3.0, is a draft for public comment. The HL7 EMS Patient Care Report guide is for CDA, not FHIR. So the handoff uses the published standards that apply: an IPS 2.0.1 document of US Core 6.1.0 records, presented in the order the FHIR R4 Documents page gives, shared as a SMART Health Link, with the NEMSIS section codes from LOINC for the EMS sections.
+
+## Launch Instructions
+
+**First URL to Open:** https://olivia-h26.github.io/field-to-fewer/admin-load.html
+
+**Sandbox:** The SMART Health IT R4 sandbox (launch.smarthealthit.org). It clears uploaded data on a regular basis, so the synthetic data is loaded again before each use.
+
+**Launch Mode:** SMART standalone provider launch, started by **Sign in**.
+
+**Settings to Enter:** None. The client ID (`my_web_app`), the scopes and the sandbox address are already in the app. The sandbox's practice sign-in page accepts any password.
+
+**Step 1: Load the Synthetic Data**
+
+1. Open the Data Loader and select **Sign in (admin)**.
+2. Choose **Dr. Albertine Orn**, the EMS Organization Medical Director. Anyone else is turned away.
+3. Select **Load demo data**. The data file is checked with the HL7 FHIR Validator first. If it reports any error, nothing is loaded. Running it again does not create duplicates.
+
+**Success Looks Like:** 0 validator errors, a list of the records created or updated, a line for each of the five cases, and **Next: EMS Provider Sign-In →**.
+
+**Step 2: Sign In as an EMS Provider**
+
+1. Select **Next: EMS Provider Sign-In →**, or open the App link, and select **Sign in**.
+2. Choose one of these EMS providers. Each sees only the transports they worked. The transports they led are in bold.
+
+| EMS Provider | Licensure Level | Transports |
+| --- | --- | --- |
+| Abby Kowalski | Paramedic | 10, **11** |
+| Aaron Hale | Paramedic | **10**, 11 |
+| Ada Natarajan | AEMT | **05**, 07 |
+| Abel Castillo | AEMT | 05, **07** |
+| Adele Whitfield | EMT | **08** |
+| Adam Bell | EMT | 08 |
+
+**Success Looks Like:** "Signed in as" with the provider's licensure level and name, and a choice of **Field** or **FHIR**.
+
+**Step 3: FHIR Options, the Completed Loop**
+
+1. Select **FHIR**, then **Outcome Loop**, and choose a transport under **My EMS patients**.
+2. Compare the **EMS field impression** with the **Hospital discharge diagnosis**.
+
+**Success Looks Like:** A banner labeled Same, More specific, Related or Different, with the vital signs, EMS interventions, allergies and home medications for that transport. Select **Handoff Summary** to see a transport's handoff summary.
+
+**Step 4: Field Options, Triage Tag**
+
+1. Sign in as Abby Kowalski or Aaron Hale, select **Field**, then **Scan QR Code or Triage Tag**.
+2. Type MI-0107 and select **Look up**, or scan the case 11 tag QR code.
+
+**Success Looks Like:** The case 11 patient opens. Any other EMS provider sees "Triage tag MI-0107 is not on any of your transports." **Create Triage Tag** makes a new printable tag number with its QR code.
+
+**Step 5: The Patient's SMART Health Link**
+
+1. Open the Patient Page. Under **I am**, choose **Taylor Morgan (F2F-07)**, choose a passcode of at least 4 characters, select **Show my QR code**, then **Save QR image**.
+2. In the app, signed in as Abel Castillo or Ada Natarajan, select **Field**, **Scan QR Code or Triage Tag**, then **Take or choose photo of QR code**, choose the saved image and enter the passcode.
+
+**Success Looks Like:** Taylor Morgan's transport opens with a panel labeled "Patient-provided summary, shared by the patient through a SMART Health Link. Confirm it with the patient." showing asthma, a peanut allergy, an albuterol inhaler and an epinephrine auto-injector. Cases 05 and 10 work the same way without a passcode. Each link expires after 24 hours, so make new ones on the day of a demo.
+
+**Step 6: Share the Handoff with the Receiving Hospital**
+
+1. Select **Field**, then **Create SMART Link for Handoff**, and choose a transport. Case 08 shows a restricted handoff.
+2. Choose 10, 30 or 60 minutes and select **Share handoff**. The handoff is built as an IPS 2.0.1 document and checked with the HL7 FHIR Validator first, which can take a minute.
+
+**Success Looks Like:** A QR code with a six digit passcode, the expiration time, the confidentiality label (N, or R for case 08) and 0 validator errors. Scanning it opens `handoff-viewer.html`, which asks for the passcode and shows what the receiving nurse sees.
+
+## Working App and Clear Purpose
+
+**Who It Is For:** EMS providers in the field.
+
+**Problem It Addresses:** EMS providers rarely learn the hospital outcome for the patients they bring in.
+
+**What the User Can Do**
+
+- See only their own transports and compare the field impression with the hospital discharge diagnosis and disposition
+- Compare vital signs on scene, before handover and on hospital arrival, with the EMS medications, procedures and the patient's response
+- Open an unidentified patient's transport by triage tag
+- Scan a patient's SMART Health Link and review the summary with the patient
+- Share the transport with the receiving nurse as a SMART Health Link
+
+**Changes from the Starter App:** The starter app (samoanGuy7/Smart-App) is patient facing, with a patient standalone launch and patient scopes. Field to FHIR is provider facing.
+
+- A provider standalone launch with SMART 2.2.0 user level scopes, PKCE required, and only trusted sign-in servers accepted
+- Two sign-in doors, a data loader and an EMS provider dashboard
+- Its own five synthetic EMS to hospital cases on US Core 6.1.0, checked by the HL7 FHIR Validator before loading
+- A diagnosis comparison using the SNOMED CT hierarchy
+- Triage tag lookup, patient SMART Health Link reading, and a handoff SMART Health Link to the receiving hospital
+
+**The Five Cases:** Each crew is two EMS providers of the same licensure level, so each level has at least one transport.
+
+| Case | Scenario | What It Shows |
+| --- | --- | --- |
+| F2F-05 | Confusion | Low blood sugar confirmed, and a patient SMART Health Link |
+| F2F-07 | Wheezing and respiratory distress | An asthma attack confirmed, and a patient SMART Health Link with a passcode |
+| F2F-08 | Car crash with head impact | A concussion, and a restricted handoff |
+| F2F-10 | Sudden slurred speech and weakness | A suspected stroke that the hospital found was low blood sugar, and a patient SMART Health Link |
+| F2F-11 | Unresponsive with no ID after a multi vehicle crash | An unidentified patient matched by triage tag and later identified |
+
+## FHIR Data Retrieval and Use
+
+**Sandbox:** The SMART Health IT R4 sandbox, reached through its SMART sign-in. All requests are in `index.html`.
+
+| What the Dashboard Does | Request | Scope Used |
+| --- | --- | --- |
+| Finds who signed in | The `fhirUser` Practitioner | `openid fhirUser`, `user/Practitioner.rs` |
+| Shows role and agency | `PractitionerRole`, `Organization` | `user/PractitionerRole.rs`, `user/Organization.rs` |
+| Lists only this provider's transports | `Encounter?participant=Practitioner/…` | `user/Encounter.rs` |
+| Reads only those patients | `Patient` read | `user/Patient.rs` |
+| Field impression and discharge diagnosis | `Condition?identifier=…` | `user/Condition.rs` |
+| Symptoms EMS documented | `Condition?patient=…` | `user/Condition.rs` |
+| Vital signs and exam findings | `Observation?patient=…&code=…` | `user/Observation.rs` |
+| Opens a transport from a triage tag | `Encounter?identifier=…&participant=…` | `user/Encounter.rs` |
+| Allergies and home medications | `AllergyIntolerance?patient=…`, `MedicationRequest?patient=…` | `user/AllergyIntolerance.rs`, `user/MedicationRequest.rs` |
+| Medications EMS gave | `MedicationAdministration?patient=…` | `user/MedicationAdministration.rs` |
+| Procedures EMS performed | `Procedure?patient=…` | `user/Procedure.rs` |
+| Documents attached to the transport | `DocumentReference?patient=…` | `user/DocumentReference.rs` |
+| The destination hospital location | `Location` read | `user/Location.rs` |
+| Builds the handoff | `Observation?encounter=Encounter/…` | `user/Observation.rs` |
+
+**How the Resources Relate:** `Encounter` (the EMS transport and the hospital visit) points to the `Patient`, the EMS providers (`Practitioner`) and the `Organization`. `Condition`, `Observation`, `AllergyIntolerance`, `MedicationRequest`, `MedicationAdministration` and `Procedure` point to the `Patient` and the `Encounter`. `PractitionerRole` links each EMS provider to the agency and their licensure level.
+
+**How the App Uses Them:** It starts from the signed-in provider, finds that provider's transports, then reads only the patients and records connected to those transports. The diagnosis comparison asks the HL7 terminology server (tx.fhir.org) whether one SNOMED CT code includes the other (`CodeSystem/$subsumes`), sending only the two codes.
+
+## SMART Workflow and Settings
+
+**Library:** fhirclient JavaScript library, version 3.0.1.
+
+```mermaid
+sequenceDiagram
+    participant U as EMS provider
+    participant A as Field to FHIR
+    participant S as SMART Health IT sandbox
+    U->>A: Select Sign in on launch.html
+    A->>S: Read .well-known/smart-configuration
+    A->>S: FHIR.oauth2.authorize() with client ID, scopes, redirect URI and PKCE
+    S->>U: Sandbox sign-in page
+    U->>S: Choose a practitioner and approve
+    S->>A: Redirect to index.html with an authorization code
+    A->>S: FHIR.oauth2.ready() trades the code and PKCE verifier
+    S->>A: Access token with the granted scopes
+    A->>S: FHIR requests with the access token
+    S->>A: Only what the granted scopes allow
+```
+
+| Setting | EMS Provider Door | Data Loader Door |
+| --- | --- | --- |
+| Launch type | Standalone provider launch, started by Sign in | Standalone provider launch, started by Sign in (admin) |
+| FHIR server (iss) | The SMART Health IT R4 sandbox, from `js/smart-config.js` | The same sandbox, with a sign-in list of Dr. Albertine Orn only |
+| Client ID | `my_web_app` | `my_web_app` |
+| Redirect URI | `index.html` | `admin-load.html` |
+| PKCE | Required | Required |
+
+**Server Discovery:** fhirclient reads the server's `.well-known/smart-configuration` to find its authorization and token addresses.
+
+**Client ID, Client Secret and Access Token:** The client ID names the app and is public. A client secret would be a password for the app, and this app has none because it is a public client in the browser. The access token is the temporary key the sandbox gives the app after sign-in.
+
+**Scopes**
+
+```text
+EMS provider door
+openid fhirUser
+user/Organization.rs user/Practitioner.rs user/PractitionerRole.rs
+user/Patient.rs user/Encounter.rs user/Condition.rs user/Observation.rs
+user/AllergyIntolerance.rs user/MedicationRequest.rs user/MedicationAdministration.rs
+user/Procedure.rs user/DocumentReference.rs user/Location.rs
+
+Data loader door
+openid fhirUser
+user/Organization.crus user/Location.crus user/Practitioner.crus user/PractitionerRole.crus
+user/Patient.crus user/Encounter.crus user/Condition.crus user/Observation.crus
+user/Procedure.crus user/ServiceRequest.crus user/AllergyIntolerance.crus
+user/MedicationRequest.crus user/MedicationAdministration.crus
+user/DocumentReference.crus user/Provenance.crus
+```
+
+- `openid` and `fhirUser` tell the app who signed in, as a FHIR Practitioner.
+- `user/[Type].rs` allows reading and searching that type as the signed-in user.
+- `user/[Type].crus` allows creating, reading, updating and searching, with no delete, for loading the data.
+- The server can grant fewer scopes than the app asks for. Each door's sandbox sign-in address sets the most the sandbox will grant, so the EMS provider door can never get more than read and search.
+
+**Redirect URI:** The sandbox sends the browser back only to the exact redirect URI the app sent, so the authorization code reaches only this app.
+
+**The Sign-In, Step by Step**
+
+1. `launch.html` calls `FHIR.oauth2.authorize()` with the client ID, scopes, redirect URI, iss and PKCE.
+2. The sandbox shows its sign-in page. The app never sees a password.
+3. The sandbox sends the browser back to the redirect URI with an authorization code.
+4. `index.html` calls `FHIR.oauth2.ready()`, which trades the code and the PKCE code verifier for an access token.
+5. Every FHIR request is sent with the access token, and the sandbox answers only what the granted scopes allow.
+
+There is no patient launch context, because an EMS provider is not tied to one patient. The app finds the provider's own transports instead.
+
+## Accurate and Understandable Information
+
+**How Information Is Presented:**
+
+- The Outcome Loop shows the EMS field impression next to the hospital discharge diagnosis. Each one shows its verification status, such as provisional or confirmed, and its SNOMED CT code. A banner then says in words whether the two are the Same, More specific, Related or Different.
+- Vital signs are shown in a table: EMS on scene, EMS before handover and hospital arrival, with the units recorded in the data.
+- Each medication EMS gave shows when it was given, the dose, who gave it, the standing order protocol and the patient's response.
+- The handoff is presented in the order the FHIR R4 Documents page gives: the patient narrative, then the document header narrative, then each section's narrative. They are labeled Document Subject, Document Details and Document Content, the labels on HL7's IPS 2.0.1 example. Each section shows its narrative first, then its records, and the narratives write times as they were recorded.
+
+**Missing Data:**
+
+- A missing value is shown as missing, never as normal. A vital sign not recorded shows a blank mark, and a missing birth date shows "Birth date unknown."
+- A value recorded with a reason it is missing (FHIR `dataAbsentReason`) shows that reason, such as Unknown, instead of a number.
+- A diagnosis that cannot be found shows "Not found," not "none."
+- When a transport has no allergy or home medication record, the dashboard says this does not mean the patient has no known allergies or takes no medications. No known allergy and No known medications are shown only when the patient said so.
+- When EMS gave no medication or performed no procedure on a transport, the dashboard says so for that transport.
+- For the unidentified patient, anything that could not be known is marked unknown, never guessed.
+- In the handoff, the three sections IPS 2.0.1 requires (Problems, Allergies and Intolerances, and Medication Summary) are never left out. A required section with no records carries an empty reason (`emptyReason: unavailable`), its narrative says "No information available," and the handoff viewer shows the empty reason.
+- A handoff patient with no birth date carries the FHIR data absent reason extension (`unknown`) on the birth date, as IPS 2.0.1 directs for a required element with no data.
+
+**Limitations Shown to the User:**
+
+- Each allergy shows whether it is confirmed or unconfirmed.
+- When the two diagnoses cannot be compared, the banner says why: a diagnosis was not found, has no SNOMED CT code, the hospital diagnosis is not confirmed yet, or the EMS impression was marked refuted.
+- If the terminology server cannot be reached, the dashboard says the codes could not be checked instead of guessing.
+- A scanned patient summary is labeled as patient provided and to be confirmed with the patient. An expired link, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary.
+- A new triage tag says it is not saved to any record, and a tag that is not on any of the provider's transports says so.
+- Diagnoses the hospital labeled restricted are never requested, and the dashboard does not show whether any exist.
+- If the HL7 FHIR Validator reports an error or cannot be reached, no handoff or patient link is made, and the app says why.
+
+## Responsible Development
+
+**Synthetic Data:** Every patient, provider and organization is synthetic, created by me for this project, and every record carries the HL7 test data label (`HTEST`). Never put real patient information into this app or the sandbox.
+
+**Sensitive Information:** Every handoff carries a confidentiality label. HL7 defines normal (`N`) as the protection level for health information such as HIPAA protected health information, and restricted (`R`) for potentially stigmatizing information such as substance abuse. FHIR R4 says a Bundle is as confidential as its most confidential record, so a handoff is labeled `N`, or `R` with the sensitivity label `ETH` when it holds a restricted record. In case 08, the odor of alcohol EMS noted is labeled `R` and `ETH`, so that handoff is restricted. The EMS provider giving the handoff provides the passcode to the nurse. The SHL Design Overview describes this as the Data Sharer giving the Data Recipient a PIN out of band. Restricted hospital diagnoses are never requested, and the dashboard does not show whether any exist, following FHIR R4's security guidance that withheld data should look the same as no data.
+
+**Privacy, Confidentiality and Security**
+
+- The dashboard requests only the EMS transports the signed-in provider worked, then reads only those patients. Users who are not this agency's EMS providers see no patients.
+- Measurements are requested only for the codes the dashboard shows.
+- Diagnoses the hospital labeled restricted (HL7 confidentiality code R) are never requested, and the dashboard does not show whether any exist.
+- The triage tag QR code holds only the sign-in address and the tag number, with no name and no health information. It opens a patient only after sign-in, and only for the EMS providers on that transport.
+- Each sign-in door's permissions are limited by the sandbox itself, and the EMS provider door is read and search only.
+- A scanned patient summary is never saved, and reading it sends no access token to the SMART Health Links server.
+- The dashboard counts a user as an EMS provider only when their PractitionerRole belongs to the EMS agency, so the hospital doctors in the data cannot open transports, triage tags or patients' SMART Health Links.
+
+**Secret Protection**
+
+- The app is a public client, so there is no client secret, password or key in this repository or its history.
+- The access token is kept only in the browser tab while signed in. Sign-out erases it, and the app never displays it.
+- Each SMART Health Link gets a new encryption key made on the device. Only the encrypted file is stored on the SMART Health Links demo server, and the key is only inside the QR code. The handoff passcode is never written into the QR code.
+
+**Limitations**
+
+- The sandbox clears uploaded data, so the data must be loaded again before each use.
+- In a real system each EMS provider would sign in with their own account instead of choosing from a list, and the authorization server would enforce that only the administrator can load data.
+- The EMS provider door is read and search only, so nothing confirmed in the field is saved yet.
+- The outcome comparison uses SNOMED CT codes only.
+- The patient page has no sign-in and reads its summaries from a file. In real use, the patient's own health app would build the summary after a SMART patient sign-in.
+- SMART Health Links use the demo server (api.vaxx.link), a test server.
+- There is no hospital system to bring the handoff into a hospital record or record that the nurse accepted it.
+- The sandbox does not enforce security labels, so restricted records are kept from view by the app's own requests.
+- The app needs an internet connection.
+
+**Planned Improvements**
+
+- A hospital system that receives the handoff and records that the nurse accepted it
+- A single use handoff link that turns off once the receiving hospital opens it
+- Working with no signal until the connection returns
+- Saving the triage tag number and what the EMS provider confirms from a patient's summary, if write scopes are approved
+- Sections for other responders, such as fire departments and public safety officers
+
+## Kill the Clipboard
+
+Field to FHIR is provider facing. Its Kill the Clipboard feature is on the receiving side, where the EMS provider reads the patient's own health summary from their SMART Health Link instead of asking the patient to recall and repeat it.
+
+**What It Uses or Shares:** The patient's International Patient Summary (IPS 2.0.1) with problems, allergies and intolerances, and medications, plus name and birth date, shared as a SMART Health Link.
+
+**How It Works**
+
+1. On the patient page, the patient selects **Show my QR code**. The summary is checked with the HL7 FHIR Validator, encrypted on the device, and stored on the SMART Health Links demo server for 24 hours.
+2. The EMS provider scans it. The dashboard asks for the passcode if needed, decrypts the summary in the browser, and checks that it is an IPS document.
+3. When exactly one of the provider's transports matches the summary's name and birth date, it shows the summary on that transport. Otherwise it shows the summary on its own for the provider to confirm with the patient. Nothing is saved.
+
+**How It Reduces Repeated Data Entry:** The patient does not have to recall their conditions, allergies and medications with exact names and doses, and the EMS provider does not have to ask for them and write them down. This matters most when the patient cannot answer well, such as case 05 (low blood sugar) and case 10 (slurred speech).
+
+**What Works and What Is Planned:** Patient SMART Health Links for cases 05, 07 and 10, a passcode on case 07, and reading them in the dashboard work now. The patient's own health app making the link, and saving what the EMS provider confirms, are planned.
+
+**What the Recipient Can Open:** The EMS provider opens the summary in the dashboard. The receiving nurse opens the handoff in `handoff-viewer.html` with the passcode.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `launch.html` | EMS provider sign-in |
+| `index.html` | EMS provider dashboard |
+| `patient-qr.html` | Patient page, a demo stand-in for the patient's own health app |
+| `handoff-viewer.html` | Handoff viewer for the receiving nurse |
+| `admin-load.html` | Data loader |
+| `health.html` | Hosting check |
+| `js/smart-config.js` | Sandbox sign-in address for the EMS provider door |
+| `field-to-fhir-data.json` | Synthetic data for the five cases, as a FHIR transaction Bundle |
+| `synthetic-patient-cases.json` | Synthetic case scenarios |
+| `patient-qr-summaries.json` | Synthetic patient summaries (IPS 2.0.1) |
