@@ -323,7 +323,7 @@ try {
 <script>
 "use strict";
 const ID_SYS = "https://olivia-h26.github.io/field-to-fewer/identifiers/case";
-const CASES = ["F2F-05", "F2F-07", "F2F-08", "F2F-10", "F2F-11"];
+const CASES = ["F2F-01", "F2F-05", "F2F-07", "F2F-08", "F2F-10", "F2F-11"];
 const AGENCY_TAG = "F2F-AGENCY-001";
 const HOSPITAL_TAGS = ["F2F-HOSP-001", "F2F-HOSP-002", "F2F-HOSP-003"];
 const TRIAGE_SYS = "https://olivia-h26.github.io/field-to-fewer/identifiers/triage-tag";
@@ -711,12 +711,27 @@ $("scanphoto").addEventListener("change", async () => {
   $("scanhint").textContent = "Reading the photo…";
   try {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
     const c = $("scancanvas"), ctx = c.getContext("2d", { willReadFrequently: true });
-    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
-    ctx.drawImage(bmp, 0, 0, c.width, c.height);
-    const r = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: "attemptBoth" });
-    if (r && r.data) { closeScanner(); onScan(r.data); }
+    const found = [];
+    const scan = (sx, sy, sw, sh, inversionAttempts) => {
+      const k = Math.min(1, 1600 / Math.max(sw, sh));
+      c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+      ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      const r = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts });
+      if (r && r.data && !found.includes(r.data)) found.push(r.data);
+    };
+    const isTag = t => !/shlink:\//.test(t) && !!tagFromScan(t);
+    scan(0, 0, bmp.width, bmp.height, "attemptBoth");
+    for (const n of [2, 3]) {
+      if (found.some(isTag) || (n === 3 && found.length)) break;
+      const tw = bmp.width / n, th = bmp.height / n;
+      for (let iy = 0; iy < 2 * n - 1; iy++) {
+        for (let ix = 0; ix < 2 * n - 1; ix++) scan(ix * tw / 2, iy * th / 2, tw, th, "dontInvert");
+        await new Promise(r => setTimeout(r));
+      }
+    }
+    const text = found.find(isTag) || found[0];
+    if (text) { closeScanner(); onScan(text); }
     else $("scanhint").textContent = "No QR code found in that photo. Hold the phone steady, fill the frame with the QR, and try again.";
   } catch (e) { $("scanhint").textContent = "Could not read that photo: type the tag number."; }
 });
