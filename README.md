@@ -10,7 +10,7 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 
 **Standards Used:** HL7 FHIR R4 (4.0.1), HL7 US Core 6.1.0, HL7 SMART App Launch 2.2.0, HL7 International Patient Summary (IPS) 2.0.1, HL7 SMART Health Cards and Links IG 1.0.0 (SMART Health Links only)
 
-**Why IPS 2.0.1 for the Handoff:** There is no published HL7 FHIR R4 implementation guide for an EMS transport handoff to the emergency department. The FHIR IG Registry lists two IHE EMS guides, Paramedicine Care Summary (PCS) and Quality Outcome Reporting for EMS (QORE), and both are FHIR STU3 (3.0.1) trial implementations. The newer IHE Paramedicine Summary of Care (PSC), Revision 3.0, is a draft for public comment. The HL7 EMS Patient Care Report guide is for CDA, not FHIR. So the handoff uses the published standards that apply: an IPS 2.0.1 document of US Core 6.1.0 records, presented in the order the FHIR R4 Documents page gives, shared as a SMART Health Link, with the NEMSIS section codes from LOINC for the EMS sections.
+**Why IPS 2.0.1 for the Handoff:** EMS data standardization in modern interoperability is practically "uncharted". There is no published HL7 FHIR R4 implementation guide for an EMS transport handoff to the emergency department. The FHIR IG Registry lists two IHE EMS guides, Paramedicine Care Summary (PCS) and Quality Outcome Reporting for EMS (QORE), and both are FHIR STU3 (3.0.1) trial implementations. The newer IHE Paramedicine Summary of Care (PSC), Revision 3.0, is a draft for public comment. The HL7 EMS Patient Care Report guide is for CDA, not FHIR. So the handoff uses the published standards that apply: an IPS 2.0.1 document of US Core 6.1.0 records, presented in the order the FHIR R4 Documents page gives, shared as a SMART Health Link, with the NEMSIS section codes from LOINC for the EMS sections.
 
 ## Launch Instructions
 
@@ -28,7 +28,7 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 2. Choose **Dr. Albertine Orn**, the EMS Organization Medical Director. Anyone else is turned away.
 3. Select **Load demo data**. The data file is checked with the HL7 FHIR Validator first. If it reports any error, nothing is loaded. Running it again does not create duplicates.
 
-**Success Looks Like:** 0 validator errors, a list of the records created or updated, a line for each of the five cases, and **Next: EMS Provider Sign-In →**.
+**Success Looks Like:** 0 validator errors, a list of the records created or updated, a line for each of the six cases, and **Next: EMS Provider Sign-In →**.
 
 **Step 2: Sign In as an EMS Provider**
 
@@ -37,8 +37,8 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 
 | EMS Provider | Licensure Level | Transports |
 | --- | --- | --- |
-| Abby Kowalski | Paramedic | 10, **11** |
-| Aaron Hale | Paramedic | **10**, 11 |
+| Abby Kowalski | Paramedic | **01**, 10, **11** |
+| Aaron Hale | Paramedic | 01, **10**, 11 |
 | Ada Natarajan | AEMT | **05**, 07 |
 | Abel Castillo | AEMT | 05, **07** |
 | Adele Whitfield | EMT | **08** |
@@ -51,7 +51,7 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 1. Select **FHIR**, then **Outcome Loop**, and choose a transport under **My EMS patients**.
 2. Compare the **EMS field impression** with the **Hospital discharge diagnosis**.
 
-**Success Looks Like:** A banner labeled Same, More specific, Related or Different, with the vital signs, EMS interventions, allergies and home medications for that transport. Select **Handoff Summary** to see a transport's handoff summary.
+**Success Looks Like:** A banner labeled Same, More specific, Related or Different, with the vital signs, EMS interventions, allergies and home medications for that transport. Select **Handoff Summary** to see a transport's handoff summary. The case 01 handoff summary shows the 12-lead ECG.
 
 **Step 4: Field Options, Triage Tag**
 
@@ -69,7 +69,7 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 
 **Step 6: Share the Handoff with the Receiving Hospital**
 
-1. Select **Field**, then **Create SMART Link for Handoff**, and choose a transport. Case 08 shows a restricted handoff.
+1. Select **Field**, then **Create SMART Link for Handoff**, and choose a transport. Case 08 shows a restricted handoff, and case 01 carries the 12-lead ECG.
 2. Choose 10, 30 or 60 minutes and select **Share handoff**. The handoff is built as an IPS 2.0.1 document and checked with the HL7 FHIR Validator first, which can take a minute.
 
 **Success Looks Like:** A QR code with a six digit passcode, the expiration time, the confidentiality label (N, or R for case 08) and 0 validator errors. Scanning it opens `handoff-viewer.html`, which asks for the passcode and shows what the receiving nurse sees.
@@ -78,12 +78,13 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 
 **Who It Is For:** EMS providers in the field.
 
-**Problem It Addresses:** EMS providers rarely learn the hospital outcome for the patients they bring in.
+**Problem It Addresses:** EMS providers rarely learn the hospital outcome for the patients they bring in. It is unacceptable for any patient facing practitioner at the point of care to be left out of the feedback loop. This app also highlights the gaps in EMS interoperability workflows and the administrative burden placed on an already taxed and time constrained patient care window at the onset of care, especially for the patients who benefit from the Kill the Clipboard feature. The lack of data consistency and quality at such a pivotal point of care leads to data quality issues downstream.
 
 **What the User Can Do**
 
 - See only their own transports and compare the field impression with the hospital discharge diagnosis and disposition
 - Compare vital signs on scene, before handover and on hospital arrival, with the EMS medications, procedures and the patient's response
+- See the 12-lead ECG that EMS recorded and carry it into the handoff
 - Open an unidentified patient's transport by triage tag
 - Scan a patient's SMART Health Link and review the summary with the patient
 - Share the transport with the receiving nurse as a SMART Health Link
@@ -92,14 +93,16 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 
 - A provider standalone launch with SMART 2.2.0 user level scopes, PKCE required, and only trusted sign-in servers accepted
 - Two sign-in doors, a data loader and an EMS provider dashboard
-- Its own five synthetic EMS to hospital cases on US Core 6.1.0, checked by the HL7 FHIR Validator before loading
+- Its own six synthetic EMS to hospital cases on US Core 6.1.0, checked by the HL7 FHIR Validator before loading
+- A 12-lead ECG image stored as a US Core 6.1.0 DocumentReference, linked from the rhythm reading and carried in the handoff
 - A diagnosis comparison using the SNOMED CT hierarchy
 - Triage tag lookup, patient SMART Health Link reading, and a handoff SMART Health Link to the receiving hospital
 
-**The Five Cases:** Each crew is two EMS providers of the same licensure level, so each level has at least one transport.
+**The Six Cases:** Each crew is two EMS providers of the same licensure level, so each level has at least one transport.
 
 | Case | Scenario | What It Shows |
 | --- | --- | --- |
+| F2F-01 | Chest pressure at work | A heart attack (STEMI) confirmed, and a 12-lead ECG in the handoff |
 | F2F-05 | Confusion | Low blood sugar confirmed, and a patient SMART Health Link |
 | F2F-07 | Wheezing and respiratory distress | An asthma attack confirmed, and a patient SMART Health Link with a passcode |
 | F2F-08 | Car crash with head impact | A concussion, and a restricted handoff |
@@ -116,20 +119,22 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 | Shows role and agency | `PractitionerRole`, `Organization` | `user/PractitionerRole.rs`, `user/Organization.rs` |
 | Lists only this provider's transports | `Encounter?participant=Practitioner/…` | `user/Encounter.rs` |
 | Reads only those patients | `Patient` read | `user/Patient.rs` |
-| Field impression and discharge diagnosis | `Condition?identifier=…` | `user/Condition.rs` |
-| Symptoms EMS documented | `Condition?patient=…` | `user/Condition.rs` |
+| Field impression and symptoms EMS documented | `Condition?patient=…&category=…&encounter=…` | `user/Condition.rs` |
+| Hospital discharge diagnosis | `Condition` read, from the hospital `Encounter` diagnosis | `user/Condition.rs` |
 | Vital signs and exam findings | `Observation?patient=…&code=…` | `user/Observation.rs` |
 | Opens a transport from a triage tag | `Encounter?identifier=…&participant=…` | `user/Encounter.rs` |
-| Allergies and home medications | `AllergyIntolerance?patient=…`, `MedicationRequest?patient=…` | `user/AllergyIntolerance.rs`, `user/MedicationRequest.rs` |
+| Allergies and home medications | `AllergyIntolerance?patient=…`, `MedicationRequest?patient=…&intent=order,plan` | `user/AllergyIntolerance.rs`, `user/MedicationRequest.rs` |
 | Medications EMS gave | `MedicationAdministration?patient=…` | `user/MedicationAdministration.rs` |
 | Procedures EMS performed | `Procedure?patient=…` | `user/Procedure.rs` |
 | Documents attached to the transport | `DocumentReference?patient=…` | `user/DocumentReference.rs` |
 | The destination hospital location | `Location` read | `user/Location.rs` |
 | Builds the handoff | `Observation?encounter=Encounter/…` | `user/Observation.rs` |
 
-**How the Resources Relate:** `Encounter` (the EMS transport and the hospital visit) points to the `Patient`, the EMS providers (`Practitioner`) and the `Organization`. `Condition`, `Observation`, `AllergyIntolerance`, `MedicationRequest`, `MedicationAdministration` and `Procedure` point to the `Patient` and the `Encounter`. `PractitionerRole` links each EMS provider to the agency and their licensure level.
+**Searches:** The dashboard uses the searches the US Core 6.1.0 server CapabilityStatement declares for `Encounter` by identifier, `Observation` by patient and code, `Condition` by patient, category and encounter, `MedicationRequest` by patient and intent, `PractitionerRole` by practitioner, and `AllergyIntolerance`, `Procedure` and `DocumentReference` by patient. Four requests use search parameters that FHIR R4 defines and US Core 6.1.0 does not declare: `Encounter` by participant, `Observation` by encounter, `Organization` by identifier and `MedicationAdministration` by patient.
 
-**How the App Uses Them:** It starts from the signed-in provider, finds that provider's transports, then reads only the patients and records connected to those transports. The diagnosis comparison asks the HL7 terminology server (tx.fhir.org) whether one SNOMED CT code includes the other (`CodeSystem/$subsumes`), sending only the two codes.
+**How the Resources Relate:** `Encounter` (the EMS transport and the hospital visit) points to the `Patient`, the EMS providers (`Practitioner`) and the `Organization`. `Condition`, `Observation`, `AllergyIntolerance`, `MedicationRequest`, `MedicationAdministration` and `Procedure` point to the `Patient` and the `Encounter`. `PractitionerRole` links each EMS provider to the agency and their licensure level. `DocumentReference` holds the 12-lead ECG image and points to the `Patient` and the EMS `Encounter`, and the rhythm `Observation` points to it (`derivedFrom`).
+
+**How the App Uses Them:** It starts from the signed-in provider, finds that provider's transports, then reads only the patients and records connected to those transports. The diagnosis comparison asks the HL7 terminology server (tx.fhir.org) whether one SNOMED CT code includes the other (`CodeSystem/$subsumes`), sending only the two codes. The ECG image is read from the `DocumentReference` attachment and included in the handoff's Results section.
 
 ## SMART Workflow and Settings
 
@@ -207,6 +212,7 @@ There is no patient launch context, because an EMS provider is not tied to one p
 - The Outcome Loop shows the EMS field impression next to the hospital discharge diagnosis. Each one shows its verification status, such as provisional or confirmed, and its SNOMED CT code. A banner then says in words whether the two are the Same, More specific, Related or Different.
 - Vital signs are shown in a table: EMS on scene, EMS before handover and hospital arrival, with the units recorded in the data.
 - Each medication EMS gave shows when it was given, the dose, who gave it, the standing order protocol and the patient's response.
+- The 12-lead ECG is shown in the handoff under Results, as an image with its document type, title, recorded time and status.
 - The handoff is presented in the order the FHIR R4 Documents page gives: the patient narrative, then the document header narrative, then each section's narrative. They are labeled Document Subject, Document Details and Document Content, the labels on HL7's IPS 2.0.1 example. Each section shows its narrative first, then its records, and the narratives write times as they were recorded.
 
 **Missing Data:**
@@ -225,14 +231,14 @@ There is no patient launch context, because an EMS provider is not tied to one p
 - Each allergy shows whether it is confirmed or unconfirmed.
 - When the two diagnoses cannot be compared, the banner says why: a diagnosis was not found, has no SNOMED CT code, the hospital diagnosis is not confirmed yet, or the EMS impression was marked refuted.
 - If the terminology server cannot be reached, the dashboard says the codes could not be checked instead of guessing.
-- A scanned patient summary is labeled as patient provided and to be confirmed with the patient. An expired link, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary.
+- A scanned patient summary is labeled as patient provided and to be confirmed with the patient. An expired link, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary. A summary that does not match exactly one of the provider's transports is not opened, and neither is an EMS handoff link.
 - A new triage tag says it is not saved to any record, and a tag that is not on any of the provider's transports says so.
 - Diagnoses the hospital labeled restricted are never requested, and the dashboard does not show whether any exist.
 - If the HL7 FHIR Validator reports an error or cannot be reached, no handoff or patient link is made, and the app says why.
 
 ## Responsible Development
 
-**Synthetic Data:** Every patient, provider and organization is synthetic, created by me for this project, and every record carries the HL7 test data label (`HTEST`). Never put real patient information into this app or the sandbox.
+**Synthetic Data:** Every patient, provider and organization is synthetic, created by me for this project, and every record carries the HL7 test data label (`HTEST`). The 12-lead ECG in case 01 is a synthetic tracing drawn for this project, and the image itself is labeled as fictional test data. Never put real patient information into this app or the sandbox.
 
 **Sensitive Information:** Every handoff carries a confidentiality label. HL7 defines normal (`N`) as the protection level for health information such as HIPAA protected health information, and restricted (`R`) for potentially stigmatizing information such as substance abuse. FHIR R4 says a Bundle is as confidential as its most confidential record, so a handoff is labeled `N`, or `R` with the sensitivity label `ETH` when it holds a restricted record. In case 08, the odor of alcohol EMS noted is labeled `R` and `ETH`, so that handoff is restricted. The EMS provider giving the handoff provides the passcode to the nurse. The SHL Design Overview describes this as the Data Sharer giving the Data Recipient a PIN out of band. Restricted hospital diagnoses are never requested, and the dashboard does not show whether any exist, following FHIR R4's security guidance that withheld data should look the same as no data.
 
@@ -271,6 +277,8 @@ There is no patient launch context, because an EMS provider is not tied to one p
 - Working with no signal until the connection returns
 - Saving the triage tag number and what the EMS provider confirms from a patient's summary, if write scopes are approved
 - Sections for other responders, such as fire departments and public safety officers
+- Hospital admission, discharge and transfer (ADT) event notifications to EMS, so the outcome reaches the EMS provider without the app asking for it
+- Dark mode, as a future feature to explore
 
 ## Kill the Clipboard
 
@@ -282,13 +290,15 @@ Field to FHIR is provider facing. Its Kill the Clipboard feature is on the recei
 
 1. On the patient page, the patient selects **Show my QR code**. The summary is checked with the HL7 FHIR Validator, encrypted on the device, and stored on the SMART Health Links demo server for 24 hours.
 2. The EMS provider scans it. The dashboard asks for the passcode if needed, decrypts the summary in the browser, and checks that it is an IPS document.
-3. When exactly one of the provider's transports matches the summary's name and birth date, it shows the summary on that transport. Otherwise it shows the summary on its own for the provider to confirm with the patient. Nothing is saved.
+3. When exactly one of the provider's transports matches the summary's name and birth date, it shows the summary on that transport. Otherwise the summary is not opened and the dashboard says why. Nothing is saved.
 
 **How It Reduces Repeated Data Entry:** The patient does not have to recall their conditions, allergies and medications with exact names and doses, and the EMS provider does not have to ask for them and write them down. This matters most when the patient cannot answer well, such as case 05 (low blood sugar) and case 10 (slurred speech).
 
 **What Works and What Is Planned:** Patient SMART Health Links for cases 05, 07 and 10, a passcode on case 07, and reading them in the dashboard work now. The patient's own health app making the link, and saving what the EMS provider confirms, are planned.
 
 **What the Recipient Can Open:** The EMS provider opens the summary in the dashboard. The receiving nurse opens the handoff in `handoff-viewer.html` with the passcode.
+
+**Why It Matters for EMS:** The potential to streamline this point of care is already built into the EMS workflow. EMS providers report the social determinants of health they see on scene, bring parts of the patient's personal health record into the medical record, and are change agents for the community by design. This untapped potential lines up with the CMS Kill the Clipboard initiative and the ONC Data Liquidity priority. Much like interoperability as a whole, EMS will be a constant standardization focus, and we need to start somewhere to get these standards in place.
 
 ## Files
 
@@ -301,6 +311,6 @@ Field to FHIR is provider facing. Its Kill the Clipboard feature is on the recei
 | `admin-load.html` | Data loader |
 | `health.html` | Hosting check |
 | `js/smart-config.js` | Sandbox sign-in address for the EMS provider door |
-| `field-to-fhir-data.json` | Synthetic data for the five cases, as a FHIR transaction Bundle |
+| `field-to-fhir-data.json` | Synthetic data for the six cases, as a FHIR transaction Bundle |
 | `synthetic-patient-cases.json` | Synthetic case scenarios |
 | `patient-qr-summaries.json` | Synthetic patient summaries (IPS 2.0.1) |
