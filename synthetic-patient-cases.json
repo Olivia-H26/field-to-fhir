@@ -1,0 +1,221 @@
+{
+  "title": "Field to FHIR: synthetic case scenarios",
+  "purpose": "Five synthetic EMS-to-hospital case scenarios. field-to-fhir-data.json is built from these scenarios.",
+  "syntheticOnly": true,
+  "caseCount": 5,
+  "cases": [
+    {
+      "id": "F2F-05",
+      "name": "Riley Parker",
+      "dob": "1992-01-17",
+      "gender": "female",
+      "chief": "Confusion and altered mental status",
+      "emsDx": "Symptomatic hypoglycemia",
+      "emsAssessment": "Known type 1 diabetes on insulin. Confused and diaphoretic, unable to treat herself; fingerstick glucose 42 mg/dL. Severe (level 3) hypoglycemia; treated with IV dextrose.",
+      "emsTreatment": "Peripheral IV access, dextrose 10% 25 g IV per protocol, repeat glucose and mental-status checks.",
+      "emsDisposition": "Transported for evaluation and observation.",
+      "hospitalDx": "Type 1 diabetes mellitus with hypoglycemia without coma; hypoglycemia level 3",
+      "hospitalCourse": "Glucose stabilized; insulin regimen and meal timing reviewed; observed for recurrence.",
+      "discharge": "Discharged home after glucose stabilized, with diabetes education.",
+      "emsImpressionPromptedVisit": true,
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Symptomatic hypoglycemia\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "Insulin glargine pen: 35 units subcutaneously once daily in the morning",
+        "Humalog KwikPen (insulin lispro): subcutaneously with meals per correction scale"
+      ],
+      "knownConditions": [
+        "Type 1 diabetes mellitus"
+      ],
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode",
+      "handoffSummary": {
+        "callPriority": "Emergent",
+        "whoCalledAndWhy": "Roommate called 911 because she was confused and sweaty.",
+        "sceneFamilySafetyAndBaseline": "Found confused on the couch. Insulin pen and glucose meter on the counter. Roommate is coming to the hospital. Per roommate, normally alert and oriented. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Lower acuity",
+        "livingSituation": "Lives with a roommate",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
+    },
+    {
+      "id": "F2F-07",
+      "name": "Taylor Morgan",
+      "dob": "1988-07-12",
+      "gender": "female",
+      "chief": "Wheezing and respiratory distress",
+      "emsDx": "Acute asthma exacerbation",
+      "emsAssessment": "Known asthma; wheezing and increased work of breathing (acute asthma exacerbation); severity not known in the field.",
+      "emsTreatment": "Albuterol 2.5 mg nebulized through a non rebreather mask with oxygen at 6 L/min per protocol; reassessment.",
+      "emsDisposition": "Transported to emergency department.",
+      "hospitalDx": "Moderate persistent asthma with acute exacerbation",
+      "hospitalCourse": "Bronchodilators and systemic corticosteroids; monitored until respiratory status improved. Asthma classified as moderate persistent.",
+      "discharge": "Discharged home with inhaler plan and follow-up.",
+      "emsImpressionPromptedVisit": true,
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Acute asthma exacerbation\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "Peanut: anaphylaxis, severe"
+      ],
+      "emsHomeMedicationsReported": [
+        "Albuterol inhaler",
+        "Epinephrine auto-injector 0.3 mg"
+      ],
+      "knownConditions": [
+        "Asthma"
+      ],
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): passcode required, chosen by the patient",
+      "handoffSummary": {
+        "callPriority": "Emergent",
+        "whoCalledAndWhy": "Partner called 911 for wheezing not relieved by her inhaler.",
+        "sceneFamilySafetyAndBaseline": "Found sitting forward using her neck muscles to breathe. Used her inhaler 4 times without relief. Partner is following. Baseline alert and oriented. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Emergent",
+        "livingSituation": "Lives with partner",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
+    },
+    {
+      "id": "F2F-08",
+      "name": "Alex Johnson",
+      "dob": "1995-10-30",
+      "gender": "male",
+      "chief": "Motor vehicle collision with head impact",
+      "emsDx": "Suspected concussion / mild traumatic brain injury",
+      "emsAssessment": "Driver of a car in a collision with another car on a local residential street; head impact, headache and brief disorientation; no loss of consciousness; cervical-spine precautions.",
+      "emsTreatment": "Trauma assessment, cervical collar for a positive spinal injury assessment (altered mental status), serial Glasgow Coma Scale checks (14, then 15) and transport.",
+      "emsDisposition": "Transported to emergency department for trauma evaluation.",
+      "hospitalDx": "Concussion without loss of consciousness",
+      "hospitalCourse": "CT head: no acute intracranial injury. Serum ethanol 150 mg/dL; alcohol intoxication, uncomplicated. Observed.",
+      "discharge": "Discharged home with head-injury precautions and follow-up.",
+      "emsImpressionPromptedVisit": true,
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected concussion / mild traumatic brain injury\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "sensitiveDx": {
+        "code": "25702006",
+        "display": "Alcohol intoxication",
+        "text": "Alcohol intoxication",
+        "sensitivity": "ETH",
+        "sensitivityDisplay": "substance abuse information sensitivity"
+      },
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "No known medications"
+      ],
+      "handoffSummary": {
+        "callPriority": "Emergent",
+        "whoCalledAndWhy": "Bystander called 911 for a two car crash in which the driver hit his head.",
+        "sceneFamilySafetyAndBaseline": "Restrained driver with moderate front end damage. Police on scene. Traffic hazard at the scene. Patient says he is normally fine. Family not yet reached.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "No",
+        "hospitalAlerted": "No",
+        "acuityOnArrival": "Emergent",
+        "acuityAtHandover": "Emergent",
+        "livingSituation": "Lives alone",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "Odor of alcohol on breath (restricted)",
+        "bloodThinners": "No"
+      }
+    },
+    {
+      "id": "F2F-10",
+      "name": "Quinn Harris",
+      "dob": "1981-12-19",
+      "gender": "female",
+      "chief": "Sudden slurred speech and right-sided weakness",
+      "emsDx": "Suspected acute stroke",
+      "emsAssessment": "Slurred speech and right-sided weakness; stroke scale positive. Blood glucose not obtained before transport.",
+      "emsTreatment": "Stroke alert, Cincinnati prehospital stroke scale (positive), cardiac monitoring (sinus rhythm), peripheral IV access and rapid transport.",
+      "emsDisposition": "Transported to emergency department as a stroke alert.",
+      "hospitalDx": "Type 2 diabetes mellitus with hypoglycemia without coma (stroke mimic), due to glipizide taken as prescribed; hypoglycemia level 3",
+      "hospitalCourse": "Serum glucose 41 mg/dL on arrival; deficits resolved fully after IV dextrose (level 3 hypoglycemia: altered status requiring assistance). Adverse effect of glipizide taken as prescribed. Long-term oral hypoglycemic use. Stroke alert cancelled.",
+      "discharge": "Discharged home after glucose stabilized, with diabetes medication review.",
+      "emsImpressionPromptedVisit": true,
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Suspected acute stroke\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "emsAllergiesReported": [
+        "No known allergies"
+      ],
+      "emsHomeMedicationsReported": [
+        "Glipizide 5 mg tablet"
+      ],
+      "knownConditions": [
+        "Type 2 diabetes mellitus"
+      ],
+      "patientQrCode": "Carries her own health summary QR code (International Patient Summary): no passcode",
+      "handoffSummary": {
+        "callPriority": "Critical",
+        "whoCalledAndWhy": "Husband called 911 for slurred speech and weakness that started at 02:15.",
+        "sceneFamilySafetyAndBaseline": "Found in bed. Husband is following. Per husband, normally alert and oriented. No safety concerns.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "Yes",
+        "hospitalAlerted": "Yes, stroke alert at 02:35",
+        "acuityOnArrival": "Critical",
+        "acuityAtHandover": "Critical",
+        "livingSituation": "Lives with husband",
+        "mobilityAid": "None",
+        "homeOxygen": "No",
+        "drugsOrAlcohol": "None",
+        "bloodThinners": "No"
+      }
+    },
+    {
+      "id": "F2F-11",
+      "name": "",
+      "dob": null,
+      "gender": "unknown",
+      "chief": "Unresponsive after multi-vehicle crash (mass casualty incident); no identification",
+      "emsDx": "Head injury, unresponsive",
+      "emsAssessment": "Front-seat passenger in a multi-vehicle crash (car vs car) on an interstate highway; head injury; unresponsive at scene, Glasgow Coma Scale total 6 in the field. Triage tag MI-0107 applied. No identification found.",
+      "emsTreatment": "Spinal motion restriction on a long backboard, high flow oxygen 15 L/min by non rebreather mask, cardiac monitoring (sinus tachycardia), airway monitored with gag reflex present so no airway adjunct, rapid transport to trauma center.",
+      "emsDisposition": "Transported to trauma center under triage tag MI-0107.",
+      "hospitalDx": "Traumatic subdural hemorrhage with loss of consciousness of 6 to 24 hours, closed",
+      "hospitalCourse": "CT showed left acute subdural hematoma; open craniotomy with evacuation of the subdural hematoma. Regained consciousness 14 hours after injury. Registered under alias Copper Heron by triage tag; identified by family on day 2 as Elena Marsh.",
+      "discharge": "Discharged to an inpatient rehabilitation facility.",
+      "emsImpressionPromptedVisit": true,
+      "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Head injury, unresponsive\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
+      "unidentified": true,
+      "triageTag": "MI-0107",
+      "alias": {
+        "given": "Copper",
+        "family": "Heron"
+      },
+      "identifiedAs": {
+        "given": "Elena",
+        "family": "Marsh",
+        "gender": "female",
+        "dob": "1990-04-03"
+      },
+      "emsAllergiesAndMedications": "Not obtained: the patient is unresponsive and cannot be asked.",
+      "handoffSummary": {
+        "callPriority": "Critical",
+        "whoCalledAndWhy": "Multiple 911 callers reported a multi vehicle crash.",
+        "sceneFamilySafetyAndBaseline": "Unresponsive with no ID. Triage tag MI-0107 placed. Extrication needed. Traffic hazard at the scene. Family and baseline unknown.",
+        "lightsAndSirensToScene": "Yes",
+        "lightsAndSirensToHospital": "Yes",
+        "hospitalAlerted": "Yes, trauma alert at 17:05",
+        "acuityOnArrival": "Critical",
+        "acuityAtHandover": "Critical",
+        "livingSituation": "Unknown",
+        "mobilityAid": "Unknown",
+        "homeOxygen": "Unknown",
+        "drugsOrAlcohol": "Unknown",
+        "bloodThinners": "Unknown"
+      }
+    }
+  ]
+}

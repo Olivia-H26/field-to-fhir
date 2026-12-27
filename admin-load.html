@@ -345,8 +345,8 @@ const refIs = (ref, type, id) => !!ref && typeof ref.reference === "string" &&
 
 async function verify(byIdent) {
   saved = byIdent || {};
-  for (let i = 1; i <= 11; i++) {
-    const cid = "F2F-" + String(i).padStart(2, "0");
+  const cases = Object.keys(saved).filter(k => /^F2F-\d{2}$/.test(k)).sort();
+  for (const cid of cases) {
     try {
       const p = await one("Patient", cid);
       const emsEnc = await one("Encounter", cid + "-EMS");
@@ -359,7 +359,7 @@ async function verify(byIdent) {
       if (!refIs(hospDx.encounter, "Encounter", hospEnc.id)) problems.push("hospital diagnosis not linked to the hospital visit");
       if (!(hospEnc.reasonReference || []).some(r => refIs(r, "Condition", emsDx.id))) problems.push("hospital visit has no link back to the EMS impression");
       if (((emsDx.verificationStatus || {}).coding || [])[0]?.code !== "provisional") problems.push("EMS impression is not provisional");
-      if (i === 11) {
+      if (cid === "F2F-11") {
         const idd = await one("Patient", cid + "-IDENTIFIED");
         if (!(p.link || []).some(l => l.type === "replaced-by" && refIs(l.other, "Patient", idd.id))) problems.push("alias record not linked to the identified record");
       }
@@ -367,7 +367,7 @@ async function verify(byIdent) {
         const pv = await client.request({ url: "Provenance?target=Encounter/" + enc.id + "&_count=5", headers: { "Cache-Control": "no-cache" } });
         if ((pv.entry || []).length !== 1) problems.push(what + " has " + (pv.entry || []).length + " Provenance records (expected 1)");
       }
-      const obs = await client.request("Observation?patient=" + p.id + "&_count=50");
+      const obs = await client.request("Observation?patient=" + p.id + "&_count=200");
       const nObs = (obs.entry || []).length;
       const name = [(p.name[0].given || []).join(" "), p.name[0].family].join(" ");
       if (problems.length) result(false, `${name} (${cid}): ` + problems.join("; "));
