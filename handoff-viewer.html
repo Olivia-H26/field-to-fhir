@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Field to FHIR | EMS Handoff</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #f1f5f9; }
+  header { background: #0f3d63; color: #fff; padding: .75rem 1.25rem; }
+  header h1 { font-size: 1.15rem; margin: 0; }
+  header .tag { font-size: .78rem; opacity: .85; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 1rem 1.25rem; }
+  .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; margin-top: 1rem; }
+  .handoff { border-top: 4px solid #0f766e; }
+  h2 { font-size: 1.3rem; margin: 0 0 .2rem; }
+  h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: #0f766e; margin: 1.1rem 0 .4rem; }
+  h4 { font-size: .95rem; color: #1e3a8a; margin: .9rem 0 .3rem; }
+  .muted { color: #6b7280; font-size: .85rem; }
+  ul { margin: .2rem 0 .4rem; padding-left: 1.1rem; }
+  li { margin: .25rem 0; }
+  .labels { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 0; }
+  .label { font-size: .78rem; padding: .2rem .6rem; border-radius: 999px; background: #f3f4f6; border: 1px solid #d1d5db; }
+  .label.r { background: #fee2e2; color: #991b1b; border-color: #fecaca; font-weight: 600; }
+  .label.t { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .form { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .6rem; }
+  .form input { padding: .45rem .55rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; }
+  .form button { border: 1px solid #0f766e; background: #0f766e; color: #fff; border-radius: 8px; padding: .45rem 1rem; cursor: pointer; font-weight: 600; }
+  #status.bad { color: #b91c1c; }
+  .tagqr { display: flex; gap: .8rem; align-items: center; margin: .6rem 0; }
+  .tagqr svg { width: 110px; height: 110px; display: block; }
+  .narr { border-left: 3px solid #e5e7eb; padding-left: .6rem; margin: .2rem 0 .4rem; }
+  footer { text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280; }
+  .docimg { display: block; width: 100%; max-width: 900px; margin: .5rem 0; border: 1px solid #d1d5db; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Field to FHIR</h1>
+  <div class="tag">EMS handoff, shared through a SMART Health Link</div>
+</header>
+<div class="wrap">
+  <div class="panel handoff">
+    <p id="status" role="status" class="muted">Reading the link…</p>
+    <div id="pass"></div>
+    <div id="out"></div>
+  </div>
+</div>
+<footer>Fictional test data · FHIR 4.0.1 · IPS 2.0.1 · SMART Health Links</footer>
+
+<script>
+"use strict";
+const RECIPIENT = "Field to FHIR handoff viewer";
+const LOINC = "http://loinc.org";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const b64urlToBytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const when = d => d ? new Date(d).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+const born = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Birth date unknown";
+const ccText = cc => (cc && (cc.text || ((cc.coding || [])[0] || {}).display || ((cc.coding || [])[0] || {}).code)) || "";
+const codeOf = cc => (((cc && cc.coding) || []).find(c => c.system === LOINC) || {}).code;
+const nameOf = p => { const n = (p && p.name || [])[0] || {}; return [(n.given || []).join(" "), n.family, (n.suffix || []).join(" ")].filter(Boolean).join(" "); };
+const SEX = { "248152002": "Female", "248153007": "Male" };
+const extOf = (r, name) => ((r && r.extension) || []).find(e => String(e.url).endsWith("/" + name));
+const ombText = e => { if (!e) return ""; const t = (e.extension || []).find(x => x.url === "text"); return t && t.valueString ? t.valueString : (e.extension || []).filter(x => x.valueCoding).map(x => x.valueCoding.display || x.valueCoding.code).join(", "); };
+function demoText(pt) {
+  const sex = extOf(pt, "us-core-sex"), gi = extOf(pt, "us-core-genderIdentity");
+  const absent = (((pt._birthDate || {}).extension || []).find(x => /data-absent-reason$/.test(x.url)) || {}).valueCode;
+  return [
+    pt.birthDate ? "Born " + born(pt.birthDate) : "Birth date " + (absent || "unknown"),
+    pt.gender ? "gender: " + pt.gender : "",
+    sex ? "sex: " + (SEX[sex.valueCode] || sex.valueCode) : "",
+    gi ? "gender identity: " + ccText(gi.valueCodeableConcept) : "",
+    ombText(extOf(pt, "us-core-race")) ? "race: " + ombText(extOf(pt, "us-core-race")) : "",
+    ombText(extOf(pt, "us-core-ethnicity")) ? "ethnicity: " + ombText(extOf(pt, "us-core-ethnicity")) : "",
+    (pt.communication || []).length ? "language: " + pt.communication.map(c => ccText(c.language)).join(", ") : ""
+  ].filter(Boolean).join(" · ");
+}
+const say = (text, bad) => { $("status").className = bad ? "bad" : "muted"; $("status").textContent = text; };
+
+function parseLink() {
+  const m = location.hash.match(/shlink:\/([A-Za-z0-9_-]+)/);
+  if (!m) throw new Error("this page was opened without a SMART Health Link");
+  const p = JSON.parse(new TextDecoder().decode(b64urlToBytes(m[1])));
+  let u;
+  try { u = new URL(p.url); } catch (e) { throw new Error("the link has no valid address"); }
+  if (u.protocol !== "https:") throw new Error("the link address is not https");
+  if (typeof p.key !== "string" || p.key.length !== 43) throw new Error("the link key is not valid");
+  if ((p.flag || "").includes("U")) throw new Error("direct file links (flag U) are not supported");
+  return p;
+}
+
+function tagBox(value) {
+  if (!value || !window.qrcode) return value ? `<div class="muted">Triage tag <b>${esc(value)}</b></div>` : "";
+  const q = qrcode(0, "M"); q.addData(value); q.make();
+  return `<div class="tagqr">${q.createSvgTag({ cellSize: 4, margin: 8, scalable: true })}<div class="muted">Triage tag <b>${esc(value)}</b><br>Scan to store the tag number on the hospital visit.</div></div>`;
+}
+function askPasscode(payload, note) {
+  $("pass").innerHTML = `<div class="form"><label for="pc"><b>This EMS handoff is a SMART Health Link. Enter the passcode from the EMS provider giving the handoff.</b></label>
+    <input id="pc" type="password" autocomplete="off" inputmode="numeric" maxlength="40"><button id="pcgo" type="button">Open</button></div>`;
+  say(note || "", !!note);
+  const go = () => { const v = $("pc").value; if (v) openLink(payload, v); };
+  $("pcgo").addEventListener("click", go);
+  $("pc").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  $("pc").focus();
+}
+
+async function requestManifest(payload, passcode) {
+  const body = { recipient: RECIPIENT };
+  if (passcode) body.passcode = passcode;
+  const r = await fetch(payload.url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  if (r.status === 401) {
+    const j = await r.json().catch(() => ({}));
+    const left = typeof j.remainingAttempts === "number" ? j.remainingAttempts : null;
+    askPasscode(payload, left === null ? "Wrong passcode." : left > 0 ? "Wrong passcode. " + left + " tries left." : "Wrong passcode. No tries left: this link no longer works.");
+    return null;
+  }
+  $("pass").innerHTML = "";
+  if (!r.ok) throw new Error(r.status === 404 ? "the link is no longer active or has expired" : "the server answered HTTP " + r.status);
+  const manifest = await r.json();
+  const files = (manifest.files || []).filter(f => { const [t, ...ps] = String(f.contentType || "").split(";").map(x => x.trim()); const v = ps.find(x => x.startsWith("fhirVersion=")); return t === "application/fhir+json" && (!v || v === "fhirVersion=4.0.1"); });
+  if (!files.length) throw new Error("the link has no FHIR file");
+  return files;
+}
+
+async function fileText(f) {
+  if (f.embedded) return f.embedded;
+  const x = await fetch(f.location);
+  if (!x.ok) { const e = new Error("the file download answered HTTP " + x.status); e.refetch = true; throw e; }
+  return x.text();
+}
+
+async function openLink(payload, passcode) {
+  say("Opening the handoff…");
+  try {
+    let files = await requestManifest(payload, passcode);
+    if (!files) return;
+    const jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
+    const key = b64urlToBytes(payload.key);
+    for (let i = 0; i < files.length; i++) {
+      let jwe;
+      try { jwe = await fileText(files[i]); }
+      catch (e) {
+        if (!e.refetch) throw e;
+        files = await requestManifest(payload, passcode);
+        if (!files) return;
+        if (!files[i]) throw new Error("the link no longer has that file");
+        jwe = await fileText(files[i]);
+      }
+      const { plaintext } = await jose.compactDecrypt(jwe.trim(), key);
+      const doc = JSON.parse(new TextDecoder().decode(plaintext));
+      const comp = doc && doc.resourceType === "Bundle" && doc.type === "document" && ((doc.entry || [])[0] || {}).resource;
+      if (comp && comp.resourceType === "Composition" && ((comp.type || {}).coding || []).some(c => c.system === LOINC && c.code === "60591-5")) {
+        show(doc, payload);
+        return;
+      }
+    }
+    throw new Error("the file is not an International Patient Summary");
+  } catch (e) {
+    say("Could not open the handoff: " + e.message + ".", true);
+  }
+}
+
+function qtyText(q, code) {
+  if (!q || q.value == null) return "";
+  if (code === "3151-8" && q.value === 0 && !q.comparator) return "0" + (q.unit ? " " + q.unit : "") + " (room air)";
+  return (q.comparator || "") + q.value + (q.unit ? " " + q.unit : "");
+}
+function valueText(x, code) {
+  if (x.valueQuantity) return qtyText(x.valueQuantity, code);
+  if (x.valueCodeableConcept) return ccText(x.valueCodeableConcept);
+  if (x.valueString != null) return x.valueString;
+  if (x.valueBoolean != null) return x.valueBoolean ? "Yes" : "No";
+  if (x.valueInteger != null) return String(x.valueInteger);
+  if (x.valueDateTime) return when(x.valueDateTime);
+  if (x.dataAbsentReason) return ccText(x.dataAbsentReason) || "Unknown";
+  return "";
+}
+const addressText = a => a ? [(a.line || []).join(", "), a.city, [a.state, a.postalCode].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ") : "";
+const phones = r => ((r && r.telecom) || []).filter(t => t.value).map(t => t.value + (t.use ? " (" + t.use + ")" : ""));
+const partyName = r => r ? (r.resourceType === "Organization" ? r.name : nameOf(r)) || r.resourceType : "";
+const partyText = r => [partyName(r), ...phones(r), ...((r && r.address) || []).map(addressText)].filter(Boolean).join(" · ");
+const extra = parts => { const p = parts.filter(Boolean); return p.length ? ' <span class="muted">' + p.map(esc).join(" · ") + "</span>" : ""; };
+const catText = r => (r.category || []).map(ccText).filter(Boolean).join(", ");
+
+function obsItem(o, byUrl) {
+  const own = valueText(o, codeOf(o.code));
+  const parts = (o.component || []).map(c => ccText(c.code) + " " + (valueText(c, codeOf(c.code)) || "—"));
+  const v = [own, ...parts].filter(Boolean).join(", ");
+  const notes = (o.note || []).map(n => n.text).filter(Boolean).join("; ");
+  const by = (o.performer || []).map(p => partyName(byUrl.get(p.reference)) || p.display).filter(Boolean).join(", ");
+  return `<b>${esc(ccText(o.code))}</b>: ${esc(v || "—")}${notes ? " (" + esc(notes) + ")" : ""}` +
+    extra([o.effectiveDateTime ? when(o.effectiveDateTime) : "", catText(o), by ? "by " + by : ""]);
+}
+function item(r, byUrl) {
+  if (!r) return "";
+  switch (r.resourceType) {
+    case "Condition":
+      return `<b>${esc(ccText(r.code))}</b>` +
+        extra([[r.clinicalStatus ? "clinicalStatus: " + ccText(r.clinicalStatus) : "", r.verificationStatus ? "verificationStatus: " + ccText(r.verificationStatus) : ""].filter(Boolean).join(", "), catText(r), r.severity ? "severity: " + ccText(r.severity) : "", r.onsetDateTime ? "onset " + when(r.onsetDateTime) : ""]);
+    case "AllergyIntolerance": {
+      const rx = (r.reaction || [])[0];
+      const react = rx ? ccText((rx.manifestation || [])[0]) + (rx.severity ? ", " + rx.severity : "") : "";
+      return `<b>${esc(ccText(r.code))}</b>${react ? ": " + esc(react) : ""}` +
+        extra([[r.clinicalStatus ? "clinicalStatus: " + ccText(r.clinicalStatus) : "", r.verificationStatus ? "verificationStatus: " + ccText(r.verificationStatus) : ""].filter(Boolean).join(", "), r.type ? "type: " + r.type : "", r.onsetDateTime ? "onset " + when(r.onsetDateTime) : ""]);
+    }
+    case "MedicationRequest": {
+      const dose = ((r.dosageInstruction || [])[0] || {}).text;
+      return `<b>${esc(ccText(r.medicationCodeableConcept))}</b>${dose ? ": " + esc(dose) : ""} <span class="muted">(${r.intent === "order" ? "given by " + esc(partyName(byUrl.get((r.performer || {}).reference)) || (r.performer || {}).display || "EMS") + (r.authoredOn ? " " + esc(when(r.authoredOn)) : "") : "home medication"})${r.status ? " - status: " + esc(r.status) : ""}${r.intent ? ", intent: " + esc(r.intent) : ""}</span>`;
+    }
+    case "MedicationAdministration": {
+      const actor = ((r.performer || [])[0] || {}).actor || {};
+      return `<b>${esc(ccText(r.medicationCodeableConcept))}</b>${(r.dosage || {}).text ? ": " + esc(r.dosage.text) : ""} <span class="muted">(given by ${esc(partyName(byUrl.get(actor.reference)) || actor.display || "EMS")}${r.effectiveDateTime ? " " + esc(when(r.effectiveDateTime)) : ""})${r.status ? " - status: " + esc(r.status) : ""}</span>`;
+    }
+    case "Procedure": return `<b>${esc(ccText(r.code))}</b>` + extra([r.performedDateTime ? when(r.performedDateTime) : ""]);
+    case "Observation": return obsItem(r, byUrl);
+    case "DeviceUseStatement": {
+      const dev = byUrl.get((r.device || {}).reference) || {};
+      return `<b>${esc(ccText(dev.type))}</b>` + extra([r.timingDateTime ? when(r.timingDateTime) : ""]);
+    }
+    default: return `<b>${esc(ccText(r.code) || r.resourceType)}</b>`;
+  }
+}
+const divBody = t => t && t.div ? new DOMParser().parseFromString(t.div, "text/html").body : null;
+function narrativeHtml(t) {
+  const n = divBody(t);
+  if (!n) return "";
+  const top = [...n.querySelectorAll("li")].filter(li => !li.parentElement.closest("li"));
+  const item = li => {
+    const sub = li.querySelector(":scope > ul");
+    if (!sub) return "<li>" + esc(li.textContent) + "</li>";
+    const label = [...li.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join("").trim();
+    return "<li>" + esc(label) + "<ul>" + [...sub.children].map(c => "<li>" + esc(c.textContent) + "</li>").join("") + "</ul></li>";
+  };
+  if (top.length) return `<ul>${top.map(item).join("")}</ul>`;
+  const paras = [...n.querySelectorAll("p")].map(x => x.textContent.trim()).filter(Boolean);
+  if (paras.length) return paras.map(x => `<p>${esc(x)}</p>`).join("");
+  return n.textContent.trim() ? `<p>${esc(n.textContent.trim())}</p>` : "";
+}
+
+function show(bundle, payload) {
+  const byUrl = new Map((bundle.entry || []).map(e => [e.fullUrl, e.resource]));
+  const comp = bundle.entry[0].resource;
+  const pt = byUrl.get((comp.subject || {}).reference) || {};
+  const ptName = (pt.name || [])[0] || {};
+  const authors = (comp.author || []).map(a => byUrl.get(a.reference)).filter(Boolean);
+  const custodian = comp.custodian ? byUrl.get(comp.custodian.reference) : null;
+  const labels = ((bundle.meta || {}).security || []).filter(x => x.code !== "HTEST" && x.code !== "N").map(x =>
+    `<span class="label ${x.code === "R" ? "r" : x.code === "HTEST" ? "t" : ""}">${esc(x.code)}${x.display ? " · " + esc(x.display) : ""}</span>`).join("");
+  const secs = (comp.section || []).map(sec => {
+    const items = (sec.entry || []).map(e => byUrl.get(e.reference)).filter(Boolean);
+    const text = narrativeHtml(sec.text);
+    let body;
+    if (text) body = `<div class="narr">${text}</div>` + (sec.emptyReason ? `<p class="muted">Empty: ${esc(ccText(sec.emptyReason))}</p>` : "");
+    else if (items.length) body = `<ul>${items.map(r => "<li>" + item(r, byUrl) + "</li>").join("")}</ul>`;
+    else body = text + (sec.emptyReason ? `<p class="muted">Empty: ${esc(ccText(sec.emptyReason))}</p>` : "");
+    const imgs = items.filter(r => r.resourceType === "DocumentReference").map(d => { const a = ((d.content || [])[0] || {}).attachment || {}; return /^image\/(png|jpeg)$/.test(a.contentType || "") && a.data ? `<img class="docimg" alt="${esc(ccText(d.type) + ": " + (a.title || ""))}" src="data:${a.contentType};base64,${a.data}">` : ""; }).join("");
+    return `<h4>${esc(sec.title || ccText(sec.code))}</h4>${body}${imgs}`;
+  }).join("");
+  const ids = (pt.identifier || []).filter(i => i.value).map(i => { const tail = String(i.system || "").split("/").filter(Boolean).pop(); return i.value + (tail && !/[.:]/.test(tail) ? " (" + tail.replace(/-/g, " ") + ")" : ""); });
+  const compParas = [...((divBody(comp.text) || { querySelectorAll: () => [] }).querySelectorAll("p"))].map(x => x.textContent.trim()).filter(Boolean);
+  const compText = compParas.length ? `<p>${esc(compParas[0])}</p>` : narrativeHtml(comp.text);
+  const contentText = compParas.slice(1).map(x => `<p>${esc(x)}</p>`).join("");
+  const tag = (pt.identifier || []).find(i => i.value && /\/triage-tag$/.test(String(i.system || "")));
+  const tagQr = tagBox(tag ? tag.value : "");
+  const ptText = narrativeHtml(pt.text);
+  $("out").innerHTML = `
+    <h2>${esc(nameOf(pt) || "Unknown patient")}${ptName.use === "temp" ? ' <span class="label t">temporary alias name</span>' : ""}</h2>
+    <div class="labels">${labels}</div>
+    ${payload.exp ? `<p class="muted">The link expires ${esc(when(payload.exp * 1000))}</p>` : ""}
+    <h3>Document Subject</h3>
+    ${ptText ? `<div class="narr">${ptText}</div>` : `<div class="muted">${esc(demoText(pt))}</div>
+    ${ids.length ? `<div class="muted">Identifier: ${ids.map(esc).join("; ")}</div>` : ""}
+    ${phones(pt).length ? `<div class="muted">Phone: ${phones(pt).map(esc).join("; ")}</div>` : ""}
+    ${(pt.address || []).length ? `<div class="muted">Address: ${(pt.address || []).map(addressText).map(esc).join("; ")}</div>` : ""}`}
+    ${tagQr}
+    <h3>Document Details</h3>
+    ${compText ? `<div class="narr">${compText}</div>` : `<p class="muted">${esc(comp.title || "")}${comp.status ? " · status: " + esc(comp.status) : ""} · made ${esc(when(comp.date))}</p>`}
+    ${authors.length ? `<div class="muted">${custodian && authors.includes(custodian) ? "Author and custodian" : "Author"}: ${authors.map(partyText).map(esc).join("; ")}</div>` : ""}
+    ${custodian && !authors.includes(custodian) ? `<div class="muted">Custodian: ${esc(partyText(custodian))}</div>` : ""}
+    <h3>Document Content</h3>
+    ${contentText ? `<div class="narr">${contentText}</div>` : ""}
+    ${secs}`;
+  say("");
+}
+
+try {
+  const payload = parseLink();
+  if (payload.exp && payload.exp * 1000 < Date.now()) say("This link expired " + when(payload.exp * 1000) + ".", true);
+  else if ((payload.flag || "").includes("P")) askPasscode(payload);
+  else openLink(payload, null);
+} catch (e) {
+  say("Could not read the link: " + e.message + ".", true);
+}
+</script>
+</body>
+</html>

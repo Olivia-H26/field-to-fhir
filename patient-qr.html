@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field to FHIR | Patient QR Code (Demo)</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #e2e8f0; }
+  .device { width: min(400px, 94vw); height: min(820px, 94vh); margin: 2vh auto; background: #111827; border-radius: 54px; padding: 14px; box-shadow: 0 18px 40px rgba(15, 61, 99, .3); position: relative; }
+  .device::before { content: ""; position: absolute; top: 26px; left: 50%; transform: translateX(-50%); width: 110px; height: 28px; background: #111827; border-radius: 16px; z-index: 2; }
+  .device::after { content: ""; position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); width: 130px; height: 5px; background: #111827; border-radius: 3px; z-index: 2; }
+  .phone { height: 100%; overflow-y: auto; background: #fff; border-radius: 42px; padding: 3.4rem 1.25rem 2.5rem; scrollbar-width: none; }
+  .phone::-webkit-scrollbar { display: none; }
+  h1 { font-size: 1.15rem; margin: 0 0 .2rem; color: #0f3d63; }
+  .muted { color: #6b7280; font-size: .82rem; }
+  .demo { background: #fef3c7; color: #92400e; border-radius: 8px; padding: .45rem .65rem; font-size: .78rem; margin: .6rem 0 1rem; }
+  label { display: block; font-size: .85rem; font-weight: 600; margin: .8rem 0 .3rem; }
+  select, input { width: 100%; font-size: 1rem; padding: .5rem .6rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+  button { width: 100%; font-size: 1rem; padding: .7rem; margin-top: 1rem; border-radius: 10px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; cursor: pointer; font-weight: 600; }
+  button.secondary { background: #fff; color: #1d4ed8; }
+  button:disabled { opacity: .5; cursor: default; }
+  .summary { border: 1px solid #e5e7eb; border-radius: 10px; padding: .6rem .8rem; margin-top: 1rem; font-size: .85rem; }
+  .summary h2 { font-size: .9rem; margin: .5rem 0 .2rem; }
+  .summary ul { margin: 0; padding-left: 1.1rem; }
+  #qr { text-align: center; margin-top: 1rem; }
+  #qr svg { width: 100%; max-width: 320px; height: auto; }
+  #status { margin-top: .8rem; font-size: .85rem; }
+  .bad { color: #b91c1c; }
+  .ok { color: #15803d; }
+</style>
+</head>
+<body>
+<div class="device">
+<div class="phone">
+  <h1>My Health Summary</h1>
+  <p class="muted">Share your International Patient Summary with an EMS provider as a SMART Health Link QR code.</p>
+  <div class="demo">Demo stand-in for a patient's own health app. Synthetic patients only. In real use, the patient's own health app would make this QR code.</div>
+
+  <label for="who">I am</label>
+  <select id="who"><option value="">Loading...</option></select>
+
+  <div id="pcwrap" hidden>
+    <label for="pc">Choose a passcode for your QR code</label>
+    <input id="pc" type="password" inputmode="numeric" autocomplete="off" minlength="4" maxlength="12">
+    <p class="muted">You tell the EMS provider this passcode in person. After 5 wrong tries, the QR code stops working.</p>
+  </div>
+
+  <div id="summary" class="summary" hidden></div>
+
+  <button id="make" type="button" disabled>Show my QR code</button>
+  <div id="status" role="status"></div>
+  <div id="qr"></div>
+  <button id="save" type="button" class="secondary" hidden>Save QR image</button>
+</div>
+</div>
+
+<script>
+"use strict";
+
+const SHL_HOST = "https://api.vaxx.link/api/shl";
+const SHL_VIEWER = "https://viewer.tcpdev.org/shlink.html#";
+const VALIDATOR = "https://validator.fhir.org/validate";
+const QR_HOURS = 24;
+
+const $ = id => document.getElementById(id);
+const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+let summaries = [];
+let current = null;
+let lastQr = null;
+
+function say(text, cls) { $("status").className = cls || "muted"; $("status").textContent = text; }
+
+function divItems(r) {
+  const d = r && r.text && r.text.div;
+  if (!d) return [];
+  const body = new DOMParser().parseFromString(d, "text/html").body;
+  const items = [...body.querySelectorAll("li")].map(li => li.textContent);
+  return items.length ? items : [body.textContent];
+}
+
+function showSummary(s) {
+  const comp = s.bundle.entry[0].resource;
+  const box = $("summary");
+  box.innerHTML = "";
+  for (const sec of comp.section) {
+    const h = document.createElement("h2");
+    h.textContent = sec.title;
+    const t = document.createElement("ul");
+    for (const item of divItems(sec)) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      t.appendChild(li);
+    }
+    box.append(h, t);
+  }
+  box.hidden = false;
+}
+
+fetch("patient-qr-summaries.json", { cache: "no-store" }).then(r => r.json()).then(j => {
+  summaries = j.summaries;
+  const sel = $("who");
+  sel.innerHTML = "<option value=\"\">Choose a patient</option>";
+  summaries.forEach((s, i) => {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = s.patient + " (" + s.case + ")";
+    sel.appendChild(o);
+  });
+}).catch(e => say("Could not load the patient summaries: " + e.message, "bad"));
+
+$("who").addEventListener("change", () => {
+  current = $("who").value === "" ? null : summaries[Number($("who").value)];
+  $("qr").innerHTML = ""; $("save").hidden = true; lastQr = null; say("");
+  $("pcwrap").hidden = !(current && current.passcodeRequired);
+  $("pc").value = "";
+  $("make").disabled = !current;
+  if (current) showSummary(current); else $("summary").hidden = true;
+});
+
+$("make").addEventListener("click", async () => {
+  if (!current) return;
+  const passcode = current.passcodeRequired ? $("pc").value.trim() : null;
+  if (current.passcodeRequired && (!passcode || passcode.length < 4)) { say("Choose a passcode of at least 4 characters.", "bad"); return; }
+  $("make").disabled = true; $("qr").innerHTML = ""; $("save").hidden = true;
+  try {
+    const now = new Date();
+    const iso = now.toISOString();
+    const exp = Math.floor(now.getTime() / 1000) + QR_HOURS * 3600;
+    const b = JSON.parse(JSON.stringify(current.bundle));
+    b.timestamp = current.summaryDate;
+    b.identifier.value = current.case + "-IPS-" + iso.replace(/[^0-9]/g, "").slice(0, 14);
+    b.entry[0].resource.date = current.summaryDate;
+
+    say("Checking your summary with the official HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute...");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 240000);
+    let vj;
+    try {
+      const vr = await fetch(VALIDATOR, {
+        method: "POST", signal: ctrl.signal,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ cliContext: { sv: "4.0.1", igs: ["hl7.fhir.uv.ips#2.0.1", "hl7.fhir.us.core#6.1.0"] },
+          filesToValidate: [{ fileName: "patient-summary.json", fileContent: JSON.stringify(b), fileType: "json" }] })
+      });
+      if (!vr.ok) throw new Error("the validator answered HTTP " + vr.status);
+      vj = await vr.json();
+    } finally { clearTimeout(timer); }
+    const issues = (vj.outcomes || []).flatMap(o => o.issues || []);
+    const errors = issues.filter(i => i.level === "ERROR" || i.level === "FATAL");
+    const warnings = issues.filter(i => i.level === "WARNING");
+    if (errors.length) {
+      say("QR code not made: the HL7 FHIR Validator found " + errors.length + " error(s). " + errors.slice(0, 3).map(i => (i.location || "") + ": " + i.message).join(" | "), "bad");
+      return;
+    }
+
+    say("Encrypting your summary on this device...");
+    const jose = await import("https://cdn.jsdelivr.net/npm/jose@4.15.5/+esm");
+    const key = crypto.getRandomValues(new Uint8Array(32));
+    const jwe = await new jose.CompactEncrypt(new TextEncoder().encode(JSON.stringify(b)))
+      .setProtectedHeader({ alg: "dir", enc: "A256GCM", cty: "application/fhir+json" })
+      .encrypt(key);
+
+    say("Creating your SMART Health Link...");
+    const created = await fetch(SHL_HOST, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify(passcode ? { passcode, exp } : { exp })
+    });
+    if (!created.ok) throw new Error("the SMART Health Links server answered HTTP " + created.status);
+    const shl = await created.json();
+    const url = SHL_HOST + "/" + shl.id;
+    if (url.length > 128) throw new Error("the link address is longer than 128 characters");
+    const up = await fetch(url + "/file", {
+      method: "POST",
+      headers: { "content-type": "application/fhir+json;fhirVersion=4.0.1", authorization: "Bearer " + shl.managementToken },
+      body: jwe
+    });
+    if (!up.ok) throw new Error("the SMART Health Links server answered HTTP " + up.status + " to the upload");
+
+    const payload = { url, key: b64url(key), exp, label: "International Patient Summary" };
+    if (passcode) payload.flag = "P";
+    const link = SHL_VIEWER + "shlink:/" + b64url(new TextEncoder().encode(JSON.stringify(payload)));
+    const q = qrcode(0, "M"); q.addData(link); q.make();
+    $("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+    lastQr = q;
+    $("save").hidden = false;
+    say("Show this QR code to the EMS provider." + (passcode ? " They will ask for your passcode." : "") +
+      " Summary dated " + new Date(current.summaryDate).toLocaleString() + ". The QR code expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the HL7 FHIR Validator: 0 errors, " + warnings.length + " warning(s).", "ok");
+  } catch (e) {
+    say("QR code not made: " + (e.name === "AbortError" ? "the validator timed out" : e.message), "bad");
+  } finally {
+    $("make").disabled = !current;
+  }
+});
+
+$("save").addEventListener("click", () => {
+  if (!lastQr || !current) return;
+  const a = document.createElement("a");
+  a.href = lastQr.createDataURL(8, 32);
+  a.download = "patient-qr-" + current.case + ".gif";
+  a.click();
+});
+</script>
+<footer style="text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280;">Fictional test data · FHIR 4.0.1 · IPS 2.0.1 · US Core 6.1.0 · SMART Health Links</footer>
+</body>
+</html>
