@@ -59,7 +59,7 @@ Synthetic data only: never send real patient data to the public validator.</p>
 
 const CLIENT_ID = "my_web_app";
 const REDIRECT_URI = new URL("admin-load.html", window.location.href).href.split("?")[0];
-const ID_SYS = "https://olivia-h26.github.io/field-to-fhir/identifiers/case";
+const ID_SYS = "https://olivia-h26.github.io/field-to-fewer/identifiers/case";
 const TYPES = ["Organization", "Location", "Practitioner", "PractitionerRole", "Patient", "Encounter", "Condition", "Observation", "Procedure", "ServiceRequest", "AllergyIntolerance", "MedicationRequest", "MedicationAdministration", "DocumentReference", "Provenance"];
 const SCOPES = ["openid", "fhirUser"].concat(TYPES.map(t => "user/" + t + ".crus")).join(" ");
 
