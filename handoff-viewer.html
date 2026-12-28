@@ -95,11 +95,10 @@ function parseLink() {
 function tagBox(value) {
   if (!value || !window.qrcode) return value ? `<div class="muted">Triage tag <b>${esc(value)}</b></div>` : "";
   const q = qrcode(0, "M"); q.addData(value); q.make();
-  return `<div class="tagqr">${q.createSvgTag({ cellSize: 4, margin: 8, scalable: true })}<div class="muted">Triage tag <b>${esc(value)}</b><br>The QR holds only the triage tag number, to match the tag on the patient.</div></div>`;
+  return `<div class="tagqr">${q.createSvgTag({ cellSize: 4, margin: 8, scalable: true })}<div class="muted">Triage tag <b>${esc(value)}</b><br>Scan to store the tag number on the hospital visit.</div></div>`;
 }
 function askPasscode(payload, note) {
   $("pass").innerHTML = `<div class="form"><label for="pc"><b>This EMS handoff is a SMART Health Link. Enter the passcode from the EMS provider giving the handoff.</b></label>
-    ${payload.label ? `<div class="muted">This link is labeled <b>${esc(payload.label)}</b>.</div>` : ""}
     <input id="pc" type="password" autocomplete="off" inputmode="numeric" maxlength="40"><button id="pcgo" type="button">Open</button></div>`;
   say(note || "", !!note);
   const go = () => { const v = $("pc").value; if (v) openLink(payload, v); };

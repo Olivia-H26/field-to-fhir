@@ -137,7 +137,7 @@ try {
   .doors .door.on { box-shadow: 0 6px 22px rgba(0,0,0,.16); }
   .doors .door:hover { box-shadow: 0 6px 22px rgba(0,0,0,.12); }
   body.starting header, body.starting .wrap, body.starting footer { visibility: hidden; }
-  body #doorhint { display: none; }
+  body.door-none footer, body #doorhint { display: none; }
   body.door-field .doors, body.door-fhir .doors { display: none; }
   body.door-none .doors { margin-top: max(4rem, calc((100vh - 250px - var(--cw) * .2379) / 2)); }
   .doorback { margin: 1rem 0 .6rem; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: .4rem .8rem; font: 600 .9rem system-ui, sans-serif; color: #0f3d63; cursor: pointer; }
@@ -199,7 +199,7 @@ try {
   }
   footer { text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280; }
   footer a { color: #1d4ed8; }
-
+  body:not(.show-std) .std, body:not(.show-std) .codeinfo, body:not(.show-std) #scopes { display: none; }
   @media (max-width: 700px) {
     header { padding: .6rem .9rem; gap: .4rem; }
     .brand img { width: 40px; height: 40px; border-radius: 9px; }
@@ -561,7 +561,7 @@ async function loadList() {
     const b = document.createElement("button");
     b.type = "button";
     b.innerHTML = loopAvatar(isAlias(x.p) ? "?" : initials(x.p)) + "<span>" + esc(nameOf(x.p)) + (isAlias(x.p) ? '<span class="alias">alias</span>' : "") + "</span>";
-    b.addEventListener("click", async () => { scanMessage(""); await openRow(row); if (door === "fhir" && hview === "sum" && currentCase && currentCase.p.id === row.p.id) renderSummary(); });
+    b.addEventListener("click", async () => { scanMessage(""); await openRow(row); if (door === "fhir" && hview === "sum") renderSummary(); });
     $("list").appendChild(b);
     const row = { ...x, button: b };
     return row;
@@ -778,19 +778,15 @@ async function renderSummary() {
   if (!c) { out.innerHTML = '<div class="panel"><p class="muted">Could not load this transport.</p></div>'; return; }
   out.innerHTML = '<div class="panel"><p class="muted">Reading this transport\'s records…</p></div>';
   try {
-    const [ob, pv] = await Promise.all([
-      client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } }),
-      client.request({ url: "Encounter?_id=" + encodeURIComponent(c.emsEnc.id) + "&_revinclude=Provenance:target", headers: { "Cache-Control": "no-cache" } })
-    ]);
+    const ob = await client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } });
     if (currentCase !== started) return;
     const observations = (ob.entry || []).map(e => e.resource).filter(r => live(r) && r.resourceType === "Observation");
-    const provenance = (pv.entry || []).map(e => e.resource).filter(r => r && r.resourceType === "Provenance" && (r.target || []).some(t => refIs(t, "Encounter", c.emsEnc.id)));
     const lead = c.members.find(m => (m.part.type || []).some(t => codeIn(t, PART_SYS).code === "PPRF"));
     const bundle = buildHandoff({
       patient: c.madeTag && !tagValue(c.p, TRIAGE_SYS) ? { ...c.p, identifier: [...(c.p.identifier || []), { system: TRIAGE_SYS, value: c.madeTag }] } : c.p, encounter: c.emsEnc, agency: c.agency,
       practitioners: c.members.map(m => m.prac).filter(Boolean), lead: lead && lead.prac,
       impression: c.emsDx, allergies: c.emsAlg, homeMeds: c.emsMed, given: c.emsGiven, givenOrders: c.emsGivenOrders || [], procedures: c.emsPx, observations,
-      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null, provenance
+      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null
     });
     const comp = bundle.entry[0].resource;
     const secs = comp.section || [];
@@ -1002,13 +998,9 @@ function orgHtml(o, fallback) {
 }
 
 async function showCase(p, tag) {
-  const mine = { p, tag };
-  currentCase = mine;
-  const rowOf = patientRows.find(r => r.p.id === p.id);
-  patientRows.forEach(r => r.button.classList.toggle("active", r.p.id === p.id));
-  document.querySelectorAll("#hospitals button").forEach(b => b.classList.toggle("current", !!rowOf && !!rowOf.hospId && b.dataset.hosp === rowOf.hospId));
+  currentCase = { p, tag };
+  document.querySelectorAll("#hospitals button").forEach(b => b.classList.remove("current"));
   $("detail").innerHTML = '<div class="panel"><p class="muted">Loading ' + esc(nameOf(p)) + '…</p></div>';
-  if ($("hsumout")) $("hsumout").innerHTML = '<div class="panel"><p class="muted">Loading ' + esc(nameOf(p)) + '…</p></div>';
   try {
     const [emsEnc, hospEnc, obsB] = await Promise.all([
       byTag("Encounter", tag + "-EMS"), byTag("Encounter", tag + "-HOSP"),
@@ -1077,10 +1069,9 @@ async function showCase(p, tag) {
     const responses = emsObs.filter(o => (o.code.coding || []).some(c => c.code === RESPONSE_CODE));
     const responseFor = m => responses.find(o => (o.focus || []).some(f => refIs(f, "MedicationRequest", m.id)));
 
-    if (currentCase !== mine) return;
-    mine.ctx = { p, emsEnc, emsDx, emsAlg, emsMed, emsGiven, emsGivenOrders, emsPx, emsSx, emsDocs, dest, members, agency };
+    currentCase.ctx = { p, emsEnc, emsDx, emsAlg, emsMed, emsGiven, emsGivenOrders, emsPx, emsSx, emsDocs, dest, members, agency };
     const madeTag = !tagId && madeTags[p.id] ? madeTags[p.id] : "";
-    if (madeTag) mine.ctx.madeTag = madeTag;
+    if (madeTag) currentCase.ctx.madeTag = madeTag;
     const linked = hospEnc && emsDx && (hospEnc.reasonReference || []).some(r => refIs(r, "Condition", emsDx.id));
     const ver = c => codeIn(c && c.verificationStatus, "http://terminology.hl7.org/CodeSystem/condition-ver-status").code || "";
     const verCls = c => ver(c) === "confirmed" ? "conf" : "prov";
@@ -1188,7 +1179,6 @@ async function showCase(p, tag) {
       document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
     }
   } catch (e) {
-    if (currentCase !== mine) return;
     $("detail").innerHTML = '<div class="panel"><p class="muted">Could not load this case: ' + esc(e.message) + '</p></div>';
   }
 }
@@ -1253,7 +1243,7 @@ async function openPatientQr(text) {
   if (!isAgencyEmt) { ptMessage("Patient QR codes open only for EMS providers of this agency.", true); return; }
   let payload;
   try { payload = parseShl(text); } catch (e) { ptMessage("Could not read this QR code: " + e.message + ".", true); return; }
-  if (/handoff-viewer\.html/.test(String(text || "")) || /^EMS handoff\b/.test(String(payload.label || ""))) { ptMessage("This is an EMS handoff link for the receiving hospital. It was not opened here.", true); return; }
+  if (/handoff-viewer\.html/.test(String(text || "")) || payload.label === "EMS handoff") { ptMessage("This is an EMS handoff link for the receiving hospital. It was not opened here.", true); return; }
   if (payload.exp && payload.exp * 1000 < Date.now()) { ptMessage("This QR code expired " + when(payload.exp * 1000) + ". Ask the patient to make a new one.", true); return; }
   if ((payload.flag || "").includes("P")) { askPasscode(payload); return; }
   fetchShl(payload, null);
@@ -1455,8 +1445,7 @@ function buildHandoff(input) {
     crew: input.practitioners || [], problems: input.impression ? [input.impression] : [],
     allergies: input.allergies || [], meds: (input.homeMeds || []).concat(input.given || []), orders: input.givenOrders || [],
     procedures: input.procedures || [], observations: input.observations || [],
-    symptoms: input.symptoms || [], documents: input.documents || [], destination: input.destination ? [input.destination] : [],
-    provenance: input.provenance || []
+    symptoms: input.symptoms || [], documents: input.documents || [], destination: input.destination ? [input.destination] : []
   };
   const all = Object.values(groups).flat().filter(Boolean);
   const map = {};
@@ -1528,7 +1517,7 @@ function buildHandoff(input) {
   const dispatchLines = (input.encounter.priority && input.encounter.priority.text ? ["Dispatch priority (patient acuity): " + input.encounter.priority.text] : []).concat(dispatchObs.map(o => ccTxt(o.code) + ": " + recordedTime(o.valueDateTime)));
   const dispatch = dispatchLines.length ? Object.assign({ title: "EMS Dispatch", code: { coding: [{ system: LOINC_SYS, code: "67660-1", display: "EMS dispatch Narrative NEMSIS" }] }, text: sectionText(dispatchLines) }, dispatchObs.length ? { entry: dispatchObs.map(ref) } : {}) : {};
   const docLine = d => ccTxt(d.type) + ": " + (((d.content || [])[0] || {}).attachment || {}).title + (d.date ? " (" + recordedTime(d.date) + ")" : "") + " - status: " + d.status;
-  const resultItems = byTime(results.concat(unusedDeviceObs)).concat(groups.documents);
+  const resultItems = results.concat(groups.documents);
   const resultLine = x => x.resourceType === "DocumentReference" ? docLine(x) : focusLine(x);
   const sxLine = c => ccTxt(c.code) + statusText([c.clinicalStatus ? "clinicalStatus: " + ccTxt(c.clinicalStatus) : "", c.verificationStatus ? "verificationStatus: " + ccTxt(c.verificationStatus) : ""]) + (c.recordedDate ? " (" + recordedTime(c.recordedDate) + ")" : "");
   const sections = [
@@ -1799,7 +1788,7 @@ function buildHandoff(input) {
   if (input.agency) comp.custodian = ref(input.agency);
 
   const entries = [{ fullUrl: "urn:uuid:" + newUuid(), resource: comp }]
-    .concat(all.map(r => { const c = relink(cleanCopy(r), map); if (c.resourceType === "Patient") c.text = { status: "generated", div: `<div xmlns="${XHTML}"><ul>${patientLines(c).map(l => "<li>" + hEsc(l) + "</li>").join("")}</ul></div>` }; return { fullUrl: fullUrlOf.get(r), resource: c }; }))
+    .concat(all.filter(r => !unusedDeviceObs.includes(r)).map(r => { const c = relink(cleanCopy(r), map); if (c.resourceType === "Patient") c.text = { status: "generated", div: `<div xmlns="${XHTML}"><ul>${patientLines(c).map(l => "<li>" + hEsc(l) + "</li>").join("")}</ul></div>` }; return { fullUrl: fullUrlOf.get(r), resource: c }; }))
     .concat(devices);
   return {
     resourceType: "Bundle",
@@ -1828,19 +1817,15 @@ async function shareHandoff() {
   try {
     say("Reading this transport's records…");
     $("hoqr").innerHTML = '<div class="making">Making the QR code. It appears here once the handoff passes the HL7 FHIR Validator.</div>';
-    const [ob, pv] = await Promise.all([
-      client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } }),
-      client.request({ url: "Encounter?_id=" + encodeURIComponent(c.emsEnc.id) + "&_revinclude=Provenance:target", headers: { "Cache-Control": "no-cache" } })
-    ]);
+    const ob = await client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } });
     if (!here()) return;
     const observations = (ob.entry || []).map(e => e.resource).filter(r => live(r) && r.resourceType === "Observation");
-    const provenance = (pv.entry || []).map(e => e.resource).filter(r => r && r.resourceType === "Provenance" && (r.target || []).some(t => refIs(t, "Encounter", c.emsEnc.id)));
     const lead = c.members.find(m => (m.part.type || []).some(t => codeIn(t, PART_SYS).code === "PPRF"));
     const bundle = buildHandoff({
       patient: c.madeTag && !tagValue(c.p, TRIAGE_SYS) ? { ...c.p, identifier: [...(c.p.identifier || []), { system: TRIAGE_SYS, value: c.madeTag }] } : c.p, encounter: c.emsEnc, agency: c.agency,
       practitioners: c.members.map(m => m.prac).filter(Boolean), lead: lead && lead.prac,
       impression: c.emsDx, allergies: c.emsAlg, homeMeds: c.emsMed, given: c.emsGiven, givenOrders: c.emsGivenOrders || [], procedures: c.emsPx, observations,
-      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null, provenance
+      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null
     });
     say("Making the QR code, step 1 of 2: checking the handoff with the official HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute…");
     const ctrl = new AbortController();
@@ -1882,8 +1867,7 @@ async function shareHandoff() {
     if (url.length > 128) throw new Error("the link address is longer than 128 characters");
     const up = await fetch(url + "/file", { method: "POST", headers: { "content-type": "application/fhir+json;fhirVersion=4.0.1", authorization: "Bearer " + shl.managementToken }, body: jwe });
     if (!up.ok) throw new Error("the SMART Health Links server answered HTTP " + up.status + " to the upload");
-    const tagNo = tagValue(c.p, TRIAGE_SYS) || c.madeTag || "";
-    const payload = { url, key: b64url(key), exp, flag: "P", label: tagNo ? "EMS handoff, triage tag " + tagNo : "EMS handoff" };
+    const payload = { url, key: b64url(key), exp, flag: "P", label: "EMS handoff" };
     const link = SHL_VIEWER + "shlink:/" + b64url(new TextEncoder().encode(JSON.stringify(payload)));
     if (!here()) return;
     const q = qrcode(0, "M"); q.addData(link); q.make();
