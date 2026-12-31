@@ -9,11 +9,20 @@
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #e2e8f0; }
-  .device { width: min(400px, 94vw); height: min(820px, 94vh); margin: 2vh auto; background: #111827; border-radius: 54px; padding: 14px; box-shadow: 0 18px 40px rgba(15, 61, 99, .3); position: relative; }
-  .device::before { content: ""; position: absolute; top: 26px; left: 50%; transform: translateX(-50%); width: 110px; height: 28px; background: #111827; border-radius: 16px; z-index: 2; }
-  .device::after { content: ""; position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); width: 130px; height: 5px; background: #111827; border-radius: 3px; z-index: 2; }
-  .phone { height: 100%; overflow-y: auto; background: #fff; border-radius: 42px; padding: 3.4rem 1.25rem 2.5rem; scrollbar-width: none; }
-  .phone::-webkit-scrollbar { display: none; }
+  .stage { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: .6rem; }
+  .device { flex: 0 1 860px; min-height: 0; width: min(430px, 100%); background: #111827; border-radius: 48px; padding: 12px; box-shadow: 0 18px 40px rgba(15, 61, 99, .3); }
+  .phone { height: 100%; display: flex; flex-direction: column; background: #fff; border-radius: 37px; overflow: hidden; }
+  .notch { flex: none; width: 100px; height: 22px; margin: 9px auto 7px; background: #111827; border-radius: 12px; }
+  .screen { flex: 1; min-height: 0; overflow-y: auto; padding: .3rem 1.25rem 1.2rem; }
+  .screen[hidden] { display: none; }
+  #codescreen { text-align: center; }
+  @media (max-width: 520px) {
+    .stage { height: auto; min-height: 100vh; padding: 0; justify-content: flex-start; }
+    .device { flex: 1 0 auto; width: 100%; background: #fff; border-radius: 0; padding: 0; box-shadow: none; }
+    .phone { border-radius: 0; }
+    .notch { display: none; }
+    .screen { padding: 1rem 1.1rem 1.5rem; }
+  }
   h1 { font-size: 1.15rem; margin: 0 0 .2rem; color: #0f3d63; }
   .muted { color: #6b7280; font-size: .82rem; }
   .demo { background: #fef3c7; color: #92400e; border-radius: 8px; padding: .45rem .65rem; font-size: .78rem; margin: .6rem 0 1rem; }
@@ -25,16 +34,25 @@
   .summary { border: 1px solid #e5e7eb; border-radius: 10px; padding: .6rem .8rem; margin-top: 1rem; font-size: .85rem; }
   .summary h2 { font-size: .9rem; margin: .5rem 0 .2rem; }
   .summary ul { margin: 0; padding-left: 1.1rem; }
-  #qr { text-align: center; margin-top: 1rem; }
-  #qr svg { width: 100%; max-width: 320px; height: auto; }
-  #status { margin-top: .8rem; font-size: .85rem; }
+  #qr svg { display: block; margin: 0 auto; width: min(100%, 330px, 46vh); height: auto; }
+  #status { margin: .4rem 0; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+  #qrinfo { font-size: .82rem; line-height: 1.4; color: #4b5563; margin: 0 0 .6rem; }
+  .spinner { width: 44px; height: 44px; margin: 5rem auto 1rem; border: 5px solid #dbeafe; border-top-color: #1d4ed8; border-radius: 50%; animation: spin 1s linear infinite; }
+  .spinner[hidden] { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #make { position: sticky; bottom: 0; box-shadow: 0 0 0 .7rem #fff; }
+  #make:disabled { opacity: 1; background: #a5b4fc; border-color: #a5b4fc; }
+  #codescreen > button { margin-top: .5rem; padding: .6rem; }
   .bad { color: #b91c1c; }
   .ok { color: #15803d; }
 </style>
 </head>
 <body>
+<div class="stage">
 <div class="device">
 <div class="phone">
+<div class="notch"></div>
+<div id="formscreen" class="screen">
   <h1>My Health Summary</h1>
   <p class="muted">Share your International Patient Summary with an EMS provider as a SMART Health Link QR code.</p>
   <div class="demo">Demo stand-in for a patient's own health app. Synthetic patients only. In real use, the patient's own health app would make this QR code.</div>
@@ -46,15 +64,24 @@
     <label for="pc">Choose a passcode for your QR code</label>
     <input id="pc" type="password" inputmode="numeric" autocomplete="off" minlength="4" maxlength="12">
     <p class="muted">You tell the EMS provider this passcode in person. After 5 wrong tries, the QR code stops working.</p>
+    <p id="pcmsg" class="bad" role="alert" hidden></p>
   </div>
 
   <div id="summary" class="summary" hidden></div>
 
   <button id="make" type="button" disabled>Show my QR code</button>
+</div>
+<div id="codescreen" class="screen" hidden>
+  <div id="spinner" class="spinner" hidden></div>
   <div id="status" role="status"></div>
   <div id="qr"></div>
-  <button id="save" type="button" class="secondary" hidden>Save QR image</button>
+  <p id="qrinfo"></p>
+  <button id="save" type="button" hidden>Save QR image</button>
+  <button id="back" type="button" class="secondary" hidden>Back to my summary</button>
 </div>
+</div>
+</div>
+<footer style="flex: none; text-align: center; font-size: .78rem; color: #6b7280;">Fictional test data · FHIR 4.0.1 · IPS 2.0.1 · US Core 6.1.0 · SMART Health Links</footer>
 </div>
 
 <script>
@@ -69,6 +96,11 @@ const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").
 let summaries = [];
 let current = null;
 let lastQr = null;
+
+function showScreen(code) {
+  $("formscreen").hidden = code;
+  $("codescreen").hidden = !code;
+}
 
 function say(text, cls) { $("status").className = cls || "muted"; $("status").textContent = text; }
 
@@ -112,7 +144,7 @@ fetch("patient-qr-summaries.json", { cache: "no-store" }).then(r => r.json()).th
 
 $("who").addEventListener("change", () => {
   current = $("who").value === "" ? null : summaries[Number($("who").value)];
-  $("qr").innerHTML = ""; $("save").hidden = true; lastQr = null; say("");
+  $("qr").innerHTML = ""; $("qrinfo").textContent = ""; $("save").hidden = true; $("pcmsg").hidden = true; lastQr = null; say("");
   $("pcwrap").hidden = !(current && current.passcodeRequired);
   $("pc").value = "";
   $("make").disabled = !current;
@@ -122,8 +154,10 @@ $("who").addEventListener("change", () => {
 async function makeQr(useInstalled) {
   if (!current) return;
   const passcode = current.passcodeRequired ? $("pc").value.trim() : null;
-  if (current.passcodeRequired && (!passcode || passcode.length < 4)) { say("Choose a passcode of at least 4 characters.", "bad"); return; }
-  $("make").disabled = true; $("qr").innerHTML = ""; $("save").hidden = true;
+  if (current.passcodeRequired && (!passcode || passcode.length < 4)) { $("pcmsg").textContent = "Choose a passcode of at least 4 characters."; $("pcmsg").hidden = false; $("pc").focus(); return; }
+  $("make").disabled = true; $("qr").innerHTML = ""; $("qrinfo").textContent = ""; $("save").hidden = true; $("back").hidden = true; $("pcmsg").hidden = true;
+  $("spinner").hidden = false;
+  showScreen(true);
   try {
     const now = new Date();
     const iso = now.toISOString();
@@ -170,18 +204,24 @@ async function makeQr(useInstalled) {
     $("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
     lastQr = q;
     $("save").hidden = false;
-    say("Show this QR code to the EMS provider." + (passcode ? " They will ask for your passcode." : "") +
-      " Summary dated " + new Date(current.summaryDate).toLocaleString() + ". The QR code expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the " + by + ": 0 errors, " + warnings.length + " warning(s).", "ok");
+    say("Show this QR code to the EMS provider." + (passcode ? " They will ask for your passcode." : ""), "ok");
+    $("qrinfo").textContent = "It opens in Field to FHIR only for the EMS providers on this patient's transport (case " + current.case + "). Summary dated " +
+      new Date(current.summaryDate).toLocaleString() + ". The QR code expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the " + by + ": 0 errors, " + warnings.length + " warning(s).";
   } catch (e) {
     if (e instanceof ValidatorDown) {
       say("");
       showValidatorDown($("qr"), e, ["The QR code was not made,", " because Field to FHIR never shares records that haven't been checked."], makeQr);
     } else say("QR code not made: " + e.message, "bad");
   } finally {
+    $("spinner").hidden = true;
+    $("back").hidden = false;
     $("make").disabled = !current;
   }
 }
 $("make").addEventListener("click", () => makeQr(false));
+
+$("pc").addEventListener("input", () => { $("pcmsg").hidden = true; });
+$("back").addEventListener("click", () => showScreen(false));
 
 $("save").addEventListener("click", () => {
   if (!lastQr || !current) return;
@@ -191,6 +231,5 @@ $("save").addEventListener("click", () => {
   a.click();
 });
 </script>
-<footer style="text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280;">Fictional test data · FHIR 4.0.1 · IPS 2.0.1 · US Core 6.1.0 · SMART Health Links</footer>
 </body>
 </html>
