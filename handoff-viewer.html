@@ -16,6 +16,7 @@
   .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; margin-top: 1rem; }
   .handoff { border-top: 4px solid #0f766e; }
   h2 { font-size: 1.3rem; margin: 0 0 .2rem; }
+  .bracelet + h2 { margin-top: 1rem; }
   h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: #0f766e; margin: 1.1rem 0 .4rem; }
   h4 { font-size: .95rem; color: #1e3a8a; margin: .9rem 0 .3rem; }
   .muted { color: #6b7280; font-size: .85rem; }
@@ -31,6 +32,31 @@
   #status.bad { color: #b91c1c; }
   .tagqr { display: flex; gap: .8rem; align-items: center; margin: .6rem 0; }
   .tagqr svg { width: 110px; height: 110px; display: block; }
+  .tr-red { background: #c81e1e; color: #fff; }
+  .tr-yellow { background: #facc15; color: #111827; }
+  .tr-green { background: #15803d; color: #fff; }
+  .tr-black { background: #111; color: #fff; }
+  .tr-none { background: #f3f4f6; color: #4b5563; }
+  .bracelet { display: flex; border: 2px solid #111827; border-radius: 14px; overflow: hidden; background: #fff; color: #111827; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bracelet .bcat { flex: none; width: 122px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .6rem .4rem; font-weight: 800; line-height: 1.15; }
+  .bracelet .bcat b { font-size: 1.35rem; }
+  .bracelet .bcat span { font-size: 1.05rem; margin-top: .3rem; }
+  .bracelet .bqr { flex: none; align-self: center; padding: 4px; background: #fff; }
+  .bracelet .bqr svg { width: 136px; height: 136px; display: block; }
+  .bracelet .bid { flex: 1; min-width: 0; align-self: center; padding: .6rem .7rem .6rem .25rem; }
+  .bracelet .bk { font-size: .75rem; font-weight: 600; color: #4b5563; }
+  .bracelet .bnum { font-size: 1.75rem; font-weight: 800; letter-spacing: .04em; line-height: 1.1; margin-bottom: .4rem; white-space: nowrap; }
+  .bracelet .bname { font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+  .bracelet .bend { flex: none; width: 26px; }
+  @media screen and (max-width: 520px) {
+    .bracelet { flex-wrap: wrap; }
+    .bracelet .bcat { width: 100%; flex-direction: row; gap: .6rem; }
+    .bracelet .bcat span { margin: 0; }
+    .bracelet .bqr svg { width: 118px; height: 118px; }
+    .bracelet .bnum { font-size: 1.45rem; }
+    .bracelet .bname { font-size: 1rem; }
+    .bracelet .bend { width: 100%; height: 10px; }
+  }
   .narr { border-left: 3px solid #e5e7eb; padding-left: .6rem; margin: .2rem 0 .4rem; }
   footer { text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280; }
   .docimg { display: block; width: 100%; max-width: 900px; margin: .5rem 0; border: 1px solid #d1d5db; border-radius: 6px; }
@@ -61,7 +87,7 @@ const when = d => d ? new Date(d).toLocaleString("en-US", { month: "short", day:
 const born = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Birth date unknown";
 const ccText = cc => (cc && (cc.text || ((cc.coding || [])[0] || {}).display || ((cc.coding || [])[0] || {}).code)) || "";
 const codeOf = cc => (((cc && cc.coding) || []).find(c => c.system === LOINC) || {}).code;
-const nameOf = p => { const n = (p && p.name || [])[0] || {}; return [(n.given || []).join(" "), n.family, (n.suffix || []).join(" ")].filter(Boolean).join(" "); };
+const nameOf = p => { const n = (p && p.name || [])[0] || {}; if (n.use === "temp" && n.text) return n.text; return [(n.given || []).join(" "), n.family, (n.suffix || []).join(" ")].filter(Boolean).join(" "); };
 const SEX = { "248152002": "Female", "248153007": "Male" };
 const extOf = (r, name) => ((r && r.extension) || []).find(e => String(e.url).endsWith("/" + name));
 const ombText = e => { if (!e) return ""; const t = (e.extension || []).find(x => x.url === "text"); return t && t.valueString ? t.valueString : (e.extension || []).filter(x => x.valueCoding).map(x => x.valueCoding.display || x.valueCoding.code).join(", "); };
@@ -97,8 +123,26 @@ function tagBox(value) {
   const q = qrcode(0, "M"); q.addData(value); q.make();
   return `<div class="tagqr">${q.createSvgTag({ cellSize: 4, margin: 8, scalable: true })}<div class="muted">Triage tag <b>${esc(value)}</b><br>Scan to store the tag number on the hospital visit.</div></div>`;
 }
+const TRIAGE = { red: ["RED", "Immediate"], yellow: ["YELLOW", "Delayed"], green: ["GREEN", "Minor"], black: ["BLACK", "Deceased / Expectant"], none: ["COLOR", "Not recorded"] };
+const ACUITY = { "LA17696-8": "red", "LA17695-0": "yellow", "LA17694-3": "green", "LA17697-6": "black", "LA32921-1": "black" };
+function triageOf(observations) {
+  for (const code of ["77941-3", "67493-7"]) {
+    const o = observations.find(x => codeOf(x.code) === code);
+    const color = o && ACUITY[codeOf(o.valueCodeableConcept)];
+    if (color) return color;
+  }
+  return "none";
+}
+function bracelet(pt, tag, observations) {
+  const n = pt.name[0], color = triageOf(observations);
+  let qr = "";
+  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(new URL("launch.html?tag=" + encodeURIComponent(tag), location.href).href); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); }
+  return `<div class="bracelet"><div class="bcat tr-${color}"><b>${TRIAGE[color][0]}</b><span>${TRIAGE[color][1]}</span></div><div class="bqr">${qr}</div>
+    <div class="bid"><div class="bk">Triage tag number</div><div class="bnum">${esc(tag)}</div><div class="bk">Temporary name</div><div class="bname">${esc(n.family)},<br>${esc((n.given || []).join(" "))}</div></div><div class="bend tr-${color}"></div></div>`;
+}
 function askPasscode(payload, note) {
   $("pass").innerHTML = `<div class="form"><label for="pc"><b>This EMS handoff is a SMART Health Link. Enter the passcode from the EMS provider giving the handoff.</b></label>
+    ${payload.label ? `<div class="muted">This link is labeled <b>${esc(payload.label)}</b>.</div>` : ""}
     <input id="pc" type="password" autocomplete="off" inputmode="numeric" maxlength="40"><button id="pcgo" type="button">Open</button></div>`;
   say(note || "", !!note);
   const go = () => { const v = $("pc").value; if (v) openLink(payload, v); };
@@ -264,9 +308,11 @@ function show(bundle, payload) {
   const compText = compParas.length ? `<p>${esc(compParas[0])}</p>` : narrativeHtml(comp.text);
   const contentText = compParas.slice(1).map(x => `<p>${esc(x)}</p>`).join("");
   const tag = (pt.identifier || []).find(i => i.value && /\/triage-tag$/.test(String(i.system || "")));
-  const tagQr = tagBox(tag ? tag.value : "");
+  const worn = tag && ptName.use === "temp" ? bracelet(pt, tag.value, [...byUrl.values()].filter(r => r.resourceType === "Observation")) : "";
+  const tagQr = worn ? "" : tagBox(tag ? tag.value : "");
   const ptText = narrativeHtml(pt.text);
   $("out").innerHTML = `
+    ${worn}
     <h2>${esc(nameOf(pt) || "Unknown patient")}${ptName.use === "temp" ? ' <span class="label t">temporary alias name</span>' : ""}</h2>
     <div class="labels">${labels}</div>
     ${payload.exp ? `<p class="muted">The link expires ${esc(when(payload.exp * 1000))}</p>` : ""}

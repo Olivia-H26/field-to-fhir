@@ -58,7 +58,7 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 1. Sign in as Abby Kowalski or Aaron Hale, select **Field**, then **Scan QR Code or Triage Tag**.
 2. Type MI-0107 and select **Look up**, or scan the case 11 tag QR code.
 
-**Success Looks Like:** The case 11 patient opens. Any other EMS provider sees "Triage tag MI-0107 is not on any of your transports." **Create Triage Tag** makes a new printable tag number with its QR code.
+**Success Looks Like:** The case 11 patient opens. Any other EMS provider sees "Triage tag MI-0107 is not on any of your transports." **Create Triage Tag** makes a new tag number, QR code and temporary name, and prints them on a bracelet in the triage color the EMS provider chooses.
 
 **Step 5: The Patient's SMART Health Link**
 
@@ -86,6 +86,7 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 - Compare vital signs on scene, before handover and on hospital arrival, with the EMS medications, procedures and the patient's response
 - See the 12-lead ECG that EMS recorded and carry it into the handoff
 - Open an unidentified patient's transport by triage tag
+- Create a color-coded triage tag bracelet with a temporary name for an unidentified patient
 - Scan a patient's SMART Health Link and review the summary with the patient
 - Share the transport with the receiving nurse as a SMART Health Link
 
@@ -96,7 +97,7 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 - Its own six synthetic EMS to hospital cases on US Core 6.1.0, checked by the HL7 FHIR Validator before loading
 - A 12-lead ECG image stored as a US Core 6.1.0 DocumentReference, linked from the rhythm reading and carried in the handoff
 - A diagnosis comparison using the SNOMED CT hierarchy
-- Triage tag lookup, patient SMART Health Link reading, and a handoff SMART Health Link to the receiving hospital
+- Triage tag lookup, triage tag bracelets, patient SMART Health Link reading, and a handoff SMART Health Link to the receiving hospital
 
 **The Six Cases:** Each crew is two EMS providers of the same licensure level, so each level has at least one transport.
 
@@ -115,23 +116,23 @@ Field to FHIR is a SMART standalone provider launch app that shows EMS providers
 
 | What the Dashboard Does | Request | Scope Used | Code |
 | --- | --- | --- | --- |
-| Finds who signed in | The `fhirUser` Practitioner | `openid fhirUser`, `user/Practitioner.rs` | [index.html line 465](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L465) |
-| Shows role and agency | `PractitionerRole`, `Organization` | `user/PractitionerRole.rs`, `user/Organization.rs` | [index.html line 454](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L454), [index.html line 467](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L467) |
-| Lists only this provider's transports | `Encounter?participant=Practitioner/…` | `user/Encounter.rs` | [index.html line 532](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L532) |
-| Reads only those patients | `Patient` read | `user/Patient.rs` | [index.html line 545](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L545) |
-| Field impression and symptoms EMS documented | `Condition?patient=…&category=…&encounter=…` | `user/Condition.rs` | [index.html line 1019](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1019) |
-| Hospital discharge diagnosis | `Condition` read, from the hospital `Encounter` diagnosis | `user/Condition.rs` | [index.html line 1020](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1020) |
-| Vital signs and exam findings | `Observation?patient=…&code=…` | `user/Observation.rs` | [index.html line 1015](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1015) |
-| Opens a transport from a triage tag | `Encounter?identifier=…&participant=…` | `user/Encounter.rs` | [index.html lines 614 to 615](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L614-L615) |
-| Allergies and home medications | `AllergyIntolerance?patient=…`, `MedicationRequest?patient=…&intent=order,plan` | `user/AllergyIntolerance.rs`, `user/MedicationRequest.rs` | [index.html lines 1057 to 1058](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1057-L1058) |
-| Medications EMS gave | `MedicationAdministration?patient=…` | `user/MedicationAdministration.rs` | [index.html line 1060](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1060) |
-| Procedures EMS performed | `Procedure?patient=…` | `user/Procedure.rs` | [index.html line 1059](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1059) |
-| Documents attached to the transport | `DocumentReference?patient=…` | `user/DocumentReference.rs` | [index.html line 1061](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1061) |
-| The destination hospital location | `Location` read | `user/Location.rs` | [index.html line 1076](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1076) |
-| Builds the handoff | `Observation?encounter=Encounter/…` | `user/Observation.rs` | [index.html line 1832](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1832) |
-| Sends the EMS ePCR Provenance with the handoff | `Encounter?_id=…&_revinclude=Provenance:target` | `user/Encounter.rs`, `user/Provenance.rs` | [index.html line 1833](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1833) |
+| Finds who signed in | The `fhirUser` Practitioner | `openid fhirUser`, `user/Practitioner.rs` | [index.html line 498](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L498) |
+| Shows role and agency | `PractitionerRole`, `Organization` | `user/PractitionerRole.rs`, `user/Organization.rs` | [index.html line 487](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L487), [index.html line 500](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L500) |
+| Lists only this provider's transports | `Encounter?participant=Practitioner/…` | `user/Encounter.rs` | [index.html line 565](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L565) |
+| Reads only those patients | `Patient` read | `user/Patient.rs` | [index.html line 578](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L578) |
+| Field impression and symptoms EMS documented | `Condition?patient=…&category=…&encounter=…` | `user/Condition.rs` | [index.html line 1099](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1099) |
+| Hospital discharge diagnosis | `Condition` read, from the hospital `Encounter` diagnosis | `user/Condition.rs` | [index.html line 1100](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1100) |
+| Vital signs and exam findings | `Observation?patient=…&code=…` | `user/Observation.rs` | [index.html line 1095](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1095) |
+| Opens a transport from a triage tag | `Encounter?identifier=…&participant=…` | `user/Encounter.rs` | [index.html lines 647 to 648](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L647-L648) |
+| Allergies and home medications | `AllergyIntolerance?patient=…`, `MedicationRequest?patient=…&intent=order,plan` | `user/AllergyIntolerance.rs`, `user/MedicationRequest.rs` | [index.html lines 1137 to 1138](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1137-L1138) |
+| Medications EMS gave | `MedicationAdministration?patient=…` | `user/MedicationAdministration.rs` | [index.html line 1140](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1140) |
+| Procedures EMS performed | `Procedure?patient=…` | `user/Procedure.rs` | [index.html line 1139](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1139) |
+| Documents attached to the transport | `DocumentReference?patient=…` | `user/DocumentReference.rs` | [index.html line 1141](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1141) |
+| The destination hospital location | `Location` read | `user/Location.rs` | [index.html line 1156](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1156) |
+| Builds the handoff | `Observation?encounter=Encounter/…` | `user/Observation.rs` | [index.html line 1910](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1910) |
+| Sends the EMS ePCR Provenance with the handoff | `Encounter?_id=…&_revinclude=Provenance:target` | `user/Encounter.rs`, `user/Provenance.rs` | [index.html line 1911](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1911) |
 
-**Searches:** The dashboard uses the searches the US Core 6.1.0 server CapabilityStatement declares for `Encounter` by identifier, `Encounter` by `_id` with `_revinclude=Provenance:target`, `Observation` by patient and code, `Condition` by patient, category and encounter, `MedicationRequest` by patient and intent, `PractitionerRole` by practitioner, and `AllergyIntolerance`, `Procedure` and `DocumentReference` by patient. Four requests use search parameters that FHIR 4.0.1 defines and US Core 6.1.0 does not declare: `Encounter` by participant, `Observation` by encounter, `Organization` by identifier and `MedicationAdministration` by patient.
+**Searches:** The dashboard uses the searches the US Core 6.1.0 server CapabilityStatement declares for `Encounter` by identifier, `Encounter` by `_id` with `_revinclude=Provenance:target`, `Patient` by identifier and name, `Observation` by patient and code, `Condition` by patient, category and encounter, `MedicationRequest` by patient and intent, `PractitionerRole` by practitioner, and `AllergyIntolerance`, `Procedure` and `DocumentReference` by patient. Four requests use search parameters that FHIR 4.0.1 defines and US Core 6.1.0 does not declare: `Encounter` by participant, `Observation` by encounter, `Organization` by identifier and `MedicationAdministration` by patient.
 
 **How the Resources Relate:** `Encounter` (the EMS transport and the hospital visit) points to the `Patient`, the EMS providers (`Practitioner`) and the `Organization`. `Condition`, `Observation`, `AllergyIntolerance`, `MedicationRequest`, `MedicationAdministration` and `Procedure` point to the `Patient` and the `Encounter`. `PractitionerRole` links each EMS provider to the agency and their licensure level. `DocumentReference` holds the 12-lead ECG image and points to the `Patient` and the EMS `Encounter`, and the rhythm `Observation` points to it (`derivedFrom`). `Provenance` points to the records EMS documented on the transport (`target`), with the lead EMS provider as author on behalf of ClearSync EMS Organization and the agency as transmitter.
 
@@ -216,10 +217,10 @@ user/DocumentReference.crus user/Provenance.crus
 | Letter | SMART App Launch 2.2.0 | FHIR 4.0.1 Request | Used in This App |
 | --- | --- | --- | --- |
 | `c` | Type level create | `POST [base]/[type]` | Data loader creates records, [admin-load.html line 303](https://github.com/Olivia-H26/field-to-fhir/blob/main/admin-load.html#L303) |
-| `r` | Instance level read, vread and history | `GET [base]/[type]/[id]` | Both doors read records, such as the hospital diagnosis, [index.html line 1020](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1020) |
+| `r` | Instance level read, vread and history | `GET [base]/[type]/[id]` | Both doors read records, such as the hospital diagnosis, [index.html line 1100](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L1100) |
 | `u` | Instance level update and patch | `PUT [base]/[type]/[id]`, `PATCH [base]/[type]/[id]` | Data loader updates records with `PUT`, [admin-load.html line 319](https://github.com/Olivia-H26/field-to-fhir/blob/main/admin-load.html#L319) |
 | `d` | Instance level delete | `DELETE [base]/[type]/[id]` | Not requested by either door |
-| `s` | Type level search | `GET [base]/[type]?…`, or `POST [base]/[type]/_search` | Both doors search, such as the provider's transports, [index.html line 532](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L532) |
+| `s` | Type level search | `GET [base]/[type]?…`, or `POST [base]/[type]/_search` | Both doors search, such as the provider's transports, [index.html line 565](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L565) |
 
 **Redirect URI:** The sandbox sends the browser back only to the exact redirect URI the app sent, so the authorization code reaches only this app.
 
@@ -229,8 +230,8 @@ user/DocumentReference.crus user/Provenance.crus
 2. **Request:** `FHIR.oauth2.authorize()` sends the browser to the authorization endpoint with `response_type=code`, `client_id`, `scope`, `redirect_uri`, `state`, `aud` and the S256 `code_challenge`, [launch.html lines 106 to 112](https://github.com/Olivia-H26/field-to-fhir/blob/main/launch.html#L106-L112).
 3. The sandbox shows its sign-in page. The app never sees a password.
 4. **Request:** The sandbox redirects the browser to `index.html` with the authorization `code` and the `state`.
-5. **Request:** `FHIR.oauth2.ready()` sends `POST` to the token endpoint with `grant_type=authorization_code`, the code, `redirect_uri`, `code_verifier` and `client_id`, [index.html line 462](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L462). The response holds the access token, `token_type` Bearer and the granted `scope`.
-6. **Request:** Every FHIR request carries `Authorization: Bearer` with the access token, starting with `GET [base]/Practitioner/[id]` for the `fhirUser`, [index.html line 465](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L465). The sandbox answers only what the granted scopes allow.
+5. **Request:** `FHIR.oauth2.ready()` sends `POST` to the token endpoint with `grant_type=authorization_code`, the code, `redirect_uri`, `code_verifier` and `client_id`, [index.html line 495](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L495). The response holds the access token, `token_type` Bearer and the granted `scope`.
+6. **Request:** Every FHIR request carries `Authorization: Bearer` with the access token, starting with `GET [base]/Practitioner/[id]` for the `fhirUser`, [index.html line 498](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L498). The sandbox answers only what the granted scopes allow.
 
 **Code References**
 
@@ -242,9 +243,9 @@ user/DocumentReference.crus user/Provenance.crus
 | Scopes | [launch.html lines 63 to 80](https://github.com/Olivia-H26/field-to-fhir/blob/main/launch.html#L63-L80) |
 | Redirect URI | [launch.html line 62](https://github.com/Olivia-H26/field-to-fhir/blob/main/launch.html#L62) |
 | Starting authorization, `FHIR.oauth2.authorize()` | [launch.html lines 106 to 112](https://github.com/Olivia-H26/field-to-fhir/blob/main/launch.html#L106-L112) |
-| Completing authorization, `FHIR.oauth2.ready()` | [index.html line 462](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L462) |
-| Granted scopes read from the token response | [index.html line 478](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L478) |
-| Sign out erases the session | [index.html lines 372 to 375](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L372-L375) |
+| Completing authorization, `FHIR.oauth2.ready()` | [index.html line 495](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L495) |
+| Granted scopes read from the token response | [index.html line 511](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L511) |
+| Sign out erases the session | [index.html lines 405 to 408](https://github.com/Olivia-H26/field-to-fhir/blob/main/index.html#L405-L408) |
 | Data loader authorize and ready | [admin-load.html line 96](https://github.com/Olivia-H26/field-to-fhir/blob/main/admin-load.html#L96), [admin-load.html line 123](https://github.com/Olivia-H26/field-to-fhir/blob/main/admin-load.html#L123) |
 
 There is no patient launch context, because an EMS provider is not tied to one patient. The app finds the provider's own transports instead.
@@ -268,6 +269,8 @@ There is no patient launch context, because an EMS provider is not tied to one p
 - When a transport has no allergy or home medication record, the dashboard says this does not mean the patient has no known allergies or takes no medications. No known allergy and No known medications are shown only when the patient said so.
 - When EMS gave no medication or performed no procedure on a transport, the dashboard says so for that transport.
 - For the unidentified patient, anything that could not be known is marked unknown, never guessed.
+- The unidentified patient in case 11 is shown as `UNIDENTIFIED, Copper Heron`, a temporary name (`Patient.name.use` = `temp`). The last name shows that the patient is unidentified, and the first and middle names are random words. The format is based on the AHIMA 2026 Patient Naming Framework, with the unique number kept separately as the triage tag number. After identification, the temporary record links to the patient's identified record (`Patient.link`).
+- For case 11, the triage tag bracelet is at the top of the handoff the receiving nurse opens and of the EMS provider's Handoff Summary. The patient's identified name is shown only in the Outcome Loop, because it was not known at handoff.
 - In the handoff, the three sections IPS 2.0.1 requires (Problems, Allergies and Intolerances, and Medication Summary) are never left out. A required section with no records carries an empty reason (`emptyReason: unavailable`), its narrative says "No information available," and the handoff viewer shows the empty reason.
 - A handoff patient with no birth date carries the FHIR data absent reason extension (`unknown`) on the birth date, as IPS 2.0.1 directs for a required element with no data.
 
@@ -277,6 +280,7 @@ There is no patient launch context, because an EMS provider is not tied to one p
 - When the two diagnoses cannot be compared, the banner says why: a diagnosis was not found, has no SNOMED CT code, the hospital diagnosis is not confirmed yet, or the EMS impression was marked refuted.
 - If the terminology server cannot be reached, the dashboard says the codes could not be checked instead of guessing.
 - A scanned patient summary is labeled as patient provided and to be confirmed with the patient. An expired link, a wrong passcode, or a file that is not an IPS document is shown as an error, never as an empty summary. A summary that does not match exactly one of the provider's transports is not opened, and neither is an EMS handoff link.
+- A triage tag bracelet cannot be printed until the EMS provider chooses a color: Red (Immediate), Yellow (Delayed), Green (Minor) or Black (Deceased / Expectant). The color is also printed as a word. On the handoff, the color comes from the final patient acuity EMS recorded.
 - A new triage tag says it is not saved to any record, and a tag that is not on any of the provider's transports says so.
 - Diagnoses the hospital labeled restricted are never requested, and the dashboard does not show whether any exist.
 - If the HL7 FHIR Validator reports an error or cannot be reached, no handoff or patient link is made, and the app says why.

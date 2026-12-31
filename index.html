@@ -10,7 +10,7 @@ try {
 } catch (e) {  }
 </script>
 <title>Field to FHIR | Provider Dashboard</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'0 0 120 120'%3E%3Crect x%3D'1.5' y%3D'1.5' width%3D'117' height%3D'117' rx%3D'26' fill%3D'%23fff' stroke%3D'%2393c5fd' stroke-width%3D'3'/%3E%3Cpath d%3D'M12 64h16l7-16 10 32 8-22 6 6h7' fill%3D'none' stroke%3D'%23ea580c' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Cpath d%3D'M73 64c16 0 28-9 28-22s-12-20-25-20-23 9-23 19' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round'/%3E%3Cpath d%3D'M46 36l7 7 7-7' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Ctext x%3D'60' y%3D'104' text-anchor%3D'middle' fill%3D'%231e3a8a' font-family%3D'system-ui,sans-serif' font-size%3D'14' font-weight%3D'600'%3EField to FHIR%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'0 0 120 120'%3E%3Crect x%3D'1.5' y%3D'1.5' width%3D'117' height%3D'117' rx%3D'26' fill%3D'%23fff' stroke%3D'%2393c5fd' stroke-width%3D'3'/%3E%3Cpath d%3D'M12 64h16l7-16 10 32 8-22 6 6h7' fill%3D'none' stroke%3D'%23ea580c' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Cpath d%3D'M73 64c16 0 28-9 28-23s-11-23-25-23-23 8-23 18v8' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round'/%3E%3Cpath d%3D'M44.5 36l8.5 8.5 8.5-8.5' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Ctext x%3D'60' y%3D'104' text-anchor%3D'middle' fill%3D'%231e3a8a' font-family%3D'system-ui,sans-serif' font-size%3D'14' font-weight%3D'600'%3EField to FHIR%3C/text%3E%3C/svg%3E" type="image/svg+xml">
 <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
@@ -187,19 +187,51 @@ try {
   body.door-field .fhir-only, body.door-field:not(.fv-link) :is(#hospitals, #list, #filter, main > .panel:first-child > h3) { display: none; }
   body.door-fhir .scanbar, body.door-fhir #scanmsg, body.door-fhir #qrpass { display: none; }
   .tagnew { font-size: 1.6rem; font-weight: 700; letter-spacing: .08em; color: #0f3d63; }
-  .blanktag .tagnew { font-size: 2.4rem; }
+  .tagstep { font-weight: 700; margin: 0 0 .6rem; }
+  .triagepick { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-bottom: 1.1rem; }
+  .triagepick button { border: 0; border-radius: 10px; padding: .7rem .4rem; font: 800 1.05rem system-ui, sans-serif; cursor: pointer; }
+  .triagepick button span { display: block; font-size: .9rem; font-weight: 700; margin-top: .15rem; }
+  .triagepick button:focus-visible, .triagepick button[aria-pressed="true"] { outline: 4px solid #1d4ed8; outline-offset: 3px; }
+  .tr-red { background: #c81e1e; color: #fff; }
+  .tr-yellow { background: #facc15; color: #111827; }
+  .tr-green { background: #15803d; color: #fff; }
+  .tr-black { background: #111; color: #fff; }
+  .tr-none { background: #f3f4f6; color: #4b5563; }
+  .bracelet { display: flex; border: 2px solid #111827; border-radius: 14px; overflow: hidden; background: #fff; color: #111827; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bracelet .bcat { flex: none; width: 122px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .6rem .4rem; font-weight: 800; line-height: 1.15; }
+  .bracelet .bcat b { font-size: 1.35rem; }
+  .bracelet .bcat span { font-size: 1.05rem; margin-top: .3rem; }
+  .bracelet .bqr { flex: none; align-self: center; padding: 4px; background: #fff; }
+  .bracelet .bqr svg { width: 136px; height: 136px; display: block; }
+  .bracelet .bid { flex: 1; min-width: 0; align-self: center; padding: .6rem .7rem .6rem .25rem; }
+  .bracelet .bk { font-size: .75rem; font-weight: 600; color: #4b5563; }
+  .bracelet .bnum { font-size: 1.75rem; font-weight: 800; letter-spacing: .04em; line-height: 1.1; margin-bottom: .4rem; white-space: nowrap; }
+  .bracelet .bname { font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+  .bracelet .bend { flex: none; width: 26px; }
+  .hsum .bracelet { margin-bottom: 1rem; }
   .tagactions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }
   .tagactions button { background: #fff7ed; color: #c2410c; border: 0; border-radius: 10px; padding: .6rem 1rem; font: 700 1rem system-ui, sans-serif; cursor: pointer; }
   .tagactions button:hover { background: #ffedd5; }
+  .tagactions button:disabled { opacity: .45; cursor: not-allowed; }
   @media print {
     body.fv-tag * { visibility: hidden; }
     body.fv-tag .blanktag, body.fv-tag .blanktag * { visibility: visible; }
     body.fv-tag .blanktag { position: absolute; left: 0; top: 0; border: 0; box-shadow: none; }
-    body.fv-tag .blanktag .noprint { display: none; }
+    body.fv-tag .blanktag .noprint, body.fv-tag .blanktag.unset { display: none; }
+    body.fv-tag .blanktag { width: 7.2in; max-width: 100%; padding: 0; margin: 0 !important; }
   }
   footer { text-align: center; padding: 1rem; font-size: .78rem; color: #6b7280; }
   footer a { color: #1d4ed8; }
    body:not(.show-std) .std, body:not(.show-std) .codeinfo, body:not(.show-std) #scopes { display: none; }
+  @media screen and (max-width: 520px) {
+    .bracelet { flex-wrap: wrap; }
+    .bracelet .bcat { width: 100%; flex-direction: row; gap: .6rem; }
+    .bracelet .bcat span { margin: 0; }
+    .bracelet .bqr svg { width: 118px; height: 118px; }
+    .bracelet .bnum { font-size: 1.45rem; }
+    .bracelet .bname { font-size: 1rem; }
+    .bracelet .bend { width: 100%; height: 10px; }
+  }
   @media (max-width: 700px) {
     header { padding: .6rem .9rem; gap: .4rem; }
     .brand img { width: 40px; height: 40px; border-radius: 9px; }
@@ -236,6 +268,7 @@ try {
     .list button { flex: none; width: auto; margin: 0; white-space: nowrap; }
     main > .panel:first-child h3 { margin: 0 0 .4rem; }
     .tagbox { flex-direction: column; align-items: flex-start; }
+    .triagepick { grid-template-columns: 1fr 1fr; }
     .doors .door .cue { border-width: 1.5px; padding: .25em .7em; font-size: .8rem; }
   }
 </style>
@@ -243,7 +276,7 @@ try {
 <body class="starting">
 <header>
   <div class="brand">
-    <img src="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'0 0 120 120'%3E%3Crect x%3D'1.5' y%3D'1.5' width%3D'117' height%3D'117' rx%3D'26' fill%3D'%23fff' stroke%3D'%2393c5fd' stroke-width%3D'3'/%3E%3Cpath d%3D'M12 64h16l7-16 10 32 8-22 6 6h7' fill%3D'none' stroke%3D'%23ea580c' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Cpath d%3D'M73 64c16 0 28-9 28-22s-12-20-25-20-23 9-23 19' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round'/%3E%3Cpath d%3D'M46 36l7 7 7-7' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Ctext x%3D'60' y%3D'104' text-anchor%3D'middle' fill%3D'%231e3a8a' font-family%3D'system-ui,sans-serif' font-size%3D'14' font-weight%3D'600'%3EField to FHIR%3C/text%3E%3C/svg%3E" alt="Field to FHIR badge">
+    <img src="data:image/svg+xml,%3Csvg xmlns%3D'http://www.w3.org/2000/svg' viewBox%3D'0 0 120 120'%3E%3Crect x%3D'1.5' y%3D'1.5' width%3D'117' height%3D'117' rx%3D'26' fill%3D'%23fff' stroke%3D'%2393c5fd' stroke-width%3D'3'/%3E%3Cpath d%3D'M12 64h16l7-16 10 32 8-22 6 6h7' fill%3D'none' stroke%3D'%23ea580c' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Cpath d%3D'M73 64c16 0 28-9 28-23s-11-23-25-23-23 8-23 18v8' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round'/%3E%3Cpath d%3D'M44.5 36l8.5 8.5 8.5-8.5' fill%3D'none' stroke%3D'%232563eb' stroke-width%3D'6' stroke-linecap%3D'round' stroke-linejoin%3D'round'/%3E%3Ctext x%3D'60' y%3D'104' text-anchor%3D'middle' fill%3D'%231e3a8a' font-family%3D'system-ui,sans-serif' font-size%3D'14' font-weight%3D'600'%3EField to FHIR%3C/text%3E%3C/svg%3E" alt="Field to FHIR badge">
     <div>
       <h1>Field to FHIR</h1>
       <div class="tag">Field Impression &rarr; Hospital Discharge Disposition</div>
@@ -375,7 +408,7 @@ $("signout").addEventListener("click", () => {
 });
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const nameOf = p => { const n = (p && p.name || [])[0] || {}; return [(n.given || []).join(" "), n.family, (n.suffix || []).join(" ")].filter(Boolean).join(" "); };
+const nameOf = p => { const n = (p && p.name || [])[0] || {}; if (n.use === "temp" && n.text) return n.text; return [(n.given || []).join(" "), n.family, (n.suffix || []).join(" ")].filter(Boolean).join(" "); };
 const isAlias = p => ((p && p.name || [])[0] || {}).use === "temp";
 const tagValue = (r, system) => (((r && r.identifier) || []).find(i => i.system === system) || {}).value || null;
 const initials = p => { const n = (p && p.name || [])[0] || {}; return ((n.given || [""])[0][0] || "") + ((n.family || "")[0] || ""); };
@@ -778,20 +811,24 @@ async function renderSummary() {
   if (!c) { out.innerHTML = '<div class="panel"><p class="muted">Could not load this transport.</p></div>'; return; }
   out.innerHTML = '<div class="panel"><p class="muted">Reading this transport\'s records…</p></div>';
   try {
-    const ob = await client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } });
+    const [ob, pv] = await Promise.all([
+      client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } }),
+      client.request({ url: "Encounter?_id=" + encodeURIComponent(c.emsEnc.id) + "&_revinclude=Provenance:target", headers: { "Cache-Control": "no-cache" } })
+    ]);
     if (currentCase !== started) return;
     const observations = (ob.entry || []).map(e => e.resource).filter(r => live(r) && r.resourceType === "Observation");
+    const provenance = (pv.entry || []).map(e => e.resource).filter(r => r && r.resourceType === "Provenance" && (r.target || []).some(t => refIs(t, "Encounter", c.emsEnc.id)));
     const lead = c.members.find(m => (m.part.type || []).some(t => codeIn(t, PART_SYS).code === "PPRF"));
     const bundle = buildHandoff({
       patient: c.madeTag && !tagValue(c.p, TRIAGE_SYS) ? { ...c.p, identifier: [...(c.p.identifier || []), { system: TRIAGE_SYS, value: c.madeTag }] } : c.p, encounter: c.emsEnc, agency: c.agency,
       practitioners: c.members.map(m => m.prac).filter(Boolean), lead: lead && lead.prac,
       impression: c.emsDx, allergies: c.emsAlg, homeMeds: c.emsMed, given: c.emsGiven, givenOrders: c.emsGivenOrders || [], procedures: c.emsPx, observations,
-      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null
+      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null, provenance
     });
     const comp = bundle.entry[0].resource;
     const secs = comp.section || [];
     const bpt = (bundle.entry.find(e => e.resource.resourceType === "Patient") || {}).resource || c.p;
-    out.innerHTML = `<div class="panel hsum"><h2>${esc(nameOf(c.p))}</h2><div class="muted">Case ${esc(started.tag)}</div>` +
+    out.innerHTML = `<div class="panel hsum">${patientBracelet(c.p, observations)}<h2>${esc(nameOf(c.p))}</h2><div class="muted">Case ${esc(started.tag)}</div>` +
       `<h3>Document Subject</h3><div>${bpt.text && bpt.text.div ? bpt.text.div : ""}</div>` +
       `<h3>Document Details</h3><div>${compParts(comp)[0]}</div>` +
       `<h3>Document Content</h3><div>${compParts(comp)[1]}</div>` +
@@ -821,9 +858,50 @@ async function tagInUse(v) {
   }
   return false;
 }
+const TRIAGE = [["red", "RED", "Immediate"], ["yellow", "YELLOW", "Delayed"], ["green", "GREEN", "Minor"], ["black", "BLACK", "Deceased / Expectant"]];
+const NAME_FIRST = ["Maple", "Cedar", "Willow", "Birch", "Aspen", "Walnut", "Juniper", "Spruce", "River", "Canyon", "Meadow", "Harbor", "Prairie", "Summit", "Valley", "Island", "Marble", "Granite", "Pebble", "Quartz", "Cobalt", "Nickel", "Velvet", "Cotton", "Linen", "Denim", "Paper", "Lantern", "Compass", "Anchor", "Thunder", "Breeze", "Winter", "Autumn", "Comet", "Lunar", "Clover", "Fern", "Ginger", "Saddle"];
+const NAME_MIDDLE = ["Otter", "Falcon", "Badger", "Sparrow", "Robin", "Finch", "Wren", "Osprey", "Pelican", "Puffin", "Heron", "Crane", "Swan", "Raven", "Beaver", "Rabbit", "Fox", "Lynx", "Elk", "Moose", "Bison", "Pony", "Turtle", "Salmon", "Trout", "Dolphin", "Seal", "Panda", "Koala", "Llama", "Alpaca", "Gazelle", "Panther", "Tiger", "Cricket", "Beetle", "Gecko", "Marten", "Quail", "Kestrel"];
+const usedNames = new Set(["Copper Heron"]);
+const pick = list => list[crypto.getRandomValues(new Uint32Array(1))[0] % list.length];
+async function nameInUse(first, middle) {
+  const b = await client.request({ url: "Patient?name=" + encodeURIComponent(first) + "&_count=50", headers: { "Cache-Control": "no-cache" } });
+  return (b.entry || []).some(e => ((e.resource || {}).name || []).some(n => (n.given || []).join(" ") === first + " " + middle));
+}
+async function newTempName() {
+  for (let i = 0; i < 20; i++) {
+    const first = pick(NAME_FIRST), middle = pick(NAME_MIDDLE), given = first + " " + middle;
+    if (usedNames.has(given)) continue;
+    let checked = true;
+    try { if (await nameInUse(first, middle)) continue; } catch (e) { checked = false; }
+    usedNames.add(given);
+    return { given, checked };
+  }
+  return null;
+}
+function braceletHtml(cat, qr, tag, given) {
+  const c = cat || ["none", "COLOR", "Not chosen yet"];
+  return `<div class="bracelet"><div class="bcat tr-${c[0]}"><b>${esc(c[1])}</b><span>${esc(c[2])}</span></div><div class="bqr">${qr}</div>
+    <div class="bid"><div class="bk">Triage tag number</div><div class="bnum">${esc(tag)}</div><div class="bk">Temporary name</div><div class="bname">UNIDENTIFIED,<br>${esc(given)}</div></div><div class="bend tr-${c[0]}"></div></div>`;
+}
+const ACUITY = { "LA17696-8": "red", "LA17695-0": "yellow", "LA17694-3": "green", "LA17697-6": "black", "LA32921-1": "black" };
+function triageOf(observations) {
+  for (const code of ["77941-3", "67493-7"]) {
+    const o = observations.find(x => codeIn(x.code, LOINC_SYS).code === code);
+    const color = o && ACUITY[codeIn(o.valueCodeableConcept, LOINC_SYS).code];
+    if (color) return TRIAGE.find(t => t[0] === color);
+  }
+  return ["none", "COLOR", "Not recorded"];
+}
+function patientBracelet(p, observations) {
+  const tag = tagValue(p, TRIAGE_SYS);
+  if (!tag || !isAlias(p)) return "";
+  let qr = "";
+  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(scanLink(tag)); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); }
+  return braceletHtml(triageOf(observations), qr, tag, (p.name[0].given || []).join(" "));
+}
 async function newBlankTag() {
   const out = $("fieldout");
-  out.innerHTML = '<div class="panel" style="margin-top:1rem"><p class="muted">Making a new tag number…</p></div>';
+  out.innerHTML = '<div class="panel" style="margin-top:1rem"><p class="muted">Making a new tag number and temporary name…</p></div>';
   const used = new Set([...Object.values(madeTags), "MI-0107"]);
   let v = "", checked = true;
   for (let i = 0; i < 10 && !v; i++) {
@@ -831,14 +909,24 @@ async function newBlankTag() {
     if (used.has(t)) continue;
     try { if (!(await tagInUse(t))) v = t; } catch (e) { v = t; checked = false; }
   }
+  const temp = v ? await newTempName() : null;
   if (fview !== "tag") return;
-  if (!v) { out.innerHTML = '<div class="panel" style="margin-top:1rem"><p class="bad">Could not make a new tag number. Try again.</p></div>'; return; }
+  if (!v || !temp) { out.innerHTML = '<div class="panel" style="margin-top:1rem"><p class="bad">Could not make a new triage tag. Try again.</p></div>'; return; }
   let qr = "";
-  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(scanLink(v)); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true }); }
-  out.innerHTML = `<div class="panel blanktag" style="margin-top:1rem"><div class="tagbox" style="margin-top:0"><div class="qr">${qr}</div><div><div class="tagnew">${esc(v)}</div>
-    <p class="noprint">Print this tag and place it on the patient.</p>
-    <p class="muted noprint"><b>Not saved to any record.</b> The ePCR documents the tag.${checked ? " No transport or patient on the server uses this number." : " The server could not be checked for this number."}</p>
-    <div class="tagactions noprint"><button type="button" id="tagprint">Print Tag</button><button type="button" id="tagagain">New Tag</button></div></div></div></div>`;
+  if (window.qrcode) { const q = qrcode(0, "M"); q.addData(scanLink(v)); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); }
+  out.innerHTML = `<div class="panel blanktag unset" id="blanktag" style="margin-top:1rem">
+    <p class="tagstep noprint">1. Choose the triage color</p>
+    <div class="triagepick noprint" role="group" aria-label="Triage color">${TRIAGE.map((t, i) => `<button type="button" class="tr-${t[0]}" data-triage="${i}" aria-pressed="false">${t[1]}<span>${t[2]}</span></button>`).join("")}</div>
+    <p class="tagstep noprint">2. Print the bracelet and place it on the patient</p>
+    <div id="braceletbox">${braceletHtml(null, qr, v, temp.given)}</div>
+    <div class="tagactions noprint"><button type="button" id="tagprint" disabled>Print Bracelet</button><button type="button" id="tagagain">New Tag</button></div>
+    <p class="muted noprint"><b>Not saved to any record.</b> The ePCR documents the tag, name and color.${checked && temp.checked ? " No transport or patient on the server uses this number or name." : " The server could not be checked for this number and name."}</p></div>`;
+  out.querySelectorAll("[data-triage]").forEach(b => b.addEventListener("click", () => {
+    out.querySelectorAll("[data-triage]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("braceletbox").innerHTML = braceletHtml(TRIAGE[Number(b.dataset.triage)], qr, v, temp.given);
+    $("blanktag").classList.remove("unset");
+    $("tagprint").disabled = false;
+  }));
   $("tagprint").addEventListener("click", () => window.print());
   $("tagagain").addEventListener("click", newBlankTag);
 }
@@ -1445,7 +1533,8 @@ function buildHandoff(input) {
     crew: input.practitioners || [], problems: input.impression ? [input.impression] : [],
     allergies: input.allergies || [], meds: (input.homeMeds || []).concat(input.given || []), orders: input.givenOrders || [],
     procedures: input.procedures || [], observations: input.observations || [],
-    symptoms: input.symptoms || [], documents: input.documents || [], destination: input.destination ? [input.destination] : []
+    symptoms: input.symptoms || [], documents: input.documents || [], destination: input.destination ? [input.destination] : [],
+    provenance: input.provenance || []
   };
   const all = Object.values(groups).flat().filter(Boolean);
   const map = {};
@@ -1517,7 +1606,7 @@ function buildHandoff(input) {
   const dispatchLines = (input.encounter.priority && input.encounter.priority.text ? ["Dispatch priority (patient acuity): " + input.encounter.priority.text] : []).concat(dispatchObs.map(o => ccTxt(o.code) + ": " + recordedTime(o.valueDateTime)));
   const dispatch = dispatchLines.length ? Object.assign({ title: "EMS Dispatch", code: { coding: [{ system: LOINC_SYS, code: "67660-1", display: "EMS dispatch Narrative NEMSIS" }] }, text: sectionText(dispatchLines) }, dispatchObs.length ? { entry: dispatchObs.map(ref) } : {}) : {};
   const docLine = d => ccTxt(d.type) + ": " + (((d.content || [])[0] || {}).attachment || {}).title + (d.date ? " (" + recordedTime(d.date) + ")" : "") + " - status: " + d.status;
-  const resultItems = results.concat(groups.documents);
+  const resultItems = byTime(results.concat(unusedDeviceObs)).concat(groups.documents);
   const resultLine = x => x.resourceType === "DocumentReference" ? docLine(x) : focusLine(x);
   const sxLine = c => ccTxt(c.code) + statusText([c.clinicalStatus ? "clinicalStatus: " + ccTxt(c.clinicalStatus) : "", c.verificationStatus ? "verificationStatus: " + ccTxt(c.verificationStatus) : ""]) + (c.recordedDate ? " (" + recordedTime(c.recordedDate) + ")" : "");
   const sections = [
@@ -1788,7 +1877,7 @@ function buildHandoff(input) {
   if (input.agency) comp.custodian = ref(input.agency);
 
   const entries = [{ fullUrl: "urn:uuid:" + newUuid(), resource: comp }]
-    .concat(all.filter(r => !unusedDeviceObs.includes(r)).map(r => { const c = relink(cleanCopy(r), map); if (c.resourceType === "Patient") c.text = { status: "generated", div: `<div xmlns="${XHTML}"><ul>${patientLines(c).map(l => "<li>" + hEsc(l) + "</li>").join("")}</ul></div>` }; return { fullUrl: fullUrlOf.get(r), resource: c }; }))
+    .concat(all.map(r => { const c = relink(cleanCopy(r), map); if (c.resourceType === "Patient") c.text = { status: "generated", div: `<div xmlns="${XHTML}"><ul>${patientLines(c).map(l => "<li>" + hEsc(l) + "</li>").join("")}</ul></div>` }; return { fullUrl: fullUrlOf.get(r), resource: c }; }))
     .concat(devices);
   return {
     resourceType: "Bundle",
@@ -1817,15 +1906,19 @@ async function shareHandoff() {
   try {
     say("Reading this transport's records…");
     $("hoqr").innerHTML = '<div class="making">Making the QR code. It appears here once the handoff passes the HL7 FHIR Validator.</div>';
-    const ob = await client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } });
+    const [ob, pv] = await Promise.all([
+      client.request({ url: "Observation?encounter=" + encodeURIComponent("Encounter/" + c.emsEnc.id) + "&_count=200", headers: { "Cache-Control": "no-cache" } }),
+      client.request({ url: "Encounter?_id=" + encodeURIComponent(c.emsEnc.id) + "&_revinclude=Provenance:target", headers: { "Cache-Control": "no-cache" } })
+    ]);
     if (!here()) return;
     const observations = (ob.entry || []).map(e => e.resource).filter(r => live(r) && r.resourceType === "Observation");
+    const provenance = (pv.entry || []).map(e => e.resource).filter(r => r && r.resourceType === "Provenance" && (r.target || []).some(t => refIs(t, "Encounter", c.emsEnc.id)));
     const lead = c.members.find(m => (m.part.type || []).some(t => codeIn(t, PART_SYS).code === "PPRF"));
     const bundle = buildHandoff({
       patient: c.madeTag && !tagValue(c.p, TRIAGE_SYS) ? { ...c.p, identifier: [...(c.p.identifier || []), { system: TRIAGE_SYS, value: c.madeTag }] } : c.p, encounter: c.emsEnc, agency: c.agency,
       practitioners: c.members.map(m => m.prac).filter(Boolean), lead: lead && lead.prac,
       impression: c.emsDx, allergies: c.emsAlg, homeMeds: c.emsMed, given: c.emsGiven, givenOrders: c.emsGivenOrders || [], procedures: c.emsPx, observations,
-      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null
+      symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null, provenance
     });
     say("Making the QR code, step 1 of 2: checking the handoff with the official HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute…");
     const ctrl = new AbortController();
@@ -1867,7 +1960,8 @@ async function shareHandoff() {
     if (url.length > 128) throw new Error("the link address is longer than 128 characters");
     const up = await fetch(url + "/file", { method: "POST", headers: { "content-type": "application/fhir+json;fhirVersion=4.0.1", authorization: "Bearer " + shl.managementToken }, body: jwe });
     if (!up.ok) throw new Error("the SMART Health Links server answered HTTP " + up.status + " to the upload");
-    const payload = { url, key: b64url(key), exp, flag: "P", label: "EMS handoff" };
+    const tagNo = tagValue(c.p, TRIAGE_SYS) || c.madeTag || "";
+    const payload = { url, key: b64url(key), exp, flag: "P", label: tagNo ? "EMS handoff, triage tag " + tagNo : "EMS handoff" };
     const link = SHL_VIEWER + "shlink:/" + b64url(new TextEncoder().encode(JSON.stringify(payload)));
     if (!here()) return;
     const q = qrcode(0, "M"); q.addData(link); q.make();

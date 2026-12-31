@@ -221,15 +221,15 @@
       "emsTreatment": "Spinal motion restriction on a long backboard, high flow oxygen 15 L/min by non rebreather mask, cardiac monitoring (sinus tachycardia), airway monitored with gag reflex present so no airway adjunct, rapid transport to trauma center.",
       "emsDisposition": "Transported to trauma center under triage tag MI-0107.",
       "hospitalDx": "Traumatic subdural hemorrhage with loss of consciousness of 6 to 24 hours, closed",
-      "hospitalCourse": "CT showed left acute subdural hematoma; open craniotomy with evacuation of the subdural hematoma. Regained consciousness 14 hours after injury. Registered under alias Copper Heron by triage tag; identified by family on day 2 as Elena Marsh.",
+      "hospitalCourse": "CT showed left acute subdural hematoma; open craniotomy with evacuation of the subdural hematoma. Regained consciousness 14 hours after injury. Registered under alias UNIDENTIFIED, Copper Heron by triage tag; identified by family on day 2 as Elena Marsh.",
       "discharge": "Discharged to an inpatient rehabilitation facility.",
       "emsImpressionPromptedVisit": true,
       "visitReasonStatement": "EMS transported the patient to the receiving hospital for the field impression \"Head injury, unresponsive\". This EMS impression prompted the hospital evaluation, so the hospital Encounter.reasonReference points to the EMS Condition.",
       "unidentified": true,
       "triageTag": "MI-0107",
       "alias": {
-        "given": "Copper",
-        "family": "Heron"
+        "given": "Copper Heron",
+        "family": "UNIDENTIFIED"
       },
       "identifiedAs": {
         "given": "Elena",
