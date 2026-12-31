@@ -201,7 +201,7 @@ async function makeQr(useInstalled) {
     if (url.length > 128) throw new Error("the link address is longer than 128 characters");
     const up = await fetch(url + "/file", {
       method: "POST",
-      headers: { "content-type": "application/fhir+json;fhirVersion=4.0.1", authorization: "Bearer " + shl.managementToken },
+      headers: { "content-type": "application/fhir+json", authorization: "Bearer " + shl.managementToken },
       body: jwe
     });
     if (!up.ok) throw new Error("the SMART Health Links server answered HTTP " + up.status + " to the upload");
