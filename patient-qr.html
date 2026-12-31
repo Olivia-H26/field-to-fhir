@@ -34,7 +34,7 @@
   .summary { border: 1px solid #e5e7eb; border-radius: 10px; padding: .6rem .8rem; margin-top: 1rem; font-size: .85rem; }
   .summary h2 { font-size: .9rem; margin: .5rem 0 .2rem; }
   .summary ul { margin: 0; padding-left: 1.1rem; }
-  #qr svg { display: block; margin: 0 auto; width: min(100%, 330px, 46vh); height: auto; }
+  #qr svg { display: block; margin: 0 auto; width: min(100%, 330px, 42vh); height: auto; }
   #status { margin: .4rem 0; font-size: 1rem; font-weight: 600; line-height: 1.35; }
   #qrinfo { font-size: .82rem; line-height: 1.4; color: #4b5563; margin: 0 0 .6rem; }
   .spinner { width: 44px; height: 44px; margin: 5rem auto 1rem; border: 5px solid #dbeafe; border-top-color: #1d4ed8; border-radius: 50%; animation: spin 1s linear infinite; }
@@ -42,7 +42,12 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   #make { position: sticky; bottom: 0; box-shadow: 0 0 0 .7rem #fff; }
   #make:disabled { opacity: 1; background: #a5b4fc; border-color: #a5b4fc; }
-  #codescreen > button { margin-top: .5rem; padding: .6rem; }
+  #codescreen > button, .pair button { margin-top: .5rem; padding: .6rem; }
+  .pair { display: flex; gap: .5rem; }
+  #bigqr { border: 0; border-radius: 16px; padding: .5rem 1rem 1rem; background: #fff; max-width: none; max-height: none; text-align: center; }
+  #bigqr::backdrop { background: #fff; }
+  #bigcode svg { display: block; width: min(94vw, calc(100vh - 5.5rem)); height: auto; }
+  #bigqr button { width: auto; margin: 0; padding: .5rem 2rem; }
   .bad { color: #b91c1c; }
   .ok { color: #15803d; }
 </style>
@@ -76,19 +81,24 @@
   <div id="status" role="status"></div>
   <div id="qr"></div>
   <p id="qrinfo"></p>
-  <button id="save" type="button" hidden>Save QR image</button>
-  <button id="back" type="button" class="secondary" hidden>Back to my summary</button>
+  <button id="big" type="button" hidden>Make it bigger to scan</button>
+  <button id="open" type="button" class="secondary" hidden>Open my summary</button>
+  <div class="pair">
+    <button id="save" type="button" class="secondary" hidden>Save QR image</button>
+    <button id="back" type="button" class="secondary" hidden>Back</button>
+  </div>
 </div>
 </div>
 </div>
 <footer style="flex: none; text-align: center; font-size: .78rem; color: #6b7280;">Fictional test data · FHIR 4.0.1 · IPS 2.0.1 · US Core 6.1.0 · SMART Health Links</footer>
 </div>
+<dialog id="bigqr" aria-label="QR code, full size"><div id="bigcode"></div><button id="bigclose" type="button">Close</button></dialog>
 
 <script>
 "use strict";
 
 const SHL_HOST = "https://api.vaxx.link/api/shl";
-const SHL_VIEWER = "https://viewer.tcpdev.org/shlink.html#";
+const SHL_VIEWER = new URL("patient-viewer.html#", location.href).href;
 const QR_HOURS = 24;
 
 const $ = id => document.getElementById(id);
@@ -96,6 +106,7 @@ const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").
 let summaries = [];
 let current = null;
 let lastQr = null;
+let lastLink = "";
 
 function showScreen(code) {
   $("formscreen").hidden = code;
@@ -144,7 +155,7 @@ fetch("patient-qr-summaries.json", { cache: "no-store" }).then(r => r.json()).th
 
 $("who").addEventListener("change", () => {
   current = $("who").value === "" ? null : summaries[Number($("who").value)];
-  $("qr").innerHTML = ""; $("qrinfo").textContent = ""; $("save").hidden = true; $("pcmsg").hidden = true; lastQr = null; say("");
+  $("qr").innerHTML = ""; $("qrinfo").textContent = ""; $("save").hidden = $("open").hidden = $("big").hidden = true; $("pcmsg").hidden = true; lastQr = null; say("");
   $("pcwrap").hidden = !(current && current.passcodeRequired);
   $("pc").value = "";
   $("make").disabled = !current;
@@ -155,7 +166,7 @@ async function makeQr(useInstalled) {
   if (!current) return;
   const passcode = current.passcodeRequired ? $("pc").value.trim() : null;
   if (current.passcodeRequired && (!passcode || passcode.length < 4)) { $("pcmsg").textContent = "Choose a passcode of at least 4 characters."; $("pcmsg").hidden = false; $("pc").focus(); return; }
-  $("make").disabled = true; $("qr").innerHTML = ""; $("qrinfo").textContent = ""; $("save").hidden = true; $("back").hidden = true; $("pcmsg").hidden = true;
+  $("make").disabled = true; $("qr").innerHTML = ""; $("qrinfo").textContent = ""; $("save").hidden = $("open").hidden = $("big").hidden = true; $("back").hidden = true; $("pcmsg").hidden = true;
   $("spinner").hidden = false;
   showScreen(true);
   try {
@@ -197,15 +208,16 @@ async function makeQr(useInstalled) {
     });
     if (!up.ok) throw new Error("the SMART Health Links server answered HTTP " + up.status + " to the upload");
 
-    const payload = { url, key: b64url(key), exp, label: "International Patient Summary" };
+    const payload = { url, key: b64url(key), exp, label: "Patient summary" };
     if (passcode) payload.flag = "P";
     const link = SHL_VIEWER + "shlink:/" + b64url(new TextEncoder().encode(JSON.stringify(payload)));
     const q = qrcode(0, "M"); q.addData(link); q.make();
     $("qr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
     lastQr = q;
-    $("save").hidden = false;
+    lastLink = link;
+    $("save").hidden = $("open").hidden = $("big").hidden = false;
     say("Show this QR code to the EMS provider." + (passcode ? " They will ask for your passcode." : ""), "ok");
-    $("qrinfo").textContent = "It opens in Field to FHIR only for the EMS providers on this patient's transport (case " + current.case + "). Summary dated " +
+    $("qrinfo").textContent = "Scan it with a phone camera to open the summary. No sign-in is needed. Summary dated " +
       new Date(current.summaryDate).toLocaleString() + ". The QR code expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the " + by + ": 0 errors, " + warnings.length + " warning(s).";
   } catch (e) {
     if (e instanceof ValidatorDown) {
@@ -222,6 +234,14 @@ $("make").addEventListener("click", () => makeQr(false));
 
 $("pc").addEventListener("input", () => { $("pcmsg").hidden = true; });
 $("back").addEventListener("click", () => showScreen(false));
+
+$("big").addEventListener("click", () => {
+  if (!lastQr) return;
+  $("bigcode").innerHTML = lastQr.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+  $("bigqr").showModal();
+});
+$("bigclose").addEventListener("click", () => $("bigqr").close());
+$("open").addEventListener("click", () => { if (lastLink) window.open(lastLink, "_blank", "noopener"); });
 
 $("save").addEventListener("click", () => {
   if (!lastQr || !current) return;
