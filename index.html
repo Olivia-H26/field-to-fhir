@@ -14,6 +14,7 @@ try {
 <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="./js/validator.js"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #fcfcfb; }
@@ -1254,7 +1255,7 @@ async function showCase(p, tag) {
         ${emsPx.length ? `<ul>${emsPx.map(pxItem).join("")}</ul>` : '<p class="muted">No procedure was recorded by EMS on this transport.</p>'}
       </div>
 `;
-    if ($("hobtn")) $("hobtn").addEventListener("click", shareHandoff);
+    if ($("hobtn")) $("hobtn").addEventListener("click", () => shareHandoff(false));
     if ($("hocopy")) $("hocopy").addEventListener("click", async () => {
       const v = $("holink").value;
       if (!v) return;
@@ -1892,11 +1893,10 @@ function buildHandoff(input) {
 
 const SHL_HOST = "https://api.vaxx.link/api/shl";
 const SHL_VIEWER = new URL("handoff-viewer.html#", location.href).href;
-const VALIDATOR = "https://validator.fhir.org/validate";
 const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 let handoffQr = null;
 
-async function shareHandoff() {
+async function shareHandoff(useInstalled) {
   const started = currentCase;
   const c = started && started.ctx;
   if (!c) return;
@@ -1920,24 +1920,9 @@ async function shareHandoff() {
       impression: c.emsDx, allergies: c.emsAlg, homeMeds: c.emsMed, given: c.emsGiven, givenOrders: c.emsGivenOrders || [], procedures: c.emsPx, observations,
       symptoms: c.emsSx || [], documents: c.emsDocs || [], destination: c.dest || null, provenance
     });
-    say("Making the QR code, step 1 of 2: checking the handoff with the official HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute…");
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 240000);
-    let vj;
-    try {
-      const vr = await fetch(VALIDATOR, {
-        method: "POST", signal: ctrl.signal,
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ cliContext: { sv: "4.0.1", igs: ["hl7.fhir.uv.ips#2.0.1", "hl7.fhir.us.core#6.1.0"] },
-          filesToValidate: [{ fileName: "ems-handoff.json", fileContent: JSON.stringify(bundle), fileType: "json" }] })
-      });
-      if (!vr.ok) throw new Error("the validator answered HTTP " + vr.status);
-      vj = await vr.json();
-    } finally { clearTimeout(timer); }
+    say("Making the QR code, step 1 of 2: checking the handoff with the " + (useInstalled ? "HL7 FHIR Validator installed on this computer" : "official HL7 FHIR Validator") + " (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute…");
+    const { errors, warnings, by } = await runValidator("ems-handoff.json", JSON.stringify(bundle), IPS_CHECK, useInstalled);
     if (!here()) return;
-    const issues = (vj.outcomes || []).flatMap(o => o.issues || []);
-    const errors = issues.filter(i => i.level === "ERROR" || i.level === "FATAL");
-    const warnings = issues.filter(i => i.level === "WARNING");
     if (errors.length) {
       $("hoqr").innerHTML = "";
       say("Handoff not shared: the HL7 FHIR Validator found " + errors.length + " error(s). " + errors.slice(0, 3).map(i => (i.location || "") + ": " + i.message).join(" | "), true);
@@ -1973,10 +1958,13 @@ async function shareHandoff() {
     $("holinkbox").hidden = false;
     $("hopass").innerHTML = 'Passcode: <span class="hopass">' + esc(passcode) + "</span>";
     const label = (bundle.meta.security || []).map(x => x.code).join(", ");
-    say("Handoff ready. Provide the passcode to the receiving nurse and confirm whether they have any further questions or need clarification. The link expires " + when(exp * 1000) + ". Labeled " + label + ". Checked by the HL7 FHIR Validator: 0 errors, " + warnings.length + " warning(s).");
+    say("Handoff ready. Provide the passcode to the receiving nurse and confirm whether they have any further questions or need clarification. The link expires " + when(exp * 1000) + ". Labeled " + label + ". Checked by the " + by + ": 0 errors, " + warnings.length + " warning(s).");
   } catch (e) {
     if (here()) $("hoqr").innerHTML = "";
-    say("Handoff not shared: " + (e.name === "AbortError" ? "the validator timed out" : e.message) + ".", true);
+    if (e instanceof ValidatorDown) {
+      say("");
+      if (here()) showValidatorDown($("hoqr"), e, ["The handoff was not shared,", " because Field to FHIR never shares records that haven't been checked."], shareHandoff);
+    } else say("Handoff not shared: " + e.message + ".", true);
   } finally {
     if (here() && $("hobtn")) $("hobtn").disabled = false;
   }

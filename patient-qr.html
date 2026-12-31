@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field to FHIR | Patient QR Code (Demo)</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="./js/validator.js"></script>
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #e2e8f0; }
@@ -61,7 +62,6 @@
 
 const SHL_HOST = "https://api.vaxx.link/api/shl";
 const SHL_VIEWER = "https://viewer.tcpdev.org/shlink.html#";
-const VALIDATOR = "https://validator.fhir.org/validate";
 const QR_HOURS = 24;
 
 const $ = id => document.getElementById(id);
@@ -119,7 +119,7 @@ $("who").addEventListener("change", () => {
   if (current) showSummary(current); else $("summary").hidden = true;
 });
 
-$("make").addEventListener("click", async () => {
+async function makeQr(useInstalled) {
   if (!current) return;
   const passcode = current.passcodeRequired ? $("pc").value.trim() : null;
   if (current.passcodeRequired && (!passcode || passcode.length < 4)) { say("Choose a passcode of at least 4 characters.", "bad"); return; }
@@ -133,23 +133,8 @@ $("make").addEventListener("click", async () => {
     b.identifier.value = current.case + "-IPS-" + iso.replace(/[^0-9]/g, "").slice(0, 14);
     b.entry[0].resource.date = current.summaryDate;
 
-    say("Checking your summary with the official HL7 FHIR Validator (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute...");
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 240000);
-    let vj;
-    try {
-      const vr = await fetch(VALIDATOR, {
-        method: "POST", signal: ctrl.signal,
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ cliContext: { sv: "4.0.1", igs: ["hl7.fhir.uv.ips#2.0.1", "hl7.fhir.us.core#6.1.0"] },
-          filesToValidate: [{ fileName: "patient-summary.json", fileContent: JSON.stringify(b), fileType: "json" }] })
-      });
-      if (!vr.ok) throw new Error("the validator answered HTTP " + vr.status);
-      vj = await vr.json();
-    } finally { clearTimeout(timer); }
-    const issues = (vj.outcomes || []).flatMap(o => o.issues || []);
-    const errors = issues.filter(i => i.level === "ERROR" || i.level === "FATAL");
-    const warnings = issues.filter(i => i.level === "WARNING");
+    say("Checking your summary with the " + (useInstalled ? "HL7 FHIR Validator installed on this computer" : "official HL7 FHIR Validator") + " (FHIR 4.0.1 + IPS 2.0.1, with US Core 6.1.0 loaded). This can take a minute...");
+    const { errors, warnings, by } = await runValidator("patient-summary.json", JSON.stringify(b), IPS_CHECK, useInstalled);
     if (errors.length) {
       say("QR code not made: the HL7 FHIR Validator found " + errors.length + " error(s). " + errors.slice(0, 3).map(i => (i.location || "") + ": " + i.message).join(" | "), "bad");
       return;
@@ -186,13 +171,17 @@ $("make").addEventListener("click", async () => {
     lastQr = q;
     $("save").hidden = false;
     say("Show this QR code to the EMS provider." + (passcode ? " They will ask for your passcode." : "") +
-      " Summary dated " + new Date(current.summaryDate).toLocaleString() + ". The QR code expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the HL7 FHIR Validator: 0 errors, " + warnings.length + " warning(s).", "ok");
+      " Summary dated " + new Date(current.summaryDate).toLocaleString() + ". The QR code expires " + new Date(exp * 1000).toLocaleString() + ". Checked by the " + by + ": 0 errors, " + warnings.length + " warning(s).", "ok");
   } catch (e) {
-    say("QR code not made: " + (e.name === "AbortError" ? "the validator timed out" : e.message), "bad");
+    if (e instanceof ValidatorDown) {
+      say("");
+      showValidatorDown($("qr"), e, ["The QR code was not made,", " because Field to FHIR never shares records that haven't been checked."], makeQr);
+    } else say("QR code not made: " + e.message, "bad");
   } finally {
     $("make").disabled = !current;
   }
-});
+}
+$("make").addEventListener("click", () => makeQr(false));
 
 $("save").addEventListener("click", () => {
   if (!lastQr || !current) return;

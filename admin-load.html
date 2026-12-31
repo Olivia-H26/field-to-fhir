@@ -6,6 +6,7 @@
 <title>Field to FHIR | Admin: Load Demo Data</title>
 <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
 <script src="./js/smart-config.js"></script>
+<script src="./js/validator.js"></script>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
   h1 { font-size: 1.4rem; margin-bottom: .25rem; }
@@ -39,6 +40,7 @@ Synthetic data only: never send real patient data to the public validator.</p>
 <div class="card">
   <strong>Validation</strong>
   <ul id="validation"><li class="muted">Runs automatically when you click Load demo data.</li></ul>
+  <div id="vdown"></div>
   <details id="vdetails" hidden><summary>Show every warning</summary><div id="vlist" style="font-size:.85rem"></div></details>
 </div>
 
@@ -211,41 +213,31 @@ function swapRefs(obj, map) {
   return obj;
 }
 
-const VALIDATOR = "https://validator.fhir.org/validate";
 const DATA_FILES = ["field-to-fhir-data.json"];
 
-async function validateBundle(files) {
+async function validateBundle(files, useInstalled) {
   const v = $("validation");
-  v.innerHTML = "<li class='muted'>Sending all records to the official HL7 FHIR Validator (FHIR 4.0.1 + US Core 6.1.0). This can take a minute...</li>";
-  const j = { outcomes: [] };
+  $("vdown").replaceChildren();
+  $("vdetails").hidden = true;
+  v.innerHTML = "<li class='muted'>Sending all records to the " + (useInstalled ? "HL7 FHIR Validator installed on this computer" : "official HL7 FHIR Validator") + " (FHIR 4.0.1 + US Core 6.1.0). This can take a minute...</li>";
+  const issues = [], errors = [], warnings = [];
+  let by = "";
   for (const f of files) {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 240000);
     try {
-      const r = await fetch(VALIDATOR, {
-        method: "POST", signal: ctrl.signal,
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ cliContext: { sv: "4.0.1", igs: ["hl7.fhir.us.core#6.1.0"] },
-          filesToValidate: [{ fileName: f.name, fileContent: JSON.stringify(JSON.parse(f.text)), fileType: "json" }] })
-      });
-      if (!r.ok) throw new Error(f.name + ": validator answered HTTP " + r.status);
-      const fj = await r.json();
-      j.outcomes.push(...(fj.outcomes || []));
+      const r = await runValidator(f.name, JSON.stringify(JSON.parse(f.text)), US_CORE_CHECK, useInstalled);
+      issues.push(...r.issues); errors.push(...r.errors); warnings.push(...r.warnings); by = r.by;
     } catch (e) {
+      if (!(e instanceof ValidatorDown)) throw e;
       v.innerHTML = "";
-      const li = document.createElement("li"); li.className = "bad";
-      li.textContent = "Validator could not be reached (" + (e.name === "AbortError" ? "timed out" : e.message) + "). Nothing was loaded. Try again in a few minutes.";
-      v.appendChild(li);
-      return false;
-    } finally { clearTimeout(timer); }
+      logLine("Validator not reached: " + e.message);
+      showValidatorDown($("vdown"), e, ["Your data was not loaded,", " because Field to FHIR never loads records that haven't been checked."], loadData);
+      return null;
+    }
   }
-  const issues = (j.outcomes || []).flatMap(o => o.issues || []);
-  const errors = issues.filter(i => i.level === "ERROR" || i.level === "FATAL");
-  const warnings = issues.filter(i => i.level === "WARNING");
   v.innerHTML = "";
   const head = document.createElement("li");
   head.className = errors.length ? "bad" : "ok";
-  head.textContent = "Official HL7 FHIR Validator, FHIR 4.0.1 + US Core 6.1.0: " + errors.length + " errors, " + warnings.length + " warnings" +
+  head.textContent = "Official " + by + ", FHIR 4.0.1 + US Core 6.1.0: " + errors.length + " errors, " + warnings.length + " warnings" +
     (errors.length ? ". Nothing was loaded." : ". Passed; loading may continue.");
   v.appendChild(head);
   for (const i of errors.slice(0, 50)) {
@@ -264,7 +256,7 @@ async function validateBundle(files) {
   return errors.length === 0;
 }
 
-$("load").addEventListener("click", async () => {
+async function loadData(useInstalled) {
   if (!adminOK) { $("load").disabled = true; return; }
   $("load").disabled = true;
   results.length = 0;
@@ -272,8 +264,9 @@ $("load").addEventListener("click", async () => {
   try {
     const files = [];
     for (const name of DATA_FILES) files.push({ name, text: await (await fetch(name, { cache: "no-store" })).text() });
-    if (!(await validateBundle(files))) {
-      $("results").innerHTML = "<li class='bad'>Loading stopped: the data did not pass validation.</li>";
+    const passed = await validateBundle(files, useInstalled);
+    if (!passed) {
+      $("results").innerHTML = passed === null ? "<li class='muted'>Nothing loaded yet. The data has not been checked.</li>" : "<li class='bad'>Loading stopped: the data did not pass validation.</li>";
       $("load").disabled = false;
       return;
     }
@@ -331,7 +324,8 @@ $("load").addEventListener("click", async () => {
     logLine(String(e.stack || e));
   }
   $("load").disabled = false;
-});
+}
+$("load").addEventListener("click", () => loadData(false));
 
 let saved = {};
 async function one(type, idv) {
