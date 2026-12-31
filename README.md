@@ -290,6 +290,8 @@ There is no patient launch context, because an EMS provider is not tied to one p
 
 **Synthetic Data:** Every patient, provider and organization is synthetic, created by me for this project, and every record carries the HL7 test data label (`HTEST`). The 12-lead ECG in case 01 is a synthetic tracing drawn for this project, and the image itself is labeled as fictional test data. Never put real patient information into this app or the sandbox.
 
+**AI Assistance:** This app was developed with the help of Claude Opus 5.6, an AI tool made by Anthropic. It helped write and test the code.
+
 **Sensitive Information:** Every handoff carries a confidentiality label. HL7 defines normal (`N`) as the protection level for health information such as HIPAA protected health information, and restricted (`R`) for potentially stigmatizing information such as substance abuse. FHIR 4.0.1 says a Bundle is as confidential as its most confidential record, so a handoff is labeled `N`, or `R` with the sensitivity label `ETH` when it holds a restricted record. In case 08, the odor of alcohol EMS noted is labeled `R` and `ETH`, so that handoff is restricted. The EMS provider giving the handoff provides the passcode to the nurse. The SHL Design Overview describes this as the Data Sharer giving the Data Recipient a PIN out of band. Restricted hospital diagnoses are never requested, and the dashboard does not show whether any exist, following FHIR 4.0.1's security guidance that withheld data should look the same as no data.
 
 **Privacy, Confidentiality and Security**
