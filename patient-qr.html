@@ -125,11 +125,19 @@ function showSummary(s) {
   const comp = s.bundle.entry[0].resource;
   const box = $("summary");
   box.innerHTML = "";
-  for (const sec of comp.section) {
+  const patient = s.bundle.entry.map(e => e.resource).find(r => r.resourceType === "Patient");
+  const phone = (patient.telecom || []).find(t => t.system === "phone");
+  const a = (patient.address || [])[0];
+  const details = [
+    patient.gender && "Gender: " + patient.gender,
+    phone && "Phone: " + phone.value + (phone.use ? " (" + phone.use + ")" : ""),
+    a && "Address: " + [...(a.line || []), a.city, [a.state, a.postalCode].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ")
+  ].filter(Boolean);
+  for (const [title, items] of [["Patient", details], ...comp.section.map(sec => [sec.title, divItems(sec)])]) {
     const h = document.createElement("h2");
-    h.textContent = sec.title;
+    h.textContent = title;
     const t = document.createElement("ul");
-    for (const item of divItems(sec)) {
+    for (const item of items) {
       const li = document.createElement("li");
       li.textContent = item;
       t.appendChild(li);

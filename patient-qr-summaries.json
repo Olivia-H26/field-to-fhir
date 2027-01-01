@@ -45,7 +45,11 @@
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Riley Parker - status: final</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>International Patient Summary for Riley Parker - status: final</p><p>Gender: female</p><p>Phone: 517-555-1005 (home)</p><p>Address: 55 Synthetic Lane, Lansing, MI 48933, US</p></div>"
+              },
+              "identifier": {
+                "system": "https://olivia-h26.github.io/field-to-fewer/identifiers/case",
+                "value": "F2F-05-IPS"
               },
               "status": "final",
               "type": {
@@ -134,6 +138,22 @@
                       "reference": "urn:uuid:67426547-ddaa-546b-894f-859ead6729fb"
                     }
                   ]
+                },
+                {
+                  "title": "Medical Devices",
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://loinc.org",
+                        "code": "46264-8",
+                        "display": "History of medical device use"
+                      }
+                    ]
+                  },
+                  "text": {
+                    "status": "additional",
+                    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><ul><li>Glucose meter</li></ul></div>"
+                  }
                 }
               ]
             }
@@ -156,7 +176,7 @@
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Riley Parker - active: true, name.use: official, address.use: home, telecom.use: home</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Riley Parker - Gender: female - Phone: 517-555-1005 (home) - Address: 55 Synthetic Lane, Lansing, MI 48933, US - active: true, name.use: official, address.use: home, telecom.use: home</div>"
               },
               "extension": [
                 {
@@ -220,6 +240,7 @@
               "name": [
                 {
                   "use": "official",
+                  "text": "Riley Parker",
                   "family": "Parker",
                   "given": [
                     "Riley"
@@ -638,7 +659,11 @@
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Taylor Morgan - status: final</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>International Patient Summary for Taylor Morgan - status: final</p><p>Gender: female</p><p>Phone: 517-555-1007 (home)</p><p>Address: 77 Synthetic Lane, Lansing, MI 48933, US</p></div>"
+              },
+              "identifier": {
+                "system": "https://olivia-h26.github.io/field-to-fewer/identifiers/case",
+                "value": "F2F-07-IPS"
               },
               "status": "final",
               "type": {
@@ -749,7 +774,7 @@
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Taylor Morgan - active: true, name.use: official, address.use: home, telecom.use: home</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Taylor Morgan - Gender: female - Phone: 517-555-1007 (home) - Address: 77 Synthetic Lane, Lansing, MI 48933, US - active: true, name.use: official, address.use: home, telecom.use: home</div>"
               },
               "extension": [
                 {
@@ -797,6 +822,7 @@
               "name": [
                 {
                   "use": "official",
+                  "text": "Taylor Morgan",
                   "family": "Morgan",
                   "given": [
                     "Taylor"
@@ -1200,7 +1226,11 @@
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">International Patient Summary for Quinn Harris - status: final</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>International Patient Summary for Quinn Harris - status: final</p><p>Gender: female</p><p>Phone: 517-555-1010 (home)</p><p>Address: 110 Synthetic Lane, Lansing, MI 48933, US</p></div>"
+              },
+              "identifier": {
+                "system": "https://olivia-h26.github.io/field-to-fewer/identifiers/case",
+                "value": "F2F-10-IPS"
               },
               "status": "final",
               "type": {
@@ -1308,7 +1338,7 @@
               },
               "text": {
                 "status": "generated",
-                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Quinn Harris - active: true, name.use: official, address.use: home, telecom.use: home</div>"
+                "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Patient - Quinn Harris - Gender: female - Phone: 517-555-1010 (home) - Address: 110 Synthetic Lane, Lansing, MI 48933, US - active: true, name.use: official, address.use: home, telecom.use: home</div>"
               },
               "extension": [
                 {
@@ -1372,6 +1402,7 @@
               "name": [
                 {
                   "use": "official",
+                  "text": "Quinn Harris",
                   "family": "Harris",
                   "given": [
                     "Quinn"
